@@ -1,0 +1,42 @@
+All cold numbers are "one of each of the six shapes, 328 MB of distinct buffers" (tools/cold.cu); GB/s of nibbles + scales.
+
+== the decode: the two shapes that matter
+  float table (256 float2) x scale, 2 mul + 2 cvt + pack a byte          125.6 GB/s cold / 205 GB/s warm
+  packed-bf16 table x one mul.rn.bf16x2 a byte (LANDED)                  120.3 GB/s cold / 229.4 GB/s warm
+  (cold is flat because the consume dominates; warm moves 12 %)
+
+** INVALID NUMBERS, kept so nobody repeats the mistake: an intermediate build appeared to give 277.8 GB/s cold / 306 GB/s warm from
+   the bf16 table. The patch that was supposed to write the decode never applied, so the kernel read a shared table nothing wrote:
+   ptxas hoisted the loads (the array has no writer in that kernel) and the weight loads became dead. The 278 is the no-weights
+   ceiling of the loop, not a decode. The earlier record's ablation table has the same trap ("both: the compiler folds the loop: not
+   interpretable"). Any ablation of this kernel must keep the weight load live (the raw-store form does).
+
+== warps a block (cold, 128-k block, float decode)
+  1 warp   136.1 us  133.7 GB/s
+  2 warps  132.2 us   maybe best pre-fix; after the A-staging fix 4 warps wins (the 2-warp block needs two staging passes)
+  4 warps  125.6/125.8 GB/s
+  8 warps  141.8 us  110.4 GB/s
+
+== K-block (cold, 4 warps, float decode)
+  32 k     262.7 us  150.3 GB/s          (a 32-k block: the per-block consume is amortised over a quarter of the bytes)
+  64 k     157.4 us  250.9 GB/s
+  128 k    142.2 us  277.6 -> 125.6 GB/s  (the 277.6 is the invalid column above; the real 128-k figure is the full-kernel 120-126)
+
+== prefetch depth (cold, 4 warps, 128 k): 1 = 133.6 us, 2 = 132.2, 4 = 133.5, 6 = 125.6, 8 = 142.2, 12 = 394 (register pressure)
+   -> the loads are not the latency limit from 4 up
+
+== split-K (SPLIT warps a tile over contiguous k ranges, fixed-order shared sum): 99.2 / 101.1 / 110.4 / 109.7 / 116.6 / 124.0 /
+   119.7 / 105.8 / 114.9 / 119.6 / 126.5 / 117.7 GB/s cold for split 2/4/8 x (64,128)-k x prefetch 2..8 -- more warps do not help.
+
+== super-block staging (x staged for 256-512 k, barrier once a super-block, B warp-private with __syncwarp):
+   112.2 / 87.8 / 98.4 / 95.2 / 97.0 / 101.8 / 74.4 / 83.3 / 103.9 / 94.4 / 117.0 / 124.0 GB/s cold -- barriers are not the cost.
+
+== burst loads (BURST 16-B loads a lane issued together = 128/256 B a weight row per visit): 127.3 / 120.2 / 125.7 / 129.6 / 128.6 /
+   124.9 / 114.1 / 111.2 / 113.4 GB/s cold -- per-row contiguity past 64 B is not the cost either.
+
+== warm variant sweep of the float-decode shape (bench_variants, 6 shapes): 4w kb128 pre6 205.1 GB/s best; 2w 200.8; 8w 165.3;
+   kb64 166.9; kb32 73.9 -- the same ordering as cold.
+
+(the split-K, super-block and burst arms were scratch builds in /tmp against copies of the kernel, never in the tree, as the earlier
+ records' ablations were: what landed is the one shape this record names, and the arms' numbers above are the evidence that neither
+ parallelism, barrier count nor per-row contiguity is what holds the cold read at 120 GB/s)

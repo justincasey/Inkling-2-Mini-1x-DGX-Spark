@@ -124,6 +124,13 @@ for f, v in [("--max-model-len", want["len"]), ("--slots", want["slots"]), ("--k
         errs.append(f"{f} {val(f)!r} (x{args.count(f)}), contract {v!r}")
 if not (val("--model") or "").endswith("/Inkling-2-Mini-SAGE-REXL3-4.23bpw"):
     errs.append(f"--model {val('--model')}")
+# --draft DIR is exactly the dflash2 draft's flag: present once with DRAFT_DIR's value, absent for every other SPEC
+d = want.get("draft")
+if d is None:
+    if "--draft" in args:
+        errs.append(f"--draft {val('--draft')} is present under --spec {want.get('spec', 'dspark')}")
+elif args.count("--draft") != 1 or val("--draft") != d:
+    errs.append(f"--draft {val('--draft')!r} (x{args.count('--draft')}), contract {d!r}")
 if args.count("--allow-unvalidated-pack") != 1:
     errs.append("--allow-unvalidated-pack is not present exactly once")
 p = want.get("prefix", "on")
@@ -145,8 +152,9 @@ if not errs:
 sys.exit(1 if errs else 0)
 PY
 }
-# the contract's own profile values come from docs/FIT.md: bootstrap 262,144 x 4, long 1,048,576 x 2, max 1,048,576 x 4
-for pv in bootstrap:262144:4 long:1048576:2 max:1048576:4; do
+# the contract's own profile values come from docs/FIT.md: bootstrap 262,144 x 4, long 1,048,576 x 2, max 1,048,576 x 4,
+# and the wide bracket moves the same 1,048,576-token pool to 8, 16 and 32 lanes
+for pv in bootstrap:262144:4 long:1048576:2 max:1048576:4 wide8:131072:8 wide16:65536:16 wide32:32768:32; do
   IFS=: read -r prof len slots <<<"$pv"
   out=$(ctl PROFILE=$prof -- print-serve 2>&1) || bad "print-serve PROFILE=$prof exited non-zero: $out"
   res=$(check_serve "profile $prof" "{\"len\":\"$len\",\"slots\":\"$slots\",\"kv\":\"$((len * slots))\",\"measured\":1}" "$out") \
@@ -157,10 +165,22 @@ done
 for f in config/profiles/*.env; do
   prof=$(basename "$f" .env)
   if grep -qx 'PROFILE_MEASURED=1' "$f"; then
-    python3 - "$prof" <<'PY' || bad "$f says PROFILE_MEASURED=1 but no passing bench/records/*-profile-$prof record (gate memory) exists"
+    python3 - "$prof" <<'PY' || bad "$f says PROFILE_MEASURED=1 but no qualifying record: bootstrap/long/max need a profile-pin record with ${prof}_guard_window_min_mib, a wide profile needs a wide-slots record with ${prof}_guard_min_mib"
 import glob, json, sys
-ok = [p for p in glob.glob(f"bench/records/*-profile-{sys.argv[1]}/meta.json")
-      if json.load(open(p)).get("gate") == "memory" and json.load(open(p)).get("result") == "pass"]
+prof = sys.argv[1]
+shipping = {"bootstrap", "long", "max"}
+ok = []
+for p in glob.glob("bench/records/*/meta.json"):
+    d = json.load(open(p))
+    engine = d.get("engine") or {}
+    metrics = d.get("metrics") or {}
+    if d.get("result") != "pass" or not engine or engine.get("commit") != engine.get("pinned_commit"):
+        continue
+    if prof in shipping:
+        if d.get("gate") == "profile-pin" and f"{prof}_guard_window_min_mib" in metrics:
+            ok.append(p)
+    elif d.get("gate") == "wide-slots" and f"{prof}_guard_min_mib" in metrics:
+        ok.append(p)
 sys.exit(0 if ok else 1)
 PY
   else grep -qx 'PROFILE_MEASURED=0' "$f" || bad "$f must say PROFILE_MEASURED=0 or 1"; fi
@@ -178,7 +198,25 @@ run_map "overrides" '{"len":"4096","slots":"3","kv":"9999","chunk":"2048","port"
   MEMORY_FLOOR_GIB=6.5 EXTRA_ENV="REXL3_TEST_A=1 REXL3_TEST_B=x" EXTRA_FLAGS="--foo 1 --bar"
 run_map "spec none, cache MiB" '{"len":"262144","slots":"4","kv":"1048576","spec":"none","prefix":"2048"}' SPEC=none PREFIX_CACHE=2048
 run_map "spec auto, cache auto" '{"len":"262144","slots":"4","kv":"1048576","spec":"auto","prefix":"auto"}' SPEC=auto PREFIX_CACHE=auto
+run_map "spec auto with both drafters, per-stream choice" \
+  '{"len":"262144","slots":"4","kv":"1048576","spec":"auto","prefix":"off","draft":"/home/spark/models/Inkling-2-Mini-DFlash2","extra_env":{"REXL3_INKLING2_LOOP_DRAFT_QUANT":"bf16","REXL3_INKLING2_LOOP_SPEC_PICK":"auto"}}' \
+  SPEC=auto PREFIX_CACHE=off DRAFT_PICK=auto
+run_map "spec auto with the pack's drafter forced" \
+  '{"len":"262144","slots":"4","kv":"1048576","spec":"auto","prefix":"off","draft":"/home/spark/models/Inkling-2-Mini-DFlash2","extra_env":{"REXL3_INKLING2_LOOP_DRAFT_QUANT":"bf16","REXL3_INKLING2_LOOP_SPEC_PICK":"dspark"}}' \
+  SPEC=auto PREFIX_CACHE=off DRAFT_PICK=dspark
 run_map "features on (steps 4.6, 4.5, 4.7)" '{"len":"262144","slots":"4","kv":"1048576","spec":"dspark","prefix":"on","vision":"on"}' SPEC=dspark PREFIX_CACHE=on VISION=on
+run_map "spec dflash2, bf16, cache off (the trained draft's default form)" \
+  '{"len":"262144","slots":"4","kv":"1048576","spec":"dflash2","prefix":"off","draft":"/home/spark/models/Inkling-2-Mini-DFlash2","extra_env":{"REXL3_INKLING2_LOOP_DRAFT_QUANT":"bf16"}}' \
+  SPEC=dflash2 PREFIX_CACHE=off
+run_map "spec dflash2, 8-bit draft" \
+  '{"len":"262144","slots":"4","kv":"1048576","spec":"dflash2","prefix":"off","draft":"/home/spark/models/Inkling-2-Mini-DFlash2","extra_env":{"REXL3_INKLING2_LOOP_DRAFT_QUANT":"8"}}' \
+  SPEC=dflash2 PREFIX_CACHE=off DRAFT_QUANT=8
+run_map "spec dflash2, 4-bit draft at another DRAFT_DIR" \
+  '{"len":"262144","slots":"4","kv":"1048576","spec":"dflash2","prefix":"off","draft":"/models/dflash2-4bit","extra_env":{"REXL3_INKLING2_LOOP_DRAFT_QUANT":"4"}}' \
+  SPEC=dflash2 PREFIX_CACHE=off DRAFT_QUANT=4 DRAFT_DIR=/models/dflash2-4bit
+for spec in none dspark copy auto; do
+  run_map "spec $spec carries no dflash2 flag" "{\"len\":\"262144\",\"slots\":\"4\",\"kv\":\"1048576\",\"spec\":\"$spec\",\"prefix\":\"on\"}" SPEC=$spec
+done
 run_map "kv default follows the override" '{"len":"8192","slots":"4","kv":"32768"}' MAX_MODEL_LEN=8192
 out=$(ctl NODES=203.0.113.7 -- print-serve 2>&1); grep -q '^# profile bootstrap .*spark@203.0.113.7' <<<"$out" \
   && ok "print-serve names the node when NODES is set" || bad "print-serve header with a node: $(head -n 1 <<<"$out")"
@@ -193,6 +231,23 @@ for kv in "${badvals[@]}"; do
   if (( rc != 0 )) && [[ -z $out && -s $work/err ]]; then refused=$((refused + 1)); else bad "$kv: rc=$rc, stdout '${out:0:60}', stderr '$(head -c 80 "$work/err")'"; fi
 done
 (( refused == ${#badvals[@]} )) && ok "$refused bad values refused with empty stdout, a message and a non-zero exit"
+# the draft's surface: DRAFT_QUANT is the dflash2 draft's alone, its values are three, and the draft's rings are not in a snapshot yet so
+# the cache is refused with it (print-serve prints nothing and exits non-zero)
+draftbad=("SPEC=dflash2" "SPEC=dflash2 PREFIX_CACHE=on" "SPEC=dflash2 PREFIX_CACHE=2048" "SPEC=dflash2 PREFIX_CACHE=off DRAFT_QUANT=16"
+  "SPEC=dflash2 PREFIX_CACHE=off DRAFT_QUANT=6" "SPEC=dspark DRAFT_QUANT=8" "SPEC=none DRAFT_QUANT=4" "SPEC=copy DRAFT_QUANT=8"
+  "SPEC=auto DRAFT_PICK=auto PREFIX_CACHE=on"
+  "DRAFT_PICK=auto" "SPEC=dspark DRAFT_PICK=auto" "SPEC=auto DRAFT_PICK=both"
+  "SPEC=dflash2 PREFIX_CACHE=off DRAFT_DIR=relative/dir")
+refused=0
+for kv in "${draftbad[@]}"; do
+  read -r -a w <<<"$kv"
+  out=$(ctl "${w[@]}" -- print-serve 2>"$work/err"); rc=$?
+  if (( rc != 0 )) && [[ -z $out && -s $work/err ]]; then refused=$((refused + 1)); else bad "draft surface: $kv: rc=$rc, stdout '${out:0:60}', stderr '$(head -c 80 "$work/err")'"; fi
+done
+(( refused == ${#draftbad[@]} )) && ok "$refused draft-surface combinations refused with empty stdout, a message and a non-zero exit" \
+  || bad "draft surface: $refused of ${#draftbad[@]} refused"
+out=$(ctl SPEC=dflash2 PREFIX_CACHE=off DRAFT_DIR=/dflash2 -- print-serve 2>&1); [[ $out == *"--draft /dflash2"* ]] \
+  && ok "DRAFT_DIR is the --draft the server runs" || bad "DRAFT_DIR did not reach --draft: $out"
 out=$(ctl NODES="a b" -- print-serve 2>&1); [[ $out == *"one address"* ]] && ok "two nodes are refused (TP1)" || bad "NODES with two entries: $out"
 # a broken profile file is refused before any output
 cp -R "$tree" "$work/tree2"; printf 'PROFILE_MEASURED=0\nMAX_MODEL_LEN=1024\nSLOTS=1\nFOO=1\n' > "$work/tree2/config/profiles/bootstrap.env"
@@ -200,12 +255,16 @@ out=$(cd "$work/tree2" && env -i HOME="$HOME" PATH="$PATH" "$BASH_BIN" ./inkling
 (( rc != 0 )) && [[ -z $out ]] && ok "a profile file with an unknown key is refused with no output" || bad "profile with an unknown key: rc=$rc out '$out'"
 rm -rf "$work/tree2"
 
-# ── .env.example: parses, gives the default command, documents every key the controller defaults ──
+# ── .env.example: parses, gives the default command, documents every key the controller defaults (inline defaults included) ──
 cp -R "$tree" "$work/tree3"; cp .env.example "$work/tree3/.env"
 out=$(cd "$work/tree3" && env -i HOME="$HOME" PATH="$PATH" "$BASH_BIN" ./inkling2mini.sh print-serve 2>&1); rc=$?
 (( rc == 0 )) && [[ $out == "$(ctl -- print-serve 2>&1)" ]] && ok ".env.example parses and gives the default print-serve" || bad ".env.example as .env: rc=$rc"
 rm -rf "$work/tree3"
-for k in $(sed -n 's/^: "${\([A-Z_0-9]*\):=.*/\1/p' inkling2mini.sh); do
+# the keys the controller defaults (`: "${K:=d}"`) and the knobs it reads inline (`${K:-d}`, `${K:+x}`); not the process environment it
+# passes on, and not the retired GPU_CLOCKS (checked below)
+for k in $( { sed -n 's/^: "${\([A-Z_0-9]*\):=.*/\1/p' inkling2mini.sh
+              grep -o '\${[A-Z][A-Z_0-9]*:[-=+]' inkling2mini.sh | sed 's/^\${//; s/:[-=+]$//' | grep -vx -e GPU_CLOCKS -e HOST -e LANG -e TERM -e USER -e SSH_AUTH_SOCK
+            } | sort -u ); do
   grep -Eq "^#? ?$k=" .env.example && ok ".env.example documents $k" || bad ".env.example lacks $k"
 done
 cap_pin=$( . config/pins.sh; echo "$GPU_CLOCK_CAP_MHZ" )
@@ -401,8 +460,8 @@ done
 
 # ── no lab address in any tracked file (node-1..node-4 are the names; the addresses live only in the untracked .env) ──
 if git rev-parse --git-dir >/dev/null 2>&1; then
-  leaked=$(git ls-files -z | xargs -0 grep -InE '(192\.168|10\.100)\.[0-9]+\.[0-9]+' 2>/dev/null | cut -c1-160 || true)
-  [[ -z $leaked ]] && ok "no lab address (192.168.x.x, 10.100.x.x) in any tracked file" || bad "lab addresses in tracked files: $leaked"
+  leaked=$(git ls-files -z | xargs -0 grep -InE '(192\.168|10\.100|100\.(6[4-9]|[7-9][0-9]|1[0-2][0-9]))\.[0-9]+\.[0-9]+' 2>/dev/null | cut -c1-160 || true)
+  [[ -z $leaked ]] && ok "no lab address (192.168.x.x, 10.100.x.x, 100.64-100.127.x.x) in any tracked file" || bad "lab addresses in tracked files: $leaked"
 else bad "tests/test_recipe.sh runs in a git checkout (the lab-address scan reads the tracked files)"; fi
 
 # ── names the owner excluded from the recipe (2026-11-23): none may appear in any tracked file. The patterns are assembled from fragments so that this file does not contain them. ──
@@ -442,7 +501,7 @@ recs=0
 for f in bench/records/*/meta.json; do
   [[ -e $f ]] || continue
   recs=$((recs + 1))
-  if python3 -c 'import json, sys; json.load(open(sys.argv[1]))' "$f" && ! grep -Eq '(^|[^0-9])(192\.168|10\.100)\.[0-9]+\.[0-9]+' "$f"; then ok "$f is valid JSON without lab addresses"
+  if python3 -c 'import json, sys; json.load(open(sys.argv[1]))' "$f" && ! grep -Eq '(^|[^0-9])(192\.168|10\.100|100\.(6[4-9]|[7-9][0-9]|1[0-2][0-9]))\.[0-9]+\.[0-9]+' "$f"; then ok "$f is valid JSON without lab addresses"
   else bad "$f is not valid JSON or holds a lab address"; fi
 done
 (( recs > 0 )) || bad "no bench/records/*/meta.json (the node probe record is expected)"

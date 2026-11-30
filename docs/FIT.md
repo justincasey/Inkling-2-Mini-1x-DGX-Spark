@@ -6,7 +6,7 @@ regenerates it. Written before any boot. The first boot's capacity line and `Mem
 ## Pack
 
 15,070,275,721 B (14.035 GiB) in 13 files (`intake/manifest.tsv`); the weights are 15,032,344,840 B = 14.000 GiB (two
-trunk shards 14.795 GB of tensor data, `mtp.safetensors` 0.237 GB). One node holds all of it: nothing is sharded.
+trunk shards 14,795,786,100 B of tensor data by `intake/census.json`, `mtp.safetensors` 236,558,740 B of tensor data in its 236,572,756 B file). One node holds all of it: nothing is sharded.
 
 | Component | GiB |
 |---|---:|
@@ -48,27 +48,41 @@ The card's q4 figures are reproduced exactly. The engine family this recipe star
 
 ## Profiles (`PROFILE_MEASURED=1` where a passing record exists)
 
-Measured on engine `918e685` (lab build, `--spec none`, node-4), records `2026-11-23-profile-{bootstrap,long,max}` (gate `memory`) and
-`-capacity` companions; `profile-overhead` has the breakdown. KV is int8 pages only (16,512 B a token): the drafter's plane (FIT's
-18.14 GiB a lane) does not exist on this build, so the measured pools are 16.14 / 32.26 / 64.52 GiB, not 18.14 / 36.28 / 72.56.
+Measured at the pin `59d08a9` with the shipping defaults (`SPEC=dspark PREFIX_CACHE=on VISION=on`, the cache at its `auto` size, no `EXTRA_FLAGS`), one profile at a time on node-3,
+record `2026-11-24-profile-pin` (gate `profile-pin`; `table.md` and `meta.json` come from its raw outputs) for the first three rows; the `wide*` rows are
+node-2, records `2026-11-29-wide-slots-{8,16,32}` (gate `wide-slots`). KV is int8 pages plus the drafter plane (18,576 B a token): 18.16 / 36.29 / 72.58 GiB.
+The pin raises the request, prefill, decision and queue deadlines to 14,400 s above a 524,288-token window by itself (`apply_family_defaults`), so no flag is needed for a 1M prompt.
 
-| Profile | Window x lanes | kv_tokens, lanes_at_max_context | MemAvailable at ready | Guard minimum | GPU MiB (ready / peak) | Verdict |
+| Profile | Window x lanes | kv_tokens, lanes_at_max_context | MemAvailable at ready | Guard minimum | GPU MiB (ready / sampled peak) | Verdict |
 |---|---|---|---:|---:|---:|---|
-| bootstrap, cache on (8.59 GiB), vision off | 262,144 x 4 | 1,048,576, 4 | 68.1 GiB | 67.75 GiB | 48,479 / 48,710 | holds, 4 lanes of 260K cold prompts |
-| bootstrap, vision on, cache off | 262,144 x 4 | 1,048,576, 4 | 75.5 GiB | 75.41 GiB | 40,497 / 40,731 | holds |
-| long, vision on, cache off (boot + one 277K prefill) | 1,048,576 x 2 | 2,097,152, 2 | 58.8 GiB | 58.69 GiB | 57,849 / 57,869 | holds (boot-only) |
-| max, cache 8,192 MiB, vision off | 1,048,576 x 4 | 4,194,304, 4 | 18.3 GiB | 17.92 GiB | 98,771 / 98,830 | holds: four 1M prompts resident, 9.9 GiB over the 8 GiB floor |
-| max, cache `auto` (22.28 GiB) | 1,048,576 x 4 | 4,194,304, 4 | 3.9 GiB | 3.41 GiB | 113,201 / 113,356 | **fails the engine floor** (the plan's 5 GiB reserve is ~4.4 GiB short) |
+| bootstrap (cache 9.47 GiB), drafter and vision on | 262,144 x 4 | 1,048,576, 4 | 69.84 GiB | 67.65 GiB | 46,690 / 47,931 | holds: one 260K and four concurrent 260K cold prompts, smoke incl. image |
+| long (cache 24.01 GiB), drafter and vision on | 1,048,576 x 2 | 2,097,152, 2 | 36.04 GiB | 34.62 GiB | 80,944 / 81,660 | holds: one cold 1,042,547-token prompt in 1910 s, past the old 1,800 s deadline; completes because the pin raises it to 14,400 s |
+| max (cache 11.84 GiB), drafter and vision on | 1,048,576 x 4 | 4,194,304, 4 | 11.72 GiB | 9.12 GiB | 106,015 / 107,256 | holds, thin: four 1,042,932-token prompts resident, guard minimum 9.12 GiB = 1.12 GiB over the 8 GiB floor |
+| wide8 (cache 9.88 GiB), drafter and vision on, node-2 | 131,072 x 8 | 1,048,576, 8 | 69.26 GiB | 67.10 GiB | 47,626 / not sampled | holds: a wave of 8 requests fills all 8 lanes (168.6 tok/s span, 249.8 steady) |
+| wide16 (cache 14.09 GiB), drafter and vision on, node-2 | 65,536 x 16 | 1,048,576, 16 | 63.58 GiB | 61.44 GiB | 53,270 / not sampled | holds: a wave of 16 requests fills all 16 lanes (228.5 tok/s span, 343.0 steady) |
+| wide32 (cache 24.21 GiB), drafter and vision on, node-2 | 32,768 x 32 | 1,048,576, 32 | 50.60 GiB | 48.48 GiB | 66,441 / not sampled | holds: a wave of 32 requests fills all 32 lanes (287.6 tok/s span, 398.7 steady; second pass, the first refused at 0.8962 N round width) |
 
-Not measured: `max` with vision on, `long` with the cache or two 1M lanes, any profile with the drafter. The memory-plan and expert-arena records
-(`2026-11-23-memory-plan`, `2026-11-23-expert-arena`, later heads) supersede the figures above for those heads: the arena returns about 6 GiB.
+The wide bracket moves the same 1,048,576-token pool to 8, 16 and 32 lanes (`config/profiles/wide{8,16,32}.env`, windows
+131,072 / 65,536 / 32,768), measured one fresh boot each on node-2 at the same pin (records `2026-11-29-wide-slots-{8,16,32}`;
+the per-run numbers are waves of exactly SLOTS requests, published only when `bench/tools/conc_fill.py` sees
+`active_sequences + prefilling_sequences == SLOTS` throughout, `queue_depth` 0, round width at least 0.9 SLOTS and every
+concurrent reply equal to its solo reply). KV stays 18.18 / 18.21 / 18.28 GiB, but the prefix cache at `auto` grows with the
+slot count — 9.88 / 14.09 / 24.21 GiB (32 / 64 / 128 entries) — so MemAvailable at ready falls 69.26 / 63.58 / 50.60 GiB.
+Boot is 16 s on all three. Filled-wave rates (span / steady / per stream, 512 tokens a request): 168.6 / 249.8 / 21.08 tok/s
+at 8 lanes, 228.5 / 343.0 / 14.28 at 16, 287.6 / 398.7 / 8.99 at 32. The four-slot bootstrap wave of the same pin reports
+113.42 tok/s span (`2026-11-24-profile-pin`, node-3, no steady or per-stream figure).
+
+The engine's plan predicted MemAvailable at ready of 70.22 / 36.75 / 12.28 GiB (`predicted_ready_available_gib`); the processes left 69.84 / 36.04 / 11.72 GiB, 0.4 to 0.7 GiB less.
+Boot takes 17 to 21 s with the pack in the page cache. The older engine `918e685` (`SPEC=none`, no expert arena) needed `PREFIX_CACHE=8192` and `VISION=off` at `max` and failed with the cache at `auto`
+(`2026-11-23-profile-{bootstrap,long,max}`, the `-capacity` companions and `profile-overhead`); those figures are history, not the shipping behaviour. Not measured: `long` with two concurrent 1M prompts
+(`max` ran four), any profile with images under load.
 
 ### Overhead: 5 GiB assumed, 8.4 to 9.7 GiB measured (`2026-11-23-profile-overhead`)
 
 The process holds, beyond weights (13,875 MiB), KV pages, slot state and the priced cache and tower, **8.41 GiB at the bootstrap window and 9.55 to 9.74 GiB at
 the 1M window**. Measured by difference: KV 16,512 B a token exactly, 161 MiB a slot, 0.411 MiB per prefill row (1,684 MiB at 4,096), ~6.9 GiB fixed;
-decode graphs plus overlap lanes +174 MiB at first use (decode at one stream 41.5 -> 53.4 tok/s). The prefix cache costs its planned size (+8,799 MiB
-for 8.59 GiB); vision on costs +817 MiB at ready. Cold prefill: 197 s for 260K (1,316 tok/s), 1,932 s for 1.04M (540 tok/s); four lanes are
+decode graphs plus overlap lanes +174 MiB at first use (the graphs-on boot's growth from ready, 39,680 to 39,854 MiB; the graphs-off boot grew 4 MiB over the same decode phase, so the two boots differ by 170 MiB; the readings were not saved; decode at one stream 41.5 -> 53.4 tok/s). The prefix cache costs its planned size (+8,799 MiB
+for 8.59 GiB); vision on costs +817 MiB at ready. Cold prefill on that engine (`918e685`): 197.7 s for 259,915 tokens (1,315 tok/s), 1,932 s for 1.04M (540 tok/s) (at the pin the same prompt takes 192.4 s, `profile-pin`); four lanes are
 served in turn (4 x the solo time for all four first tokens).
 
 Ship `bootstrap`. Re-bracket when the drafter lands: `PROFILE=<p> ./inkling2mini.sh start && ./inkling2mini.sh bench profile`, then
@@ -91,7 +105,7 @@ Where it differs from this file's budget table above: the table's "prefix cache 
 (8.59 GiB here, the pages of one full window first, then `max(8, 4 x slots)` snapshot slots) out of `spare_gib` 71.66, so the KV pool is the
 uncached plan's (4,100 pages) and 63 GiB stay unspent at `bootstrap`. "Slot state, 4 slots 0.63 GiB" is the rings alone; a slot's live state is
 166.3 MiB (rings 161.1, conv 1.8, window records 3.4), and a snapshot is 162.92 MiB of it (no window records), fixed whatever the cut: at
-`len` >= 1,024 the live part is 161.82 MiB (7 slack rows unread), below 1,024 it is `len x 160 KiB` of rings plus 1.8 MiB, and a compact
+`len` >= 1,024 the live part is 161.83 MiB (7 slack rows unread), below 1,024 it is `len x 160 KiB` of rings plus 1.8 MiB, and a compact
 layout (not built) would save up to 87 % at a 128-token cut. A cold prompt pays 0.08 to 0.10 s of TTFT for the cut's extra 64-row pass, a
 hit at 4K, 12K and 32K gives 0.15 to 0.18 s against 3.3, 9.9 and 27.4 s cold.
 
@@ -105,7 +119,7 @@ The block drafter (`SPEC=dspark`, node-2, `bootstrap` profile 4 x 262,144, `benc
 | taps buffer (4 x 2,304 bf16 a row, 4,096 rows) | 75,497,472 B | |
 | scratch for 4 proposals at 262,144 context (commit rows, block activations, attention partials, base logits, EXL3 workspace 5,308,416 B) | 60,029,312 B | |
 | state and scratch at 4 slots and 4,100 pages | 2,335,736,192 B (2.175 GiB) | 2,335,736,192 B |
-| capacity line with the drafter | `kv_bytes_per_token=18576`, `weights_gib=13.87`, `spare_gib=69.29`, KV 18.16 GiB | boot 16 s; `MemAvailable` guard minimum 73,628 MiB |
+| capacity line with the drafter | `kv_bytes_per_token=18576`, `weights_gib=13.87`, `spare_gib=70.29`, KV 18.16 GiB | boot 16 s; `MemAvailable` guard minimum 73,628 MiB |
 
 With the vision tower loaded as well (`bench/records/2026-11-23-prefix-cache-images/`, `VISION=on PREFIX_CACHE=on`, decode graphs on): the capacity
 line is the text-only one plus `tower_gib=0.79` (`spare_gib` 71.58 after the tower's weights and its feature reserve), the cache is the same 16 slots

@@ -1,0 +1,74 @@
+{
+ "name": "dflash2-fp4-staged2",
+ "date": "2026-11-29T09:40:00Z",
+ "gate": "dflash2-fp4-staged2",
+ "result": "partial",
+ "node": "node-2",
+ "recipe": {
+  "commit": "54a21ca3f1f05c1e3772f7d9033c732d279af4ed"
+ },
+ "pack": {
+  "repo": "vcruz305/Inkling-2-Mini-SAGE-REXL3-4.23bpw",
+  "revision": "44c78c9d229b43dd45e41506071b9f5f939bed44"
+ },
+ "engine": {
+  "commit": "d30e6cc26242fd5eac96e1f0b76e69a2fb719de2",
+  "binary_sha256": "c36a4730722c13d4ed95bfdd7733fdafe3c7fbf3ba64b343498b60fc3c129579",
+  "pinned_commit": "59d08a9c5e9f9d3ce96ed9d2353c68b70169cc1a",
+  "lab_build": true,
+  "branch": "dq8",
+  "base": "65e4e6b0",
+  "version": "0.1.1",
+  "cuda_arch": "sm_121"
+ },
+ "draft": {
+  "repo": "incoai/Inkling-2-Mini-DFlash2",
+  "revision": "4f9088ea66c21f2b99ed657d1941c306b03e84d2",
+  "dir": "/home/spark/models/Inkling-2-Mini-DFlash2",
+  "checkpoint_mb": 990.0
+ },
+ "metrics": {
+  "staged_gbps_warm": 229.4,
+  "staged_gbps_cold": 120.3,
+  "staged_us_one_of_each_warm": 172.1,
+  "staged_us_one_of_each_cold": 328.3,
+  "staged_ms_proposal_weights_cold": 1.97,
+  "scalar_gbps_warm": 123.7,
+  "scalar_gbps_cold": 112.7,
+  "scalar_ms_proposal_weights_cold": 2.10,
+  "speedup_isolated": 1.85,
+  "speedup_cold": 1.07,
+  "correct_elements": 5760,
+  "correct_of": 5760,
+  "determinism_bit_differences": 0,
+  "row_invariance_bit_differences": 0,
+  "registers": 63,
+  "spills": 0,
+  "smem_bytes": 27136,
+  "hmma_per_body": 24,
+  "hmul2_per_body": 48,
+  "decode_share_cold_pct": 21,
+  "bare_pattern_gbps": 288,
+  "budget_ms": [0.9, 1.1],
+  "expected_proposal_ms": 3.1,
+  "proposal_ms_before": 4343,
+  "proposal_ms_after_estimate": 4220
+ },
+ "results": [
+  {"what": "the six shapes, weights L2-resident", "file": "raw/bench-warm.txt"},
+  {"what": "the six shapes, 208 MB of distinct cold weights per pass and the proposal total", "file": "raw/bench-cold.txt"},
+  {"what": "the correctness, determinism, row-invariance and scalar-agreement proof", "file": "raw/verify.txt"},
+  {"what": "the ablation (decode, consume, the bare pattern) and the invalid-constant trap", "file": "raw/ablations.txt"},
+  {"what": "the variant sweeps: warps, K-block, prefetch, split-K, super-block, burst", "file": "raw/variants.txt"},
+  {"what": "SASS: registers, spills, the mma and the dequant", "file": "raw/sass.txt"}
+ ],
+ "tests": [
+  {
+   "bin": "tools/verify.cu (host f64 reference, 6 cases) + tools/bench.cu + tools/cold.cu on a copy of the landed kernel",
+   "filter": "m=8 n=64 k=256 (512 elements), n=256 k=1024/2304, m=1, m=3; determinism; row invariance m=1..8; the scalar agreement",
+   "passed": 6,
+   "failed": 0
+  }
+ ],
+ "gate_fail_reason": "the cold weight read is 120.3 GB/s, so the draft's weights cost 1.97 ms against the 0.9-1.1 budget: the isolated gate (>= 200 GB/s, 229.4) holds and the kernel is correct, but the per-K-block consume (barrier, ldmatrix, mma) holds the cold read at ~152 where the bare pattern reaches 288; the in-situ acceptance is handed to the integration lane with commit d30e6cc2"
+}

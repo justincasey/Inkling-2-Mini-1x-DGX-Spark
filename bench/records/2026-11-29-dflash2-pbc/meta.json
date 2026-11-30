@@ -1,0 +1,26 @@
+{
+ "name": "dflash2-pbc",
+ "date": "2026-11-29",
+ "gate": "dflash2-pbc",
+ "result": "fail",
+ "node": "node-1",
+ "recipe": {"commit": "54a21ca3f1f05c1e3772f7d9033c732d279af4ed"},
+ "pack": {"repo": "vcruz305/Inkling-2-Mini-SAGE-REXL3-4.23bpw", "revision": "44c78c9d229b43dd45e41506071b9f5f939bed44"},
+ "engine": {"commit": "90b89271a3df6c7af620f20e22f5252cb8cdf004", "pinned_commit": "59d08a9c5e9f9d3ce96ed9d2353c68b70169cc1a", "lab_build": true, "dirty": false},
+ "draft": {"repo": "incoai/Inkling-2-Mini-DFlash2", "revision": "4f9088ea66c21f2b99ed657d1941c306b03e84d2"},
+ "metrics": {
+  "proposal_us_bf16": 5958.0,
+  "proposal_us_e4m3": 4289.0,
+  "proposal_us_e2m1": 7358.0,
+  "acceptance_p1_bf16": 0.6789,
+  "acceptance_p1_e4m3": 0.0,
+  "acceptance_p1_e2m1": 0.0,
+  "blocks": 5008,
+  "window8_ms": 38.65
+ },
+ "gate_fail_reason": "the block-scaled draft paths run but propose garbage: acceptance 0 at every position of 5008 blocks for both 8-bit (E4M3 + E8M0 32x32) and 4-bit (E2M1 + E8M0 row x 32); their proposal times (4289 / 7358 us) are not usable, and the isolated kernel-vs-bf16 check was built but not run (GPU lock)",
+ "results": [
+  {"what": "8-bit run, every DFLASH2 line", "file": "raw/quant8.log"},
+  {"what": "4-bit run, every DFLASH2 line", "file": "raw/quant4.log"}
+ ]
+}

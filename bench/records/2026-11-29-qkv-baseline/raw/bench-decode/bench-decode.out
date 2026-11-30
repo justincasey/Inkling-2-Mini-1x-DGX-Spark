@@ -1,0 +1,11 @@
+METRIC decode_acceptance=0.549
+METRIC decode_c1_tok_s=93.139
+METRIC decode_c4_tok_s=117.14
+METRIC decode_c8_tok_s=140.467
+METRIC decode_code_tok_s=130.859
+METRIC decode_json_tok_s=99.292
+METRIC decode_prose_tok_s=52.742
+METRIC decode_structured_tok_s=89.663
+METRIC decode_tokens=2048
+METRIC decode_tokens_per_round=2.4586
+PASS pin

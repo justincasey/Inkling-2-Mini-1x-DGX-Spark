@@ -1,0 +1,9 @@
+source: /home/spark/inkling-2-mini-1x-dgx-spark/logs/glue-off2.sqlite (2026-11-29, engine 59d08a9c), one proposal graph (131 nodes) of 41:
+ 1508.7 us  linear_kernel<(int)12, (int)2, (int)8, (int)1, (int)1>  grid 1571x1x1   <- K2 = 12 = SIX bits, the EXL3 kernel, 201,088 columns
+   60.6 us  linear_kernel<(int)8, (int)2, (int)8, (int)1, (int)1>   grid 72x1x1
+   60.0 us  slim_pick_kernel                                       grid 48x1x1
+   58.0 us  markov_in_kernel                                       grid 1x1x1
+   47.5 us  linear_kernel<(int)8, ...>                             grid 18x16x1   (x3)
+   40.5 us  slim_scan_kernel                                       grid 197x1x1   (197 x 1024 = 201,728 ~ 201,088: the fold read)
+   ... 7 x slim_pick (20-60 us) + 7 x slim_scan (15 us) + 7 x markov_in (17-58 us) + 7 x markov_gate (8 us) = the Markov head
+arithmetic: 347.5 MB (6-bit, 201,088 x 2304) / 1.5087 ms = 230 GB/s; a 103.0 MB bf16 read at that rate would take 0.44 ms

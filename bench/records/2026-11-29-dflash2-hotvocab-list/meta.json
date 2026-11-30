@@ -1,0 +1,107 @@
+{
+ "name": "dflash2-hotvocab-list",
+ "date": "2026-11-29T18:15:00Z",
+ "gate": "dflash2-hotvocab-list",
+ "result": "fail",
+ "node": "node-2",
+ "recipe": {
+  "commit": "c33d47e",
+  "dirty_files": [
+   "bench/records/2026-11-29-dflash2-hotvocab-list/"
+  ]
+ },
+ "pack": {
+  "repo": "vcruz305/Inkling-2-Mini-SAGE-REXL3-4.23bpw",
+  "revision": "44c78c9d229b43dd45e41506071b9f5f939bed44",
+  "dir": "/home/spark/models/Inkling-2-Mini-SAGE-REXL3-4.23bpw"
+ },
+ "engine": {
+  "commit": "a5cd93db39a94353cd724a15b4372b8f24e5cac5",
+  "sha256": "313eaec66a80b24cab7847fc05af991d551dcc0b241de9fef4346002ad7a9838",
+  "branch": "dq8",
+  "lab_build": true,
+  "pinned_commit": "59d08a9c5e9f9d3ce96ed9d2353c68b70169cc1a",
+  "upstream_base": "02ef8cba920e1a86b911c6e20c248c43724ddd66",
+  "commits": ["171346a9", "e1625341", "a5cd93db"]
+ },
+ "draft": {
+  "repo": "incoai/Inkling-2-Mini-DFlash2",
+  "revision": "4f9088ea66c21f2b99ed657d1941c306b03e84d2",
+  "dir": "/home/spark/models/Inkling-2-Mini-DFlash2"
+ },
+ "config": {
+  "PROFILE": "bootstrap",
+  "SPEC": "dflash2",
+  "DRAFT_QUANT": "bf16",
+  "PREFIX_CACHE": "off",
+  "EXTRA_ENV": "REXL3_INKLING2_LOOP_SPEC_POLICY=fixed REXL3_INKLING2_LOOP_SPEC_TOKENS=3 REXL3_DRAFT_HOTVOCAB=<ranges file> (list arm only; the off arm omits the last word)"
+ },
+ "corpus": {
+  "source": "wikimedia/wikipedia via datasets-server rows, 20231101.{en,de,pl,zh}",
+  "tokenizer": "pack tokenizer.json (200,058)",
+  "split": "by document, deterministic shuffle, lighter half",
+  "build_tokens": {"en": 1286560, "de": 1271623, "pl": 1200396, "zh": 1373963},
+  "held_tokens": {"en": 1291844, "de": 1274883, "pl": 1215778, "zh": 1369363},
+  "docs": {"en": 400, "de": 400, "pl": 991, "zh": 400},
+  "eval_overlap_dropped": 0,
+  "eval_overlap_checked_docs": 2191,
+  "eval_prompt_texts": 295
+ },
+ "coverage": {
+  "32768":  {"cols": 32768,  "ranges": 89,  "held": {"en": 0.8162, "de": 0.7118, "pl": 0.6975, "zh": 0.7612}},
+  "65536":  {"cols": 65536,  "ranges": 164, "held": {"en": 0.8974, "de": 0.8141, "pl": 0.8127, "zh": 0.8839}},
+  "98304":  {"cols": 98304,  "ranges": 179, "held": {"en": 0.9473, "de": 0.8830, "pl": 0.8919, "zh": 0.9399}},
+  "131072": {"cols": 131072, "ranges": 168, "held": {"en": 0.9789, "de": 0.9370, "pl": 0.9471, "zh": 0.9719}},
+  "147456": {"cols": 147456, "ranges": 166, "held": {"en": 0.9868, "de": 0.9579, "pl": 0.9686, "zh": 0.9828}}
+ },
+ "metrics": {
+  "min_coverage_64k": 0.8127,
+  "min_coverage_128k": 0.9370,
+  "min_coverage_144k": 0.9579,
+  "size_meeting_gate_cols": 147456,
+  "head_us_full": 1500.0,
+  "head_us_144k": 1090.0,
+  "head_us_64k": 460.0,
+  "proposal_us_full": 6893.5,
+  "proposal_us_144k": 6485.5,
+  "proposal_us_64k": 5850.0,
+  "ranges_144k": 166,
+  "added_mib_144k": 251,
+  "added_mib_64k": 112,
+  "all_median_tok_s_list": 70.01,
+  "all_median_tok_s_off": 70.22,
+  "all_geomean_tok_s_list": 69.71,
+  "all_geomean_tok_s_off": 69.72,
+  "step_ms_list": 35.63,
+  "step_ms_off": 36.07,
+  "tokens_per_step_list": 2.500,
+  "tokens_per_step_off": 2.525,
+  "p1_acceptance_list": 0.6858,
+  "p1_acceptance_off": 0.6959,
+  "p1_acceptance_delta": -0.0101,
+  "replies_identical": 73,
+  "replies_total": 73,
+  "spec_gate": 1,
+  "harness_failed_requests": 0
+ },
+ "results": [
+  {"what": "the corpus fetch and split, per language, and the zero-overlap check", "file": "raw/corpus-fetch.log"},
+  {"what": "the eval-overlap drop count (0 of 2,191 documents)", "file": "raw/eval-overlap.txt"},
+  {"what": "the coverage table at 32K/64K/96K/128K/144K, held-out and build, and the free-form ceiling", "file": "raw/coverage.txt"},
+  {"what": "the per-size coverage and ranges as data", "file": "raw/coverage.json"},
+  {"what": "the 64K and 144K lists as token-id ranges", "file": "raw/ranges-144k.txt"},
+  {"what": "the round trace of the full head, 64K and 144K (proposal us)", "file": "raw/round-trace.txt"},
+  {"what": "the external harness, full mode, list on vs off, per category", "file": "raw/harness-summary.txt"},
+  {"what": "the per-prompt reply identity: 73/73", "file": "raw/identity.txt"},
+  {"what": "per-position acceptance, list vs full", "file": "raw/position-acceptance.txt"},
+  {"what": "PASS spec on the list boot: drafted == serial, 5 solo + 4 concurrent", "file": "raw/spec-gate.json"}
+ ],
+ "tests": [
+  {"bin": "scripts/ops_dev.sh test --lib (PKG=gb-model)", "filter": "draft::tests::token_ranges_become_merged_strips", "passed": 1, "failed": 0},
+  {"bin": "scripts/ops_dev.sh test --lib (PKG=gb-model)", "filter": "draft::tests::a_vocabulary_the_kernel_could_not_keep_exact_is_refused", "passed": 1, "failed": 0},
+  {"bin": "scripts/ops_dev.sh test --lib (PKG=gb-model)", "filter": "costs::tests::a_hotvocab_file_is_read_and_a_bad_one_is_refused_by_name", "passed": 1, "failed": 0},
+  {"bin": "scripts/ops_dev.sh test --lib (PKG=gb-model)", "filter": "costs::tests::the_draft_vocabulary_switch_parses_names_and_ranges", "passed": 1, "failed": 0},
+  {"bin": "scripts/ops_dev.sh test --lib (PKG=gb-cuda)", "filter": "dflash2::tests::gpu_tests::remap_ids_follows_the_ranges", "passed": 1, "failed": 0}
+ ],
+ "gate_fail_reason": "coverage at the requested sizes: 64K covers 81.3-89.7% of held-out text a language, 128K 93.7 (de) / 94.7 (pl) — below the 95% gate; a list can only keep whole 128-column strips and the 64K most frequent types occupy 1,538 of 1,571 strips. The smallest list that meets the gate is 147,456 columns in 166 ranges, and at that size the head falls 1.50 -> ~1.09 ms (408 us of the round, step 36.07 -> 35.63), not the ~1 ms a 64K list was sized for. Everything else passed: 73/73 replies identical with the list on and off, PASS spec, p1 acceptance -0.0101."
+}

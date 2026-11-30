@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # the final measurement + exactness battery on one fresh server of the engine under test
 set -u
-cd $HOME/projects/inkling2-mini-k-round
+cd /Users/justin/projects/inkling2-mini-k-round
 U=http://node-4:8000
 O=/tmp/rnd/final; mkdir -p $O
 ./inkling2mini.sh start 2>&1 | tail -1
@@ -15,13 +15,13 @@ python3 bench/tools/specbench.py --url $U --out $O/specbench.json --label final 
 python3 bench/tools/homo_c4.py --url $U --out $O/homo.json 2>&1 | tail -6
 # 5. exactness
 python3 bench/tools/exactness.py record $O/exact.json --max-tokens 128 --label final > $O/exact-record.out 2>&1; tail -1 $O/exact-record.out
-python3 bench/tools/exactness.py diff $HOME/projects/inkling2-mini-k-round/bench/records/2026-11-23-graph-exact/raw/graph-9fa93ea/exact.json $O/exact.json 2>&1 | tail -2
+python3 bench/tools/exactness.py diff /Users/justin/projects/inkling2-mini-k-round/bench/records/2026-11-23-graph-exact/raw/graph-9fa93ea/exact.json $O/exact.json 2>&1 | tail -2
 python3 -c "
 import json,hashlib
 d=json.load(open('$O/exact.json'))['replies']
 print('replies sha256',hashlib.sha256(json.dumps(d,sort_keys=True,separators=(',',':')).encode()).hexdigest())"
 python3 bench/tools/exactness.py concurrent --max-tokens 64 > $O/concurrent.out 2>&1; tail -2 $O/concurrent.out
-python3 bench/tools/bench.py --url $U --model inkling-2-mini-1x-dgx-spark --max-model-len 262144 --phases warm,decode,conc,prefill-32k --ref $HOME/projects/inkling2-mini-k-round/bench/records/2026-11-23-graph-exact/raw/pinned-replies-engine-51f2993.json > $O/bench-ref.out 2> $O/bench-ref.err; grep -E "PASS|FAIL" $O/bench-ref.out $O/bench-ref.err | tail -3
+python3 bench/tools/bench.py --url $U --model inkling-2-mini-1x-dgx-spark --max-model-len 262144 --phases warm,decode,conc,prefill-32k --ref /Users/justin/projects/inkling2-mini-k-round/bench/records/2026-11-23-graph-exact/raw/pinned-replies-engine-51f2993.json > $O/bench-ref.out 2> $O/bench-ref.err; grep -E "PASS|FAIL" $O/bench-ref.out $O/bench-ref.err | tail -3
 python3 bench/tools/specedge.py --url $U --out $O/specedge.json > $O/specedge.out 2>&1; tail -3 $O/specedge.out
 python3 bench/tools/gates.py spec $O/gates-spec.json --max-tokens 128 > $O/gates-spec.out 2>&1; tail -3 $O/gates-spec.out
 python3 bench/tools/gates.py cache $O/gates-cache.json --max-tokens 64 > $O/gates-cache.out 2>&1; tail -3 $O/gates-cache.out

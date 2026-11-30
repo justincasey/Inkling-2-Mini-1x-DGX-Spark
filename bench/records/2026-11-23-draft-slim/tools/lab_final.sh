@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # lab_final.sh: after the A/B (the GPU idle), under the 2,200 MHz cap: the proposal's lab timings at 4,096 and 32,768 positions with DraftSlim off and on
 # (1, 2, 4 requests), the agreement of DraftSlim with the full head on the real-feature cases, and an nsys timeline of one proposal.
-export NODE=node-1 LAB_SRC=$HOME/projects/rexl3-inkling2-loop-slim NODES=node-1
-cd $HOME/projects/inkling2-mini-k-slim
+export NODE=node-1 LAB_SRC=/Users/justin/projects/rexl3-inkling2-loop-slim NODES=node-1
+cd /Users/justin/projects/inkling2-mini-k-slim
 O=/tmp/slim/final-lab; mkdir -p $O
 scripts/gpu_cap.sh $NODES > $O/gpu-cap.txt 2>&1 || { echo "the GPU cap did not apply"; exit 1; }
 ORA=REXL3_INKLING2_LOOP_DSPARK_ORACLE=/home/spark/inkling-2-mini-1x-dgx-spark/fixtures/dspark

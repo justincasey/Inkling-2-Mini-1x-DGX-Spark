@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # shipping-defaults session of the final engine: start, exactness record, bench decode x4, specbench, specedge, gates spec/cache, bench.py --ref, stop
-TAG=$1; O=/tmp/fuse/$TAG; mkdir -p $O; cd $HOME/projects/inkling2-mini-k-fuse
+TAG=$1; O=/tmp/fuse/$TAG; mkdir -p $O; cd /Users/justin/projects/inkling2-mini-k-fuse
 ./inkling2mini.sh start > $O/start.log 2>&1 || { tail -5 $O/start.log; exit 1; }
 python3 bench/tools/exactness.py record $O/exactness.json --max-tokens 128 --label "$TAG" > $O/exactness.out 2>&1
 python3 bench/tools/exactness.py diff /tmp/fuse/base2/exactness.json $O/exactness.json > $O/exactness-diff.out 2>&1

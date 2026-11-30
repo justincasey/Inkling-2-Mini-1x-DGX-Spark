@@ -1,0 +1,19 @@
+engine 9f4fcbea, node-1, greedy, 256 tokens, four prompts a category from /tmp/extharness/prompts/extharness-v1.json
+(ids and messages only in raw/tree-prompts.json; this record names no third-party product)
+
+category     drafts/round  accept/offered draft  tok/step (1 + accepted/rounds)  rounds
+prose                 1.36                  0.412                        1.562     653
+code                  2.59                  0.538                        2.394     426
+structured            3.13                  0.454                        2.423     421
+multilingual          0.71                  0.399                        1.285     794
+
+per prompt (drafts/round):
+prose        prose-11 2.30  prose-04 1.65  prose-07 1.22  prose-08 0.70
+code         code-09 1.51   code-06 3.33   code-02 2.96   code-12 3.29
+structured   structured-09 2.77  structured-11 2.92  structured-06 3.30  structured-05 3.76
+multilingual multilingual-03 1.26  multilingual-04 0.18  multilingual-07 1.20  multilingual-01 0.54
+
+comparison (catalogue's stock profile for the same drafter class): acceptance by position 0.57/0.29/0.14/0.08
+over 7 offered drafts = 1.08 accepted a round = 0.154 accepted per OFFERED draft.
+ours: 0.399-0.538 accepted per offered draft, i.e. 2.6-3.5x the stock's accuracy per draft, and 1.56-2.42 tok/step
+because we OFFER 0.71-3.13 drafts a round where the stock offers 7.

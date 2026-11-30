@@ -1,0 +1,6 @@
+PROBE usage ids    24: status 200 completion_tokens 24 finish_reason "stop"
+PROBE usage ids    64: status 200 completion_tokens 64 finish_reason "stop"
+PROBE usage ids   104: status 200 completion_tokens 104 finish_reason "stop"
+PROBE usage ids   254: status 200 completion_tokens 254 finish_reason "stop"
+PROBE usage ids   304: status 200 completion_tokens 256 finish_reason "length"
+PROBE usage ids  1004: status 200 completion_tokens 256 finish_reason "length"

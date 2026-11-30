@@ -38,8 +38,8 @@ warning: unused variable: `bias`
     |         ^^^^ help: if this is intentional, prefix it with an underscore: `_bias`
 
 warning: `gb-cuda` (lib) generated 6 warnings
-   Compiling gb-server v0.1.1 (~/projects/rexl3-inkling2-loop-draftwire/crates/server)
-   Compiling gb-model v0.1.1 (~/projects/rexl3-inkling2-loop-draftwire/crates/model)
+   Compiling gb-server v0.1.1 (/Users/justin/projects/rexl3-inkling2-loop-draftwire/crates/server)
+   Compiling gb-model v0.1.1 (/Users/justin/projects/rexl3-inkling2-loop-draftwire/crates/model)
 warning: unnecessary parentheses around function argument
    --> crates/model/src/families/bailing_moe_v3/device.rs:155:12
     |

@@ -1,0 +1,12 @@
+stopped: none
+gpu: nothing of ours
+20:49:12 stop: the server and its guard are gone
+2190 MHz, NVIDIA GB10
+SERVER-RUNNING
+GUARD-RUNNING
+/tmp/rexl3-gpu.lock
+GPU clocks set to "(gpuClkMin 2200, gpuClkMax 2200)" for GPU 0000000F:01:00.0
+All done.
+--- no self-match check (the pgrep lines above match their own command line) ---
+NONE
+lock-free

@@ -55,7 +55,7 @@ Run against `intake/census.json` (python over `modules[*].tensors.trellis.shape[
 | M = 1 decode row, 8-row verify window | `Exl3Weights::forward`, 1..=128 rows, row-invariant | `csrc/exl3_linear.cu:35, 694`; `cuda/exl3_linear.rs:41, 704-744` |
 | prefill rows (4,096) | `forward_big`: 1..65,535 rows, each row bit-equal to the decode path alone or in any window; workspace `ceil(m/16)*16*K*2` | `cuda/exl3_big.rs:1-22`; `csrc/exl3_big.cu:2-3` |
 | K = 6 (and 4, 5) | `bits` 1..8 all codebooks | `csrc/exl3_linear.cu:461-463` |
-| shapes | K, N multiples of 128: all Mini tensors qualify (2304, 3072, 1024, 384, 4096, 201,088). Script mirror of `plan_for` (`:433-446`): q/gate 2304 x 3072 (4,4); k/v 2304 x 1024 (4,4); `wr_du` 2304 x 384 (4,4); `wo` 3072 x 2304 (4,4); unembed 2304 x 201,088 (1,8); vision 1024 x 1024 (2,4), 1024 x 4096 (2,4), 4096 x 1024 / x 4096 / x 2304 (8,4) | existing GPU tests use GLM / MiniCPM shapes (`cuda/exl3_linear.rs:1646-1677`), not these: UNKNOWN until golden |
+| shapes | K, N multiples of 128: all Mini tensors qualify (2304, 3072, 1024, 384, 4096, 201,088). Script mirror of `plan_for` (`:433-446`): q/gate 2304 x 3072 (4,4); k/v 2304 x 1024 (4,4); `wr_du` 2304 x 384 (4,4); `wo` 3072 x 2304 (4,4); unembed 2304 x 201,088 (1,8); vision 1024 x 1024 (2,4), 1024 x 4096 (2,4), 4096 x 1024 / x 4096 / x 2304 (8,4) | existing GPU tests use GLM / MiniCPM shapes (MiniCPM: `cuda/exl3_linear.rs:1646-1677`; GLM: `crates/cuda/tests/exl3_big.rs:119`), not these: UNKNOWN until golden |
 | bias | optional, uploaded as fp16 (`cuda/exl3_linear.rs:599`); the vision biases are BF16 in the pack | exact unless a value leaves fp16's range: UNKNOWN |
 | output | `y` is contiguous `[m, n]` (`:694-699`), no leading dimension | attention takes separate q / r / gate / sink pointers (`csrc/inkling2_attn.cu:75-83`), so four buffers work; vision `qkv_post` wants one `[rows, 3072]` (below) |
 
@@ -229,6 +229,8 @@ Every row is a compile-time constant or assert tied to the Small. Values for the
 Written after the audit, from the host code and its tests (`REXL3_NO_CUDA=1 cargo test -p gb-model --lib --locked families::inkling2_loop::`: 33 passed).
 Paths below are `crates/model/src/families/inkling2_loop/` on that branch.
 
+**Status (2026-11-24).** This section describes the host lane's branch on the day it was written, as the audit does for `82bbda0`. Finding 1 (the template engine rejects `{% generation %}`) was fixed by topic 21 of the series (`docs/ENGINE_EXPORT.md`); findings 4 and 5 name that branch's `memory::UNPRICED` and `REQUIRED`, and the pin has its own of each.
+
 | Audit row / UNKNOWN | Status | Where |
 |---|---|---|
 | row 10 (single-K bind, config parse) | done on the host side: config parses the real Mini config (no `bits`, `head_bits`, `codebook`, `out_scales`, `note`); K and codebook are read per group from the trellis and marker; mixed K inside a layer and inside an expert binds and is reported as a census | `config.rs`, `bind.rs` (`KCensus`), commit `4489015` |
@@ -240,7 +242,7 @@ Paths below are `crates/model/src/families/inkling2_loop/` on that branch.
 Findings the audit did not have:
 
 1. **The Mini's `chat_template.jinja` does not open in the server's template engine**: `chat template failed: syntax error: unknown statement generation (in chat:129)` (`{% generation %}` wraps assistant messages; the template also builds `rendered` with `{% set %}...{% endset %}` and serialises tool-call arguments with `dictsort`). The format entry accepts the Mini's architecture names (commit `48e1f06`), but a chat request cannot be rendered until the template engine learns `generation` (a Mini-specific format or an engine change). This is outside kernels and outside step 4.2; it blocks any chat smoke gate. Checked once with a throwaway test against the pack's template at the pinned revision; not committed.
-2. **`dspark.cu:60` `PER = H / NT_ROW`** is 9 at 4,608 and 4.5 at 2,304 (already in section 6); `dims::tests` asserts `2304 % 512 == 256`, so a stale reading of this row fails a test.
+2. **`csrc/inkling2_dspark.cu:60` `PER = H / NT_ROW`** is 9 at 4,608 and 4.5 at 2,304 (already in section 6); `dims::tests` asserts `2304 % 512 == 256`, so a stale reading of this row fails a test.
 3. **The loop cross-pass query tensors** hold `2 x core layers` rows (`[24, 2304]` for 12 core layers): a weight formula that writes `2 x layers` is right only by coincidence at the shipped config; the bind and the weight model use `2 x core` and a test compares them byte for byte on the fixture.
 4. **Planning is not allowed to price what is not sized**: `memory::UNPRICED` names five buffers the kernels do not size yet (attention partials and row plans at 24 / 8 / 3, conv row descriptors, loop message buffers, EXL3 input-rotation workspace, drafter per-proposal scratch); lanes B and C move each into `step_items` with its kernel, and the 5 GiB reserve covers the rest until then. The listed buffers total less than the reserve (tested).
 5. Registration: `Registry::global()` lists `inkling2_loop` after `inkling2`; its `build` refuses by name until the seven components of `REQUIRED` are in `BUILT_COMPONENTS`. Lane C owns `inkling2/mod.rs` (audit section 9); the Mini's component names are the `inkling2_loop_*` ones in `inkling2_loop/mod.rs`, so no lane edits another's list.

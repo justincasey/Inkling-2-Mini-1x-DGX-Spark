@@ -1,0 +1,15 @@
+# the external harness, full mode, 73 prompts x 256 tokens, c=1, T=0, effort low; node-2, engine a5cd93db,
+# SPEC=dflash2 (fixed depth 3), PREFIX_CACHE=off. list = REXL3_DRAFT_HOTVOCAB=ranges-144k.txt; off = full head.
+
+category       n list median off median list step ms off step ms list tok/step off tok/step
+agentic       12       73.55      74.29        36.21       36.50         2.728        2.757
+code          14       74.09      73.24        35.45       35.96         2.589        2.589
+longctx        9       72.43      71.50        37.06       37.46         2.684        2.684
+multilingual   8       51.12      52.66        35.13       35.59         1.802        1.862
+prose         18       67.78      67.73        35.19       35.54         2.394        2.429
+structured    12       74.70      74.08        35.67       36.21         2.670        2.727
+ALL           73       70.01      70.22        35.63       36.07         2.500        2.525
+
+geomean over prompts: list 69.71, off 69.72; aggregate tokens/s: list 68.47, off 68.52
+sentinel (4 repeated prompts, identical text): list 4/4, off 4/4
+failed requests: 0 both arms; valid_decode 73 both

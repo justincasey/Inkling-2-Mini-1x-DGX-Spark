@@ -154,6 +154,8 @@ of 256 keys one after the other in one CTA, 77 us a tile, a dependent V load a k
 | the proposal in a graph per request count (`5f39463`) | 6.632 / 7.104 / 8.159 | -0.20 ms |
 | final engine (`24a04af`, a later run) | 6.690 / 7.161 / 8.208 | **-1.76 ms (-21%)** at one request; 32K: 7.33 / 8.44 / 11.37 |
 
+The one-request values of the three middle rows (7.916, 6.831, 6.632) are in `fuse-decode`'s README text only: no saved output carries them (`raw/timeline-proposal-final.txt` ends at 6,628.1 us, one proposal's kernel timeline, a different quantity); their 2- and 4-request values (8.401 / 9.477, 7.313 / 8.395, 7.104 / 8.159) are in no record. The first row (8.45) is in the `meta.json` of `fuse-baseline` and `fuse-decode`, the last (one request 6.69, 32K 7.33) in `fuse-decode`'s `meta.json`.
+
 Real texts: 6.90 / 7.54 / 8.93 ms at 4K and 7.52 / 8.81 / 12.02 at 32K (final engine). What is left of 6.7 ms at one request: seven Markov steps 3.4 ms (the table read is at its
 ceiling), the unembed 1.5, attention 0.9 (the global layer still takes 37 us a tile where the arithmetic wants about 10: not understood without a kernel profiler), layers 0.7.
 
@@ -170,6 +172,8 @@ ceiling), the unembed 1.5, attention 0.9 (the global layer still takes 37 us a t
 Stopped: L2 prefetch of weights (three variants, one lane, one in-kernel), controller launch fusion (one variant). Not tried: the router chain (select, remap, group, rot_in: 11 us a visit,
 about 0.3 ms), the MoE kernel's own efficiency (gate/up and down at roughly 80 to 90% of the ceiling), a faster global attention in the drafter.
 
+Rows 1 to 4 are the DecodeFuse lane's report of builds that were reverted. `fuse-decode`'s README keeps the one-row figures 19,011 / 19,119 / 19,078 / 19,139 us and the rounded 33.4 ms (row 1, 8 rows) and 20.6 ms (row 4) as text; no saved output carries any figure of rows 1 to 4, neither those nor the other values (19,132, 19,529 and 23,191 us at one row; 32,911, 33,214, 32,939 and 36,992 us at 8 rows; the exact 33,414 and 20,616). Row 0's 19,146 us is in `fuse-baseline`'s `meta.json`.
+
 **The serial step is bandwidth and dependency bound.** The DRAM floor is 14.3 ms, the step 19.1; what is left is five to six us of dependent hops a kernel pair, forty-odd pairs a
 visit, and kernels that cannot fill the bus on their own (`wk`/`wv` at 95 GB/s, `wr` at 55); the measured remedies that move bytes earlier (L2 warm-up) trade one wait for another, and the
 fusions that remove a launch gain less than the noise. Serial decode is unchanged by this lane: 53.51 / 51.56 tok/s (short / 4K), c = 4 100.83.
@@ -177,7 +181,7 @@ fusions that remove a launch gain less than the noise. Serial decode is unchange
 ## The drafted round: host side, chain and budget (plan item RoundOverhead; `bench/records/*-round-baseline`, `-round-overhead`, `-round-exact`)
 
 `decode_mean4_tok_s` (c = 1 mean of `bench decode`'s prose, code, structured, JSON; drafter on) went from 81.63 (`1d53344`) to **84.01** (`5cc464e`); the 100 target is not met. Where a drafted round goes
-(`bench/tools/roundtrace.py`, `REXL3_ROUND_TRACE=1`: one `event=round_trace` line a round with host-clock offsets of each phase; `bench/tools/nsys_rounds.py` on an nsys export of the server,
+(`bench/tools/roundtrace.py`, `REXL3_ROUND_TRACE=1`: one `event=round_trace` line a round with host-clock offsets of each phase; `bench/records/2026-11-23-round-baseline/tools/nsys_rounds.py` on an nsys export of the server,
 started with `SERVE_WRAP='nsys profile -t cuda,nvtx --cuda-graph-trace=node --delay 80 --duration 13 --kill none -f true -o NAME' ./inkling2mini.sh start`):
 
 | phase of a c = 1 code round (`1d53344`) | ms |
@@ -214,13 +218,13 @@ the proposal. Acceptance of the copy is learnt by sampling mode, match-length bu
 
 **What a Markov step reads and computes, per request** (4,096 positions, one request; `fuse-baseline/profile/timeline-proposal-final-one-request.txt`, 6.65 ms: three draft layers 1.74 ms, the
 unembed 1.51 ms, then seven steps of about 485 us). Step `i` takes the 3-launch EXL3 `rnn_proj` over `[state | markov_w1(prev)]` (2 MB read, 11 us), the gate kernel (9 us: `state`, `latent`),
-then `markov_logits_kernel` (446-462 us): for **every one of the 200,058 rows** `v` the fp32 dot of `latent` (256) with `fold_w[v]` (the whole 102.9 MB table: 231 GB/s, its floor),
+then `markov_logits_kernel` (446-462 us): for **every one of the 200,058 rows** `v` the fp32 dot of `latent` (256) with `fold_w[v]` (the whole `[201,088][256]` bf16 table, 103.0 MB with its padding rows: 231 GB/s, its floor),
 `bias = bf16(dot + fold_b[v])`, `x = bf16(base_i[v] + bias)`, `logit = bf16(30 tanh(x / 30))`, written as f32 (0.8 MB), then the split top-1 (22 + 4 us) and a copy. `latent` is the step's own output of
 the gate, so **nothing of the table read can be hoisted or shared between steps** (each step's `latent` needs the previous step's argmax through `markov_w1(prev)`): idea (b), "read the table once", is
 impossible for this recurrence, and with seven steps the bytes are seven reads. Only the argmax of a step is used: that is what is avoidable.
 
 **Ideas, in the order tested, with their data** (numpy on the dump of `fold_w`, `fold_b`, the base rows and the latents of 77 real-feature positions x 7 steps = 539 steps, `draft-slim/tools/a1.py` .. `a4.py`;
-the engine's own lab test `slim_picks_the_full_heads_winner` then checks 1,197 anchors x 7 steps = 8,379 steps in the kernels themselves):
+the engine's own lab test `slim_picks_the_full_heads_winner` then checks 1,197 anchors x 7 steps = 8,379 steps in the kernels themselves; the dump and the scripts' printed output are not in the record, so the counts of this table are the lane's report, not a record):
 
 | idea | evidence | verdict |
 |---|---|---|

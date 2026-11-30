@@ -1,0 +1,3 @@
+PF_TOTAL rep=0 tokens=135168 chunk=8192 s=73.846 tok_s=1830.4
+PF_DIGEST=fc64460aa9915e43f4d686fa259ab875e65c1386c684654e283828ecd31a9f02
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 86.95s

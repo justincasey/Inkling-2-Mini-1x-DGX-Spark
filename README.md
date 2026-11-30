@@ -7,11 +7,22 @@ concurrent == solo, chunk width changes no byte, boot to boot).
 
 > **Status (2026-11-24): served on one Spark. The final run at the pin passes 18 of its 19 gate records; the tool-call gate scores 25 of 28 and is recorded as a fail**
 > (`bench/records/2026-11-23-final-quality-tools/`). **The owner's three speed stretch targets were not met** (table below). `./autoresearch.sh` is the lab's bring-up ladder:
-> 52 of its 55 rungs stand there, and the three that do not are those targets. It checks each node record's engine commit against the lab's private development checkout of the
+> 57 of its 60 rungs stand there (segment 9 hardened four rungs and added five for the records written after the close; segment 10 ties each speed target to its exactness rung;
+> segment 8 had 52 of 55), and the three that do not are those targets. It checks each node record's engine commit against the lab's private development checkout of the
 > engine (`ENGINE_SRC`), whose commits are not in the public series, so the rungs that make that check cannot pass outside the lab; the records and `scripts/records_index.py`
 > are the evidence a clone can read. Every measured number in the Results table is read from a record in `bench/records/` by `scripts/records_index.py`; the bounds quoted in the targets table are arithmetic from the documents it cites.
 >
 > The series is offered to REXL as https://github.com/REXL3/REXL3/issues/196; branch `inkling2-mini` of justincasey/REXL3.
+
+> **2026-11-29 — the decode configuration this recipe claims, and the engine on REXL3 v0.1.3.** `SPEC=auto DRAFT_PICK=auto DRAFT_QUANT=8
+> PREFIX_CACHE=off` (the trained DFlash2 draft, chosen per stream, 8-bit at load) takes the 73-prompt public harness from the pack drafter's
+> 70.9 ALL / 58.4 prose to **75.6 ALL / 70.9 prose** (two boots; 73/73 replies byte-identical), and **76.3 ALL** after the v0.1.3 merge;
+> the shipped default remains `SPEC=dspark`. Quality is unchanged: `inkqc` 295 items x 3 seeds, **287/284/286 on both arms**, **885 of 885
+> reply hashes equal**. The REXL3 **v0.1.3** merge (`e496c51b`, six conflict resolutions) passes `bench pin` 7 of 7, `bench spec`, and
+> reproduces all 73 replies; it is published as branch `upstream-v013-export` of justincasey/REXL3 (`967926d`) and filed as
+> https://github.com/REXL3/REXL3/issues/199. The 2,200 MHz clock cap costs **1.8 %** (the module settles at 2,450 MHz by its own DVFS);
+> a vocabulary-restricted draft head measured **slower** (75.96 against 76.36) and does not ship. Records: `2026-11-29-quality-arms`,
+> `2026-11-29-rexl3-v013-port`, `2026-11-29-clock-cap-ab`, `2026-11-29-dflash2-hotvocab-v013`.
 
 ## Results
 
@@ -90,28 +101,20 @@ curl -s http://<node>:8000/v1/chat/completions -H 'Content-Type: application/jso
 - **Reasoning:** `reasoning_effort` is one of `none`, `minimal`, `low`, `medium`, `high` (the default), `xhigh`, `max`. The model reasons briefly even at `none`.
 - **Images:** a content part `{"type": "image_url", "image_url": {"url": "data:image/png;base64,..."}}` in a user message.
 - **Tools:** the standard OpenAI `tools` array; the call comes back in `tool_calls`.
-- **Other profiles:** `PROFILE=long ./inkling2mini.sh start` (2 lanes x 1,048,576) or `max` (4 lanes x 1,048,576, little memory headroom: `docs/FIT.md`). Both were measured on the older engine `918e6854bb9d`
-  with the drafter off (records `profile-long` and `profile-max`, the `engine` column above); neither has been booted at the pin with the shipping defaults, and the memory plan is optimistic by about 1.35 GiB
-  at `max` with the drafter and the vision tower (Limits). `SPEC=none` turns the drafter off. `PREFIX_CACHE=off`, `VISION=off`: `.env.example` documents every key.
-- **Logs and measurements:** `./inkling2mini.sh logs`, `./inkling2mini.sh bench help` (`bench all` is the gate set; each prints `PASS id` or `FAIL id`).
+- **Other profiles:** `PROFILE=long ./inkling2mini.sh start` (2 lanes x 1,048,576) and `PROFILE=max` (4 lanes x 1,048,576) both boot at the pin with the shipping defaults (`SPEC=dspark PREFIX_CACHE=on VISION=on`, the cache at `auto`, no extra flags;
+  record `2026-11-24-profile-pin`, node-3). `long` leaves 36.0 GiB at ready (guard minimum 34.6 GiB). `max` leaves 11.7 GiB at ready and its guard minimum is 9.12 GiB, only 1.12 GiB over the engine's 8 GiB floor: run nothing else on the node and keep
+  the cache at `auto`. A cold 1,042,547-token prompt takes about 1,910 s (32 minutes), past the old 1,800 s request deadline; the engine raises the deadlines to 14,400 s above a 524,288-token window by itself, so no flag is needed.
+  Four cold 1M-token prompts at once on `max` took 7,639 to 7,658 s each (wall 7,682 s). Not measured: two concurrent 1M prompts on `long`, images under load at a 1M window, a boot with a cold page cache (the pack was cached, hence boots of 17 to 21 s).
+  `SPEC=none` turns the drafter off. `PREFIX_CACHE=off`, `VISION=off`: `.env.example` documents every key.
+- **The trained DFlash2 draft:** `SPEC=dflash2` drafts with `incoai/Inkling-2-Mini-DFlash2` (a 990 MB bf16 sidecar at `DRAFT_DIR`, default
+  `/home/spark/models/Inkling-2-Mini-DFlash2`) instead of the pack's own block drafter: the same four taps of the forward, its own rings and
+  selector, the target's own embedding normalisation for the block's noise rows. `DRAFT_QUANT=bf16|8|4` picks its form on the device
+  (`8` E4M3, `4` E2M1, quantised at load) and is refused by name with any other `SPEC`. It needs `PREFIX_CACHE=off` until its context rings ride
+  in a snapshot (the pair is refused, not run wrong): `.env.example` documents both keys, and the record
+  `bench/records/2026-11-29-dflash2-serve/` holds what it measured. The default stays `SPEC=dspark`.
+- **Logs and measurements:** `./inkling2mini.sh logs`, `./inkling2mini.sh help` (it lists the `bench` phases and what each measures; `bench all` is the gate set; each prints `PASS id` or `FAIL id`).
 - **The other stack on this hardware:** `./inkling2mini.sh restore-other` stops this server, locks the Small's four ranks at the GPU cap with the Small's own controller and starts the Inkling-2-Small TP4 group
   (it needs all four Sparks idle with MemAvailable of 100 GiB or more each, so it cannot run while this server holds a node).
-
-## The engine pin in this copy
-
-`REXL3_COMMIT` in `config/pins.sh` is `fb5e3a7bbe590db3dc7ac039dd44fe751b92e3fc`, the head of the clean `engine/<topic>` series (46 stacked topics, 185 commits on
-upstream `02ef8cba`) that `docs/ENGINE_EXPORT.md` describes; it is on the fork `https://github.com/justincasey/REXL3` as branch `inkling2-mini`.
-**Every record in `bench/records/` was measured at `59d08a9c5e9f`**, a private development head. Its tree equals the pinned commit's except for 25
-weight-derived test files (10.8 MB: slices of real expert tensors and values computed on real tensors) that cannot be redistributed (REXL3's
-`CONTRIBUTING.md` section 8: no model weights or derivatives): `git diff --stat 59d08a9c5e9f <pinned commit> -- . ':(exclude)<each of the 25 paths>'` prints nothing
-(`docs/ENGINE_EXPORT.md`, "Tree identity" and "Test data", has the check and lists the 25 paths by directory). The pinned commit itself has not been built or run on a node by this recipe.
-
-- `./inkling2mini.sh build` stages the engine with `git archive` from a local clone named by `REXL3_SRC`
-  (default `$HOME/projects/rexl3-inkling2-loop`): `git clone https://github.com/justincasey/REXL3.git "$REXL3_SRC"` (the pin is the head of its branch `inkling2-mini`).
-- `./inkling2mini.sh engine-test goldens` needs the withheld files and fails in a public clone (it fails closed); `engine-test host` does not need them.
-- `bench pin` compares against replies recorded at `59d08a9c5e9f`.
-- Not published here for the same reason: `bench/records/2026-11-23-kernels-attn/real/attn_real.bin` and the float planes of
-  `bench/records/2026-11-23-kernels-draft/oracle-planes/` (their sha256 are in the records), listed in `NOTICE`.
 
 ## The GPU clock cap
 
@@ -127,7 +130,7 @@ a sample, not proof of a lock.
 | | |
 |---|---|
 | pack | `vcruz305/Inkling-2-Mini-SAGE-REXL3-4.23bpw` (EXL3 mixed K: experts 4/5-bit, attention / unembed / vision 6-bit, drafter 4-bit) |
-| base model | `thinkingmachines/Inkling-2-Mini` (Apache-2.0): 26.4B total, 3.4B active, looped 24-layer MoE, vision, block drafter |
+| base model | `thinkingmachines/Inkling-2-Mini` (Apache-2.0): 26.4B total, 3.4B active (5.4B effective active with its three passes, per the card), looped 24-layer MoE, vision, block drafter |
 | topology | TP=1, one Spark; the Inkling-2-Small TP4 group is stopped while a node serves this recipe (`docs/CLEANUP.md`, "Services stopped") |
 | engine | REXL3, family `inkling2_loop`, local branch `inkling2-loop` on upstream `main` `02ef8cb`; pin `REXL3_COMMIT`; the clean `engine/<topic>` series for a submission: `docs/ENGINE_EXPORT.md`, notes for REXL: `docs/REXL-PR-NOTES.md` |
 | exact pack size | 15,070,275,721 B in 13 files; weights 14.000 GiB (`intake/manifest.tsv`, `intake/census.json`) |
@@ -148,11 +151,12 @@ a sample, not proof of a lock.
 - The pack is not validated by REXL: it serves with `--allow-unvalidated-pack` (the server says so in `/v1/models`).
 - **The tool-call gate is a recorded fail**: the 60 exact-answer questions are all right, but the tool gate passes 25 of its 28 schema cases. The three misses
   (`order_nested`, `order_two_skus`, `order_standard`) call `run_sql` before `create_order`; there was no invalid call and no unrequested destructive call
-  (`bench/records/2026-11-23-final-quality-tools/`). In raw greedy text continuation 17 of 34 probe prompts loop (a baseline the loop probe counts and does not judge; the base model's card warns of it);
-  in reasoning mode none of 12 does. The Inkling-2-Small recipe's probe of its own model found 5 (bf16) to 8 (int8) of 34, so whether the Mini's higher rate comes from the model, the quantization or this
-  engine (its int8 KV or its loop state) is not established.
-- The oracle (an fp64 CPU reference with a bit-exact EXL3 decoder) agrees with the engine on the greedy token in nearly every row, not in all (`docs/ORACLE-GAP.md`).
-- The memory plan is optimistic by about 1.35 GiB at the largest window with the drafter and the vision tower together; `SPEC=auto` is untested; a pack without the
+  (`bench/records/2026-11-23-final-quality-tools/`). In raw greedy text continuation 17 of 34 probe prompts loop (a baseline the loop probe counts and does not judge; the base model's card does not discuss this mode: it warns of
+  long reasoning loops and recommends output limits, and in reasoning mode none of 12 loops here). The Inkling-2-Small recipe's probe of its own model found 5 (bf16) to 8 (int8) of 34. For the Mini, an exact-arithmetic oracle teacher-forced over the 17 looping replies picks the engine's token at
+  8,665 of 8,704 positions (4,336 of 4,338 inside the loop regions, where its margin is a median of 6.5 logits; every disagreement is a near tie: the largest margin at one is 0.52 logits), and in its own free runs 3 of the 4 prompts tried loop by the probe's test
+  (two with a periodic tail: period 4 as in the engine, and period 13 against the engine's 61; the third has a distinct 4-gram ratio of 0.40 over its 120 tokens) and the fourth does not within 300 tokens: the loops do not come from the engine's kernels or arithmetic, though an error that the engine and the oracle share (both follow the same Hugging Face and vLLM reading) would not show here. Whether the model or the quantization causes them is not separated, because no unquantized reference exists (`bench/records/2026-11-24-loop-oracle/`).
+- The oracle (an fp64 CPU reference with a bit-exact EXL3 decoder) agrees with the engine on the greedy token in nearly every row, not in all (`docs/ORACLE-GAP.md`). The engine makes four deliberate lossy choices (int8 KV on the 8 global visits, which is the shipping `--kv-dtype int8`; bf16 probabilities in P V; fp16 rotated inputs of the expert and of the dense GEMMs). The gap was measured with all four switched on together and the longest fixture is 1,126 rows: `kv8` alone was never compared against bf16 KV, and nothing was compared past 8,192 positions (`UNKNOWN-20` in `docs/NUMERICS.md`, still open, as is `UNKNOWN-15`, the gate/up reading of the expert tensors, whose swapped-reading comparison was not run). At the window the evidence is the needle gate (2 of 2 found in 260,019 tokens, `final-needle`), not a measured logit gap.
+- At `max` the memory plan predicted 12.28 GiB at ready and the process left 11.72 GiB (0.56 GiB less than predicted); the margin over the engine's floor is thin (guard minimum 9.12 GiB, `profile-pin`). `SPEC=auto` is untested; a pack without the
   vision tower is refused (plan risk table).
 - Other families were not re-qualified for the shared engine changes (kernels, server, scheduler): `docs/REXL-PR-NOTES.md` section 3.
 

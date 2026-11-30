@@ -1,0 +1,3 @@
+GPU SM clock capped at 2200 MHz on node-2
+test draft_quantised_linear_matches_bf16 ... DFLASH2_QUANTKERNEL 4: cos 0.992964 relRMS 1.1845e-1 | |a| 5.6084e2 |b| 5.5832e2 nonfinite a 0 b 0 | a[:4] [2.0, -0.83203125, 1.171875, 1.8515625] b[:4] [2.015625, -0.80078125, 1.4375, 2.171875]
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.56s

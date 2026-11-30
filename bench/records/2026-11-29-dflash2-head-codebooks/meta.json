@@ -1,0 +1,79 @@
+{
+ "name": "dflash2-head-codebooks",
+ "date": "2026-11-29T04:20:00Z",
+ "gate": "dflash2-head-codebooks",
+ "result": "fail",
+ "node": "node-2",
+ "recipe": {
+  "commit": "54a21ca3f1f05c1e3772f7d9033c732d279af4ed"
+ },
+ "pack": {
+  "repo": "vcruz305/Inkling-2-Mini-SAGE-REXL3-4.23bpw",
+  "revision": "44c78c9d229b43dd45e41506071b9f5f939bed44"
+ },
+ "engine": {
+  "commit": "65e4e6b0863591b761d68eb1dc5401d16cc983b0",
+  "binary_sha256": null,
+  "pinned_commit": "59d08a9c5e9f9d3ce96ed9d2353c68b70169cc1a",
+  "lab_build": true,
+  "branch": "dq8",
+  "base": "093224e7",
+  "version": "0.1.1",
+  "cuda_arch": "sm_121"
+ },
+ "draft": {
+  "repo": "incoai/Inkling-2-Mini-DFlash2",
+  "revision": "4f9088ea66c21f2b99ed657d1941c306b03e84d2",
+  "dir": "/home/spark/models/Inkling-2-Mini-DFlash2",
+  "checkpoint_mb": 990.0
+ },
+ "metrics": {
+  "selector_walk_us_a_proposal": 26.9,
+  "codebooks_4bit_saving_us": 13.0,
+  "narrow_shape_us_8x128": 16.4,
+  "narrow_shape_us_4x256": 16.4,
+  "narrow_bytes_floor_us": 5.0,
+  "head_bytes_mb": 347.5,
+  "head_floor_ms": 1.45,
+  "head_attributed_ms": null,
+  "epilogue_kernel_us": 28.3,
+  "epilogue_kernel_launches_a_proposal": 2.2,
+  "proposal_us": 4430,
+  "acceptance_p1_4bit": 0.7096,
+  "linear_cos_4bit": 0.992964,
+  "proposal_us_if_hot32k": 3200,
+  "round_d5_ms_if_hot32k": 34.8,
+  "round_d7_ms_if_hot32k": 41.7,
+  "depth5_tok_s_now": 84.0,
+  "mean4_dspark": 91.438
+ },
+ "results": [
+  {
+   "what": "the proposal's kernels by name (nsys): the selector is walk_kernel 26.9 us",
+   "file": "raw/prof-4.txt"
+  },
+  {
+   "what": "the narrow shape at two block sizes",
+   "file": "raw/bench-narrow.txt"
+  },
+  {
+   "what": "the fp4 kernel state re-verified: cosine and the harness",
+   "file": "raw/wire-q4-final.txt, raw/quantcheck-4.txt"
+  }
+ ],
+ "tests": [
+  {
+   "bin": "cargo test --release -p gb-model --test inkling2_loop_dflash2",
+   "filter": "draft_quantised_linear_matches_bf16 DFLASH2_QUANTKERNEL=4 (the fp4 kernel state, unchanged)",
+   "passed": 1,
+   "failed": 0
+  },
+  {
+   "bin": "cargo test --release -p gb-model --test inkling2_loop_dflash2",
+   "filter": "dflash2_mini_acceptance DFLASH2_QUANT=4 (acceptance and proposal unchanged)",
+   "passed": 1,
+   "failed": 0
+  }
+ ],
+ "gate_fail_reason": "the head+codebooks goal was not reached: the codebooks are a gather (26.9 us a proposal, so a 4-bit table is worth ~13 us) and the narrow projections are launch-bound; the head's 1.45 ms is byte arithmetic the profile does not attribute, and a leakage-safe multilingual list cannot be built or measured on node 2 tonight"
+}

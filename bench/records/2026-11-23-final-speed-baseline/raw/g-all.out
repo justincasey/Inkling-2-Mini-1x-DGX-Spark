@@ -22,9 +22,9 @@ prefill 224k: 229376 tokens in 158.8459 s = 1444 tok/s; then 128 tokens at 63.15
 PASS vision-record
 16:23:50 gate vision: bench_vision_diff
 PASS vision
-16:23:50 gate spec: python3 ~/projects/inkling2-mini-k-real/bench/tools/gates.py spec ~/projects/inkling2-mini-k-real/bench/runs/20261123T221553Z-all/spec.json --url http://node-1:8000 --model inkling-2-mini-1x-dgx-spark
+16:23:50 gate spec: python3 /Users/justin/projects/inkling2-mini-k-real/bench/tools/gates.py spec /Users/justin/projects/inkling2-mini-k-real/bench/runs/20261123T221553Z-all/spec.json --url http://node-1:8000 --model inkling-2-mini-1x-dgx-spark
 PASS spec
-16:25:40 gate cache: python3 ~/projects/inkling2-mini-k-real/bench/tools/gates.py cache ~/projects/inkling2-mini-k-real/bench/runs/20261123T221553Z-all/cache.json --url http://node-1:8000 --model inkling-2-mini-1x-dgx-spark
+16:25:40 gate cache: python3 /Users/justin/projects/inkling2-mini-k-real/bench/tools/gates.py cache /Users/justin/projects/inkling2-mini-k-real/bench/runs/20261123T221553Z-all/cache.json --url http://node-1:8000 --model inkling-2-mini-1x-dgx-spark
 PASS cache
 16:29:18 gate needle: bench_needle
 PASS needle

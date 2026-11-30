@@ -1,0 +1,23 @@
+dflash2::tests::gpu_tests::attn_bidirectional_block_matches_the_reference_and_is_batch_invariant ... no CUDA device: skipping
+dflash2::tests::gpu_tests::attn_block16_levels_1_to_7_equal_block8 ... no CUDA device: skipping
+dflash2::tests::gpu_tests::attn_block16_matches_the_reference ... no CUDA device: skipping
+dflash2::tests::gpu_tests::attn_matches_cpu_window_ring_and_multi_seq ... no CUDA device: skipping
+dflash2::tests::gpu_tests::attn_single_sequence_edge_positions ... no CUDA device: skipping
+dflash2::tests::gpu_tests::ctx_kv_matches_cpu_including_ring_wrap_and_long_positions ... no CUDA device: skipping
+dflash2::tests::gpu_tests::dynconv_bit_exact_vs_f32_mirror ... no CUDA device: skipping
+dflash2::tests::gpu_tests::dynconv_in_place_residual ... no CUDA device: skipping
+dflash2::tests::gpu_tests::edges_reproduce_the_greedy_walk_bit_for_bit ... no CUDA device: skipping
+dflash2::tests::gpu_tests::keyed_walk_matches_the_target_sampler ... no CUDA device: skipping
+dflash2::tests::gpu_tests::ragged_walk_is_a_prefix_of_the_uniform_walk ... no CUDA device: skipping
+dflash2::tests::gpu_tests::remap_ids_follows_the_ranges ... no CUDA device: skipping
+dflash2::tests::gpu_tests::the_walk_margin_is_the_lead_over_the_runner_up ... no CUDA device: skipping
+dflash2::tests::gpu_tests::walk_matches_cpu_on_random_data ... no CUDA device: skipping
+dflash2::tests::gpu_tests::walk_reproduces_ex_path_with_real_codebooks ... no CUDA device: skipping
+dflash2::tests::real_pack::fast_exl3_cpu_matches_gb_exl3_forward ... no draft pack: skipping
+nccl::tests::the_sum_kernel_adds_left_to_right_without_flushing_subnormals ... no CUDA device: skipping
+qfn_verify::tests::gather_never_touches_rows_past_the_logical_count ... skip: no CUDA device
+qfn_verify::tests::kernel_matches_the_host_mirror_on_the_topk_layout ... skip: no CUDA device
+qfn_verify::tests::kernel_takes_column_zero_of_unsorted_ids_literally_like_the_mirror ... skip: no CUDA device
+roce::tests::the_records_match_the_c_layout ... not run: no CUDA in this build
+roce_mesh::tests::the_records_match_the_c_layout ... not run: no CUDA in this build
+state_digest::tests::the_device_digest_equals_the_host_twin_and_sees_a_stale_copy ... no CUDA device: skipping

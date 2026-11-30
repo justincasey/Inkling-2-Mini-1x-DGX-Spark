@@ -3,7 +3,7 @@
 # sighting of a window shape captures its graph), save the facts, stop. Output in /tmp/mp/LABEL/.
 set -u
 LABEL=$1; shift
-cd $HOME/projects/inkling2-mini-k-boot
+cd /Users/justin/projects/inkling2-mini-k-boot
 OUT=/tmp/mp/$LABEL; mkdir -p $OUT
 env "$@" ./inkling2mini.sh print-serve > $OUT/serve-cmd.txt 2>&1
 env "$@" ./inkling2mini.sh start > $OUT/start.txt 2>&1; echo "start rc=$?" >> $OUT/start.txt

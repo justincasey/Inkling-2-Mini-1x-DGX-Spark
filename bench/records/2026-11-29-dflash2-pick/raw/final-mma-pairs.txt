@@ -1,0 +1,5 @@
+f8-p1    prose geo  70.37 med  71.88 | ALL geo  70.37 med  71.88 | tok/step 2.406 step 33.44 | failed 0
+f8-p2    prose geo  70.18 med  71.80 | ALL geo  70.18 med  71.80 | tok/step 2.406 step 33.52 | failed 0
+f8-a1    prose geo  70.92 med  71.90 | ALL geo  75.71 med  73.65 | tok/step 2.602 step 34.70 | failed 0
+f8-a2    prose geo  70.71 med  71.80 | ALL geo  75.51 med  73.48 | tok/step 2.602 step 34.83 | failed 0
+picks this build: dflash2=58 dspark=58

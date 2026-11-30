@@ -1,0 +1,75 @@
+kernels 28877 chunks 9
+
+== chunk 1: kernels 3208, span 1530.80 ms, union-busy 1524.85 ms, idle gaps 5.95 ms, sum of kernel times 1532.94 ms
+-- by category: launches | total ms | share
+   378   390.468  25.5%  moe: gate/up GEMM
+   288   205.671  13.4%  other: <unnamed>::gemm_kernel
+   378   182.617  11.9%  moe: down GEMM
+   192   118.157   7.7%  controller glue
+   126   106.469   6.9%  moe: rot_in
+   400    95.320   6.2%  bf16 linear (taps, sink, controllers)
+    40    86.710   5.7%  attn: core local
+    48    73.983   4.8%  moe: combine
+   120    64.228   4.2%  AttnRes mix
+    48    52.326   3.4%  attn: bias tables
+   172    40.464   2.6%  other: void <unnamed>::rot_kernel<
+     8    38.038   2.5%  attn: core global
+    48    33.538   2.2%  attn: prologue
+    96    26.473   1.7%  short conv
+    88     8.166   0.5%  attn: ring/commit
+   631     7.433   0.5%  moe: plan/remap
+    48     1.667   0.1%  other: <unnamed>::select_kernel
+    96     0.892   0.1%  other: <unnamed>::commit_kernel
+     3     0.321   0.0%  norm/embed
+-- by kernel: launches | total ms | mean us | share
+    89   307.847    3459.0  20.1%  void gateup_kernel<(int)8, (int)2, (int)2, (int)2, (int)1, (int)1, (int)1, (int)2, (int)2>
+   288   205.671     714.1  13.4%  gemm_kernel
+   126   106.469     845.0   6.9%  rot_in_kernel
+    48   103.326    2152.6   6.7%  void down_kernel<(int)8, (int)2, (int)2, (int)2, (int)1, (int)1, (int)4, (int)2>
+   400    95.320     238.3   6.2%  lin_wide2_kernel
+    40    86.710    2167.7   5.7%  void attn_kernel<(int)8, (int)3, (bool)0, (int)32, (bool)1>
+    37    82.274    2223.6   5.4%  void gateup_kernel<(int)10, (int)2, (int)2, (int)2, (int)1, (int)0, (int)1, (int)2, (int)2>
+    78    78.951    1012.2   5.2%  void down_kernel<(int)10, (int)2, (int)2, (int)2, (int)1, (int)0, (int)4, (int)2>
+    48    73.983    1541.3   4.8%  void combine_f32_kernel<(bool)1>
+    96    71.591     745.7   4.7%  blend_kernel
+    96    46.567     485.1   3.0%  pair_kernel
+    40    42.632    1065.8   2.8%  void bias_kernel<(int)8, (int)3, (bool)0>
+
+== chunk 8: kernels 3212, span 1945.99 ms, union-busy 1934.19 ms, idle gaps 11.79 ms, sum of kernel times 1942.38 ms
+-- by category: launches | total ms | share
+     8   430.287  22.2%  attn: core global
+   378   391.002  20.1%  moe: gate/up GEMM
+   288   204.793  10.5%  other: <unnamed>::gemm_kernel
+   378   183.208   9.4%  moe: down GEMM
+   192   117.981   6.1%  controller glue
+   127   106.706   5.5%  moe: rot_in
+    40    99.355   5.1%  attn: core local
+   400    97.329   5.0%  bf16 linear (taps, sink, controllers)
+    48    73.863   3.8%  moe: combine
+   120    64.439   3.3%  AttnRes mix
+    48    52.361   2.7%  attn: bias tables
+   172    40.550   2.1%  other: void <unnamed>::rot_kernel<
+    48    33.614   1.7%  attn: prologue
+    96    26.379   1.4%  short conv
+    88     8.289   0.4%  attn: ring/commit
+   630     7.743   0.4%  moe: plan/remap
+    48     1.663   0.1%  other: <unnamed>::select_kernel
+     1     1.506   0.1%  other: void <unnamed>::linear_kernel<
+    96     0.872   0.0%  other: <unnamed>::commit_kernel
+     3     0.310   0.0%  norm/embed
+     1     0.072   0.0%  attn: merge
+     1     0.056   0.0%  other: <unnamed>::split_local_kernel
+     1     0.004   0.0%  other: <unnamed>::epilogue_kernel
+-- by kernel: launches | total ms | mean us | share
+     8   430.287   53785.9  22.2%  void attn_kernel<(int)8, (int)3, (bool)1, (int)32, (bool)1>
+    89   325.558    3658.0  16.8%  void gateup_kernel<(int)8, (int)2, (int)2, (int)2, (int)1, (int)1, (int)1, (int)2, (int)2>
+   288   204.793     711.1  10.5%  gemm_kernel
+    48   116.826    2433.9   6.0%  void down_kernel<(int)8, (int)2, (int)2, (int)2, (int)1, (int)1, (int)4, (int)2>
+   127   106.706     840.2   5.5%  rot_in_kernel
+    40    99.355    2483.9   5.1%  void attn_kernel<(int)8, (int)3, (bool)0, (int)32, (bool)1>
+   400    97.329     243.3   5.0%  lin_wide2_kernel
+    48    73.863    1538.8   3.8%  void combine_f32_kernel<(bool)1>
+    96    71.342     743.1   3.7%  blend_kernel
+    78    66.052     846.8   3.4%  void down_kernel<(int)10, (int)2, (int)2, (int)2, (int)1, (int)0, (int)4, (int)2>
+    37    65.123    1760.1   3.4%  void gateup_kernel<(int)10, (int)2, (int)2, (int)2, (int)1, (int)0, (int)1, (int)2, (int)2>
+    96    46.639     485.8   2.4%  pair_kernel

@@ -8,7 +8,7 @@
 # The server must be running with the configuration of MODE.
 set -u
 MODE=$1
-R=$HOME/projects/inkling2-mini-k-prefill
+R=/Users/justin/projects/inkling2-mini-k-prefill
 cd "$R" || exit 1
 URL=http://$(sed -n 's/^NODES=//p' .env):8000
 P=bench/records/2026-11-23-prefill-push-exact; S=bench/records/2026-11-23-prefill-push

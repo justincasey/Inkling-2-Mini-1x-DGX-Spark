@@ -1045,8 +1045,8 @@ def report(bare: Model, model: Model, steady):
     mean4_report(bare)
 
 
-PROPOSAL_BYTES = 339917888 + 6 * 102_940_000 + 347886852  # drafter weights + folded Markov table (201,024 x 256 bf16 = 102.9 MB, DECODE-SPEED) re-read by the 6 further steps + the unembed read once
-PROPOSAL_FLOOR_MS = PROPOSAL_BYTES / (BW_GBS * 1e9) * 1e3  # 5.59 ms: the proposal (6.69-6.90 ms) is within 1.3 ms of the bytes it reads; fuse-decode: markov_logits at 231 GB/s
+PROPOSAL_BYTES = 339917888 + 6 * 102_957_056 + 347886852  # drafter weights (339,917,888 B, the fold included once: docs/FIT.md) + fold_w (201,088 x 256 bf16 = 102,957,056 B: "one [201,088][256] bf16 read a step", the engine's inkling2/dspark/mini.rs; not the pack's markov_w1 of 201,024 rows) re-read by the 6 further steps + the unembed read once; fold_b and the base logits (402,176 B each a step for one request) are not counted: about +0.02 ms
+PROPOSAL_FLOOR_MS = PROPOSAL_BYTES / (BW_GBS * 1e9) * 1e3  # 5.58 ms: the proposal (6.69-6.90 ms) is 1.1-1.3 ms over the bytes it reads; fuse-decode: markov_logits at 231 GB/s
 PROPOSAL_FLOOR_CHANGED_MS = (339917888 + 347886852) / (BW_GBS * 1e9) * 1e3  # 2.94 ms: the table read once (a drafter whose Markov logits do not re-read it each step)
 # [INFERENCE] prose at 52.5: the lead's 52-53 with the policy's probe rounds; the bound is the plain serial rate (53.51)
 EST_C1 = dict(prose_serial=52.5, prop_ms=5.8, host_frac=0.5, o_delta=-0.85, eff=237.0 / BW_GBS, copy=0.5, depth=True)  # prop 5.8: only the items DecodeFuse names (fused argmax 0.17, L2 policy 0.3, global attention ~0.4 [INFERENCE])
@@ -1088,7 +1088,7 @@ def mean4_report(bare: Model):
     print(f"\nmean4 at the byte floor: {mean4(rf):.1f} tok/s (prose at its serial floor 71.4: {(mean4(rf) * 4 - rf['prose'] + 71.4) / 4:.1f}); today 83.3 = {mean4(base) / mean4(rf) * 100:.0f} % of it; 100 needs {100 / mean4(rf) * 100:.0f} %")
     print("\nsingle levers (each alone, on the measured rounds): estimate / bound\n")
     singles = [("prose never drafts (serial 52.5 with probe rounds / 53.5)", dict(prose_serial=52.5), dict(prose_serial=True)),
-               ("proposal 6.9 -> 5.8 ms (DecodeFuse's named items) / 5.59 ms (its byte floor)", dict(prop_ms=5.8), dict(prop_ms=PROPOSAL_FLOOR_MS)),
+               ("proposal 6.9 -> 5.8 ms (DecodeFuse's named items) / 5.58 ms (its byte floor)", dict(prop_ms=5.8), dict(prop_ms=PROPOSAL_FLOOR_MS)),
                ("proposal with a changed drafter: 4.5 ms / 2.94 ms (table read once)", dict(prop_ms=4.5), dict(prop_ms=PROPOSAL_FLOOR_CHANGED_MS)),
                ("host residual halved / removed", dict(host_frac=0.5), dict(host_frac=0.0)),
                ("O: -0.85 ms / -1.7 ms (half / all of DecodeFuse's 1.7 ms glue chain)", dict(o_delta=-0.85), dict(o_delta=-1.7)),

@@ -1,0 +1,26 @@
+l10_k: blend vs oracle 2.72e-7 of rms, normed output 0 bf16 steps beyond the floor, 0.000% differ
+l10_v: blend vs oracle 1.86e-7 of rms, normed output 0 bf16 steps beyond the floor, 0.000% differ
+l10_mlp: blend vs oracle 2.55e-7 of rms, normed output 0 bf16 steps beyond the floor, 0.000% differ
+l11_k: blend vs oracle 1.05e-3 of rms, normed output 0.6736889491453928 bf16 steps beyond the floor, 1.736% differ
+l11_v: blend vs oracle 5.08e-7 of rms, normed output 0 bf16 steps beyond the floor, 0.000% differ
+l11_mlp: blend vs oracle 2.25e-7 of rms, normed output 0 bf16 steps beyond the floor, 0.000% differ
+l12_k: blend vs oracle 2.21e-7 of rms, normed output 0 bf16 steps beyond the floor, 0.000% differ
+l12_v: blend vs oracle 3.67e-7 of rms, normed output 0 bf16 steps beyond the floor, 0.000% differ
+l12_mlp: blend vs oracle 4.50e-7 of rms, normed output 0 bf16 steps beyond the floor, 0.000% differ
+l13_k: blend vs oracle 2.70e-7 of rms, normed output 0 bf16 steps beyond the floor, 0.000% differ
+l13_v: blend vs oracle 1.87e-7 of rms, normed output 0 bf16 steps beyond the floor, 0.000% differ
+l13_mlp: blend vs oracle 3.08e-7 of rms, normed output 0 bf16 steps beyond the floor, 0.000% differ
+l14_k: blend vs oracle 2.51e-7 of rms, normed output 0 bf16 steps beyond the floor, 0.000% differ
+l14_v: blend vs oracle 8.00e-4 of rms, normed output 0.35135416911799455 bf16 steps beyond the floor, 0.955% differ
+l14_mlp: blend vs oracle 3.40e-7 of rms, normed output 0 bf16 steps beyond the floor, 0.000% differ
+l15_k: blend vs oracle 2.79e-7 of rms, normed output 0 bf16 steps beyond the floor, 0.000% differ
+l15_v: blend vs oracle 2.16e-7 of rms, normed output 0 bf16 steps beyond the floor, 0.000% differ
+l15_mlp: blend vs oracle 2.30e-7 of rms, normed output 0 bf16 steps beyond the floor, 0.022% differ
+l16_k: blend vs oracle 3.37e-7 of rms, normed output 0 bf16 steps beyond the floor, 0.022% differ
+l16_v: blend vs oracle 3.58e-7 of rms, normed output 0 bf16 steps beyond the floor, 0.022% differ
+l16_mlp: blend vs oracle 3.56e-7 of rms, normed output 0 bf16 steps beyond the floor, 0.000% differ
+l17_k: blend vs oracle 3.11e-7 of rms, normed output 0 bf16 steps beyond the floor, 0.000% differ
+l17_v: blend vs oracle 2.83e-7 of rms, normed output 0 bf16 steps beyond the floor, 0.000% differ
+l17_mlp: blend vs oracle 2.31e-7 of rms, normed output 0 bf16 steps beyond the floor, 0.000% differ
+48 controllers (layers 6-17 x q, k, v, mlp): 4 with a bf16 flip against the oracle; blend vs oracle worst 1.05e-3 of rms; normed output worst 0.6736889491453928 bf16 steps beyond the floor, 1.888% of elements differ at most
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 36 filtered out; finished in 0.52s

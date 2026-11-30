@@ -25,7 +25,7 @@ build beside it. Using any node means stopping the whole group.
 | guard minimum since boot (MiB) | 10,764 | 12,659 | 12,301 | 12,600 |
 | swap in use (MiB) | 311 | 0 | 507 | 151 |
 | disk free on `/` (holds `/home/spark` and `models/`; 3.7 TB) | 863 GB | 1.5 TB | 521 GB | 491 GB |
-| containers | `other-service-1` | `other-service-1` | `other-service-1` | `other-service-1` |
+| containers | `mentatd` | `mentatd` | `mentatd` | `mentatd` |
 | `sudo -n true` | works | works | works | works |
 | nvcc | 13.0.88 | 13.0.88 | 13.0.88 | 13.0.88 |
 | Rust | 1.89.0 | **none** (no rustup, no `~/.cargo`) | 1.89.0 | 1.89.0 |
@@ -70,7 +70,7 @@ it took nothing.
 
 1. Our server stopped on the node first (`./inkling2mini.sh restore-other` does this), `/tmp/rexl3-gpu.lock` free.
 2. `./inkling2.sh start` in the Small recipe (git head `12337a2a...`), which first runs its own doctor on all four nodes: GPUs
-   idle and alike, lock free, `MemAvailable` >= its `MIN_AVAIL_GIB` (100 GiB) on every node, only `other-service-1` / `other-service-2` as
+   idle and alike, lock free, `MemAvailable` >= its `MIN_AVAIL_GIB` (100 GiB) on every node, only `mentatd` / `glm53-nfs` as
    containers, the pack at full size, fabric reachable, the pinned NCCL library, one engine commit and sha on all ranks.
 3. The installed engine untouched: `bin/rexl3-serve` sha256 `dd8bd302...` and commit `a73ff7a3...` on all four nodes. Never
    rebuild; do not touch `BASE_DIR` of the Small (`bin/`, `src/`, `target/`, `lab/`, `run/memguard.sh`).

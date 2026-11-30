@@ -1,0 +1,50 @@
+Subject: Data removal request — model-derived test fixtures in justincasey/REXL3
+
+Repo: https://github.com/justincasey/REXL3 (public fork of REXL3/REXL3)
+Request: please purge the following commit and blob objects from the repository. They are
+unreachable from any branch now (branches deleted or force-rewritten), but remain fetchable
+by SHA. The files are model-derived test fixtures that must not be public (they are listed as
+withheld in REXL3/REXL3 issue #196).
+
+Commits:
+- 0bcd26c454435d11f09cad42ca7447205c59b760
+- 9f0c659307e26f5d76b8cb755710cd61de98f087
+- f4e27caec70da060df2a923097fb750a0880a653
+- a73ff7a3fe1c25902b9d6c7d9d0870b9a75bc915
+- c4a3a2675dc82db76676dc2b962eb524fbe73e95
+
+Blobs (paths and SHA-1 in the request body below):
+testdata/inkling2/attn_oracle_global.bin                 29c6e621fde3f0a7594e6967c27ade0b2bc7a6d8
+testdata/inkling2/attn_oracle_local.bin                  3400f5eeeb9c14fcd9e1ae00ea940d1b7e5a2c0a
+testdata/inkling2_loop/attn_oracle_global.bin            b4897c81b3a1f0a16d754b23c8956f5bcdf7f701
+testdata/inkling2_loop/attn_oracle_local.bin             4dc74e6b6e0864ee3b70d6230da07e059066c022
+testdata/inkling2_loop/gpu/controllers.bin               fc7651f328ce8311597a15fb3d28d1faf2d0f3a3
+testdata/inkling2_loop/gpu/dense_attn_gate_attn.bin      b8fa906aabb31a9897d2393c429b33f617263ac2
+testdata/inkling2_loop/gpu/dense_attn_wk_dv.bin          0d0b914f3e8aacf0dbb22090389ed95e960ad900
+testdata/inkling2_loop/gpu/dense_attn_wo_ud.bin          3cb197d298f520adab14f3e8cf35e9c573e80b65
+testdata/inkling2_loop/gpu/dense_attn_wq_du.bin          afed06034e8e030fc0b4fc38856ae080104e8b3c
+testdata/inkling2_loop/gpu/dense_attn_wr_du.bin          a9cff1001b40115a482a05871a68c21175887c00
+testdata/inkling2_loop/gpu/dense_attn_wv_dv.bin          57cda78630473dae6e64033a96b6b235d40ccfc0
+testdata/inkling2_loop/gpu/dense_unembed.bin             ab522d5128f2e5a9aeb17bc8e265b159bf72657b
+testdata/inkling2_loop/gpu/dense_vis_c_fc.bin            d24d88f2b4cee15f4b548dca204bf1fef3c09f28
+testdata/inkling2_loop/gpu/dense_vis_c_proj.bin          94d01e56eeb4eeaf0276e7e043adfb37df668551
+testdata/inkling2_loop/gpu/dense_vis_proj_in.bin         2edc7fd8a0c508dc459db0b2376f425a367cd34f
+testdata/inkling2_loop/gpu/dense_vis_proj_out.bin        42effbb2c86c1e3ab8db201d933b73589672db55
+testdata/inkling2_loop/gpu/dense_vis_q_proj.bin          20c776386cf0e9046e5d97d42c0a9b6766f73f11
+testdata/inkling2_loop/gpu/moe_layer12.safetensors       3a683ea22e305c72a15efc3943ab2918a9afbab6
+testdata/inkling2_loop/gpu/moe_layer22.safetensors       9162bee858a6392ffdcc5a623bec7b19af42a228
+testdata/inkling2_loop/gpu/moe_layer23.safetensors       ecfaeec40659273a87478d83489d25b72b7ace54
+testdata/inkling2_loop/gpu/msgmix.bin                    66d4ffe034f7b9aab0cb73d6d095749bb0e52564
+testdata/inkling2_loop/vision/la_150x1000.ref.f32        a805fe663d0559ba288b2798a594103eba9ffe96
+testdata/inkling2_loop/vision/rgb_333x517.ref.f32        da9e4e844bcf7aa1b9db44f42bc82fc96ba373ec
+testdata/inkling2_loop/vision/rgb_480x320.ref.f32        85aaa8199cb9aa84358f04f43cf82a7c02617f63
+testdata/inkling2_loop/vision/rgba_300x220.ref.f32       5e6340c8b4fb4cdca4219c464c2079d9553cbf77
+
+Current state: no ref on the fork contains any of these paths (verified tree-only across all 45 refs).
+
+Second request, same kind, other repository:
+Repo: https://github.com/justincasey/Inkling-2-Mini-1x-DGX-SPark
+Commit: 29ea2ba (branch `autoresearch/session-20261128`, pushed and deleted within minutes)
+It carried the pre-scrub recipe history (400 commits) with lab node addresses and an excluded name.
+The repository's only remaining branch content is the public 2-commit `main` plus one squashed commit
+on top of it (`7450d78` before this sanitisation, superseded), which is clean.

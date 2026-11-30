@@ -4,8 +4,8 @@
 # A/B). Every line the gates print that starts LOOP_ or PF_ or BENCH, every `test` line and every `test result` line goes to OUTFILE.
 set -u
 OUT=$1; EXTRA=${2:-}
-ENGINE=${ENGINE:-$HOME/projects/rexl3-inkling2-loop-densepipe}
-RECIPE=${RECIPE:-$HOME/projects/inkling2-mini-k-densepipe}
+ENGINE=${ENGINE:-/Users/justin/projects/rexl3-inkling2-loop-densepipe}
+RECIPE=${RECIPE:-/Users/justin/projects/inkling2-mini-k-densepipe}
 : "${NODE:?export NODE with the node address}"
 LAB=/home/spark/inkling-2-mini-1x-dgx-spark/lab/$(basename "$ENGINE")
 export NODE LAB_SRC=$ENGINE

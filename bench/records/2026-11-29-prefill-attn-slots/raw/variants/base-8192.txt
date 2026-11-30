@@ -1,0 +1,5 @@
+PF_CHUNK rep=0 first=0 rows=4096 ms=1531.37
+PF_CHUNK rep=0 first=4096 rows=4096 ms=1592.40
+PF_TOTAL rep=0 tokens=8192 chunk=4096 s=3.124 tok_s=2622.4
+PF_DIGEST=d5b7951cea3ed2be7d34e01e4ded2eb75b1080c77810b54283c56c99cdb40f25
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 14.79s

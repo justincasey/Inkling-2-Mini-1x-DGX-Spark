@@ -1,0 +1,194 @@
+{
+ "name": "prefill-attn-slots",
+ "date": "2026-11-29T02:15:00Z",
+ "recipe": {
+  "commit": "748bbc4d6399db2d515de5eab2ab4888ddf1aca5",
+  "dirty_files": [
+   "docs/FIT.md",
+   "tests/test_recipe.sh",
+   "bench/records/2026-11-29-cert-head/",
+   "bench/records/2026-11-29-dflash2-p6/",
+   "bench/records/2026-11-29-dflash2-p61/",
+   "bench/records/2026-11-29-glue-fusion/",
+   "bench/records/2026-11-29-moe-occupancy/",
+   "bench/records/2026-11-29-prefill-ownk/",
+   "bench/records/2026-11-29-qkv-baseline/",
+   "bench/records/2026-11-29-wide-slots-16/",
+   "bench/records/2026-11-29-wide-slots-32/",
+   "bench/records/2026-11-29-wide-slots-8/",
+   "bench/tools/conc_fill.py",
+   "config/profiles/wide16.env",
+   "config/profiles/wide32.env",
+   "config/profiles/wide8.env",
+   "docs/RECON-2026-11-28.md"
+  ]
+ },
+ "pack": {
+  "repo": "vcruz305/Inkling-2-Mini-SAGE-REXL3-4.23bpw",
+  "revision": "44c78c9d229b43dd45e41506071b9f5f939bed44",
+  "dir": "/home/spark/models/Inkling-2-Mini-SAGE-REXL3-4.23bpw"
+ },
+ "engine": {
+  "commit": "a623c38aa3c41fe99c667a216e1804b5a0dc8408",
+  "binary_sha256": "916c3336bc4fc502f69b36e1c41a7b7bd4f6e3027d937d4a8fc4af6b75c2e8d0",
+  "pinned_commit": "59d08a9c5e9f9d3ce96ed9d2353c68b70169cc1a",
+  "lab_build": true,
+  "upstream_base": "02ef8cba920e1a86b911c6e20c248c43724ddd66",
+  "branch": "attn-slots",
+  "base": "9f361157",
+  "version": "0.1.1",
+  "nvcc": "13.0.88",
+  "cuda_arch": "sm_121"
+ },
+ "gpu_clock_sm_max": "2190 MHz, 3003 MHz",
+ "config": {
+  "PROFILE": "bootstrap",
+  "PROFILE_MEASURED": "1",
+  "SERVED_NAME": "inkling-2-mini-1x-dgx-spark",
+  "PORT": "8000",
+  "MAX_MODEL_LEN": "262144",
+  "SLOTS": "4",
+  "KV_TOKENS": "1048576",
+  "SPEC": "dspark",
+  "PREFIX_CACHE": "on",
+  "VISION": "on",
+  "MEMORY_FLOOR_GIB": "",
+  "EXTRA_FLAGS": "",
+  "GPU_CLOCKS": "2200",
+  "GUARD_START_MIB": "2048",
+  "GUARD_MIB": "1024",
+  "GUARD_SWAP_MAX_MIB": "64",
+  "GUARD_SWAP_AVAIL_MIB": "8192",
+  "DROP_CACHES_EVERY_S": "0",
+  "PREFILL_CHUNK": "8192"
+ },
+ "serve": {
+  "ssh_user": "spark",
+  "command": "exec env -i HOME=/home/spark USER=spark LOGNAME=spark PATH=/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin RUST_BACKTRACE=1 /home/spark/inkling-2-mini-1x-dgx-spark/bin/rexl3-serve --model /home/spark/models/Inkling-2-Mini-SAGE-REXL3-4.23bpw --max-model-len 262144 --slots 4 --kv-tokens 1048576 --prefill-chunk 8192 --kv-dtype int8 --spec dspark --prefix-cache on --allow-unvalidated-pack --served-model-name inkling-2-mini-1x-dgx-spark --host 0.0.0.0 --port 8000"
+ },
+ "results": [
+  {
+   "what": "cold prefill sweep, chunk 4096, engine a623c38a",
+   "file": "raw/sweep.txt",
+   "tok_s_8k": 2575.7,
+   "ttft_8k_s": 3.1805,
+   "tok_s_32k": 2383.8,
+   "ttft_32k_s": 13.7464
+  },
+  {
+   "what": "prefill_curve at 32K, baseline engine 9f361157 (three runs, median)",
+   "file": "raw/variants/base-32768.txt",
+   "tok_s_32k": 2411.1,
+   "runs": [
+    2412.0,
+    2411.1,
+    2409.2
+   ]
+  },
+  {
+   "what": "prefill_curve at 32K, the relative-bias store width",
+   "file": "raw/variants/v3-bias-32768.txt",
+   "tok_s_32k": 2413.3
+  },
+  {
+   "what": "prefill_curve at 32K, item 1 as written (two slots) - reverted",
+   "file": "raw/variants/v1b-32768.txt",
+   "tok_s_32k": 2301.6
+  },
+  {
+   "what": "prefill_curve at 32K, item 1b (PV || QK) - reverted",
+   "file": "raw/variants/v2-pvqk-32768.txt",
+   "tok_s_32k": 2358.5
+  },
+  {
+   "what": "stage tables at depth 0 and 28-32K (nsys -t cuda)",
+   "file": "raw/stage-base.txt, raw/stage-v2.txt, raw/stage-v3.txt"
+  },
+  {
+   "what": "the engine's attention corpus",
+   "file": "raw/engine-tests.txt",
+   "tests": 24,
+   "passed": 24
+  },
+  {
+   "what": "the item 1 patch that was measured and reverted",
+   "file": "raw/negative-item1-two-slot.patch"
+  },
+  {
+   "what": "the exactness corpus of the baseline engine against this build",
+   "file": "raw/exactness-diff.txt",
+   "reply_sets": 4,
+   "identical": true
+  }
+ ],
+ "gate": "prefill-attn-slots",
+ "result": "pass",
+ "node": "node-2",
+ "tests": [
+  {
+   "bin": "cargo test --release -p gb-cuda --test inkling2_attn",
+   "filter": "golden, prologue, attention, chunked, row_block, partial, boundary, per_visit, verify_windows",
+   "passed": 24,
+   "failed": 0
+  },
+  {
+   "bin": "inkling2_loop_prefill_perf::prefill_curve (PF_TOKENS=135168 PF_DIGEST=1)",
+   "filter": "135,168-token chunk's last-row digest",
+   "passed": 1,
+   "failed": 0
+  },
+  {
+   "bin": "./inkling2mini.sh bench decode",
+   "filter": "pin (the pinned replies, the 3,687-token prompt among them)",
+   "passed": 1,
+   "failed": 0
+  },
+  {
+   "bin": "./inkling2mini.sh bench spec",
+   "filter": "spec (drafted == serial, concurrent == solo)",
+   "passed": 1,
+   "failed": 0
+  },
+  {
+   "bin": "./inkling2mini.sh bench prefill-sweep",
+   "filter": "prefill-sweep 8K and 32K, medians of 3",
+   "passed": 1,
+   "failed": 0
+  },
+  {
+   "bin": "./inkling2mini.sh bench exactness",
+   "filter": "exact-record, exact-concurrent, and the ids diff against the baseline engine's corpus (identical: 4 replies)",
+   "passed": 2,
+   "failed": 0
+  }
+ ],
+ "metrics": {
+  "prefill_8k_tok_s": 2575.7,
+  "prefill_8k_ttft_s": 3.1805,
+  "prefill_32k_tok_s": 2383.8,
+  "prefill_32k_ttft_s": 13.7464,
+  "prefill_8k_tok_s_before": 2580.8,
+  "prefill_32k_tok_s_before": 2380.9,
+  "prefill_32k_gain_pct": 0.12,
+  "prefill_8k_gain_pct": -0.2,
+  "decode_after_8k_tok_s": 109.95,
+  "decode_after_32k_tok_s": 87.628,
+  "prefill_curve_32k_tok_s": 2413.3,
+  "prefill_curve_32k_tok_s_before": 2411.1,
+  "prefill_curve_8k_tok_s_before": 2622.4,
+  "bias_stage_ms_32k": 50.83,
+  "bias_stage_ms_32k_before": 53.67,
+  "attn_global_stage_ms_32k": 360.01,
+  "attn_local_stage_ms_32k": 99.18,
+  "chunk_span_ms_32k": 1872.59,
+  "chunk_span_ms_32k_before": 1873.94,
+  "digest_135168_equal": true,
+  "item1_two_slot_tok_s": 2301.6,
+  "item1_pvqk_tok_s": 2358.5,
+  "item1_pvqk_attn_global_ms_32k": 430.29,
+  "item1_two_slot_spill_store_b": 236,
+  "item1_pvqk_spill_store_b": 324,
+  "baseline_spill_store_b": 56,
+  "gpu_clock_cap_mhz": 2200
+ }
+}

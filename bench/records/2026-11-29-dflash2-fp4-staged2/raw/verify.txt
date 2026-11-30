@@ -1,0 +1,31 @@
+$ nvcc -arch=sm_121 -O3 -std=c++17 --fmad=false -I. verify.cu -o verify && ./verify
+(m=8, n=64, k=256 / m=8, n=256, k=1024 / m=8, n=64, k=2304 / m=8, n=256, k=2304 / m=1, n=64, k=256 / m=3, n=192, k=512;
+ host f64 reference over the same nibbles and E8M0 scales, tolerance 2e-3*|ref| + 2e-3)
+
+case m 8 n 64 k 256: 0 wrong of 512, worst abs err 3.184e-03
+  determinism: 0 bit-differences
+  against the scalar kernel: 0 elements outside tolerance
+case m 8 n 256 k 1024: 0 wrong of 2048, worst abs err 9.842e-04
+  determinism: 0 bit-differences
+  against the scalar kernel: 0 elements outside tolerance
+case m 8 n 64 k 2304: 0 wrong of 512, worst abs err 7.607e-03
+  determinism: 0 bit-differences
+  against the scalar kernel: 0 elements outside tolerance
+case m 8 n 256 k 2304: 0 wrong of 2048, worst abs err 7.607e-03
+  determinism: 0 bit-differences
+  against the scalar kernel: 0 elements outside tolerance
+case m 1 n 64 k 256: 0 wrong of 64, worst abs err 2.822e-03
+  determinism: 0 bit-differences
+  against the scalar kernel: 0 elements outside tolerance
+case m 3 n 192 k 512: 0 wrong of 576, worst abs err 1.379e-03
+  determinism: 0 bit-differences
+  against the scalar kernel: 0 elements outside tolerance
+PASS: 0 failures
+(row invariance: rows 0..m-1 at m = 1..8 are bit-identical to the same rows at m = 8 in every case; no line is printed when they are)
+
+(the first landed revision, with a 2-warp block that staged only rows 0..3 of A, read exactly half the elements wrong -- the check
+ that caught it:)
+case m 8 n 64 k 256: 256 wrong of 512, worst abs err 1.171e+01
+case m 8 n 256 k 1024: 1024 wrong of 2048, worst abs err 8.485e+00
+case m 1 n 64 k 256: 0 wrong of 64, worst abs err 2.822e-03
+case m 3 n 192 k 512: 0 wrong of 576, worst abs err 1.379e-03

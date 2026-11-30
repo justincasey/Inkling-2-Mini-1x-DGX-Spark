@@ -1,0 +1,73 @@
+{
+ "name": "dflash2-fp4-staged3",
+ "date": "2026-11-29T10:05:00Z",
+ "gate": "dflash2-fp4-staged2",
+ "result": "fail",
+ "node": "node-2",
+ "engine": {
+  "commit": "d30e6cc26242fd5eac96e1f0b76e69a2fb719de2",
+  "binary_sha256": "c36a4730722c13d4ed95bfdd7733fdafe3c7fbf3ba64b343498b60fc3c129579",
+  "branch": "dq8",
+  "cuda_arch": "sm_121",
+  "lab_build": true
+ },
+ "metrics": {
+  "landed_cold_gbps": 120.3,
+  "landed_warm_gbps": 229.4,
+  "landed_ms_proposal_weights": 1.97,
+  "scalar_cold_gbps": 112.7,
+  "gate_cold_gbps": 160,
+  "stretch_cold_gbps": 200,
+  "best_arm_cold_gbps": 129.6,
+  "arm_burst": 129.6,
+  "arm_splitk": 126.5,
+  "arm_superblock": 124.0,
+  "arm_wide_2tiles_4w": 109.9,
+  "arm_wide_2tiles_2w": 86.2,
+  "arm_shfl_4w": 58.1,
+  "arm_shfl_8w": 61.5,
+  "arm_kb64": 103.9,
+  "arm_kb32": 75.3,
+  "shfl_correct_elements": 5760,
+  "shfl_correct_of": 5760,
+  "shfl_registers_pre4": 55,
+  "shfl_registers_pre2": 40,
+  "shfl_spills": 0,
+  "shfl_smem_bytes": 1024,
+  "shfl_barriers_in_k_loop": 0,
+  "resident_warps_per_sm_n2304": 6,
+  "chain_cycles_per_kblock": "350-400",
+  "issue_share_pct": 10,
+  "proposal_ms_before": 4343,
+  "proposal_ms_expected": 4220,
+  "ksplit_8_48warps_cold_gbps": 124.8,
+  "ksplit_4_24warps_cold_gbps": 119.3,
+  "persistent_expected_ceiling_gbps": [
+   130,
+   140
+  ]
+ },
+ "results": [
+  {
+   "what": "every arm cold and warm, the shuffle arm's correctness and SASS, the chain reading",
+   "file": "raw/arms.txt"
+  },
+  {
+   "what": "the landed kernel's per-shape cold and warm numbers (staged2 record)",
+   "file": "../2026-11-29-dflash2-fp4-staged2/raw"
+  },
+  {
+   "what": "the k-split configuration (24 and 48 warps an SM) with the landed bf16 decode, and the persistent-kernel design",
+   "file": "raw/ksplit-bf16.txt"
+  }
+ ],
+ "tests": [
+  {
+   "bin": "tools/verify.cu against a host f64 reference, both arms (tools/shfl_arm.cu, tools/wide_arm.cu) and the landed kernel",
+   "filter": "six cases / 5760 elements, determinism, row invariance m=1..8, agreement with the scalar kernel",
+   "passed": 6,
+   "failed": 0
+  }
+ ],
+ "gate_fail_reason": "cold >= 160 GB/s not reached: the landed kernel reads 120.3 and the best of five structural arms 129.6. The consume was removed (the shuffle arm has no shared memory and no barrier in the k loop, correct 5760/5760 at 40-55 registers) and it is 2x worse because A-in-registers amplifies x; halving the consume per weight byte (two tiles a warp) halves the grid and is worse. What is left is resident warps (6 an SM for n = 2304, six ~400-cycle chains), i.e. split-K, whose ceiling at k = 2304 is its prologue and reduction (126.5 measured). The k-split-inside-the-accumulator configuration was then measured with the landed decode: 8 warps a tile (48 warps an SM) is 124.8 cold against the landed 6-warps 120.3 -- eight times the warps buys 3.7 %, so the SM rate is not warp-limited and a persistent kernel over the same warps has no ceiling above 125-130, not 160."
+}

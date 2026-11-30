@@ -2,7 +2,7 @@
 # measure.sh LABEL "K=V K2=V2" [sweep]: boot the installed engine with EXTRA_ENV, warm up, sweep decode (3 reps), save metrics, stop.
 set -u
 LABEL=$1; XENV=$2; MODE=${3:-sweep}
-cd $HOME/projects/inkling2-mini-k-graph
+cd /Users/justin/projects/inkling2-mini-k-graph
 OUT=/tmp/gl/$LABEL; mkdir -p $OUT
 export EXTRA_ENV="REXL3_ALLOW_UNGATED_COMPONENTS=1 $XENV"
 ./inkling2mini.sh start > $OUT/start.log 2>&1 || { tail -20 $OUT/start.log; exit 1; }

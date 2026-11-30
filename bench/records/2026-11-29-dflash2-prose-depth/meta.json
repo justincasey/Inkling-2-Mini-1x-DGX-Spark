@@ -1,0 +1,64 @@
+{
+ "name": "dflash2-prose-depth",
+ "date": "2026-11-29T06:10:00Z",
+ "gate": "dflash2-prose-depth",
+ "result": "pass",
+ "node": "node-2",
+ "recipe": {
+  "commit": "54a21ca3f1f05c1e3772f7d9033c732d279af4ed"
+ },
+ "pack": {
+  "repo": "vcruz305/Inkling-2-Mini-SAGE-REXL3-4.23bpw",
+  "revision": "44c78c9d229b43dd45e41506071b9f5f939bed44"
+ },
+ "engine": {
+  "commit": "65e4e6b0863591b761d68eb1dc5401d16cc983b0",
+  "binary_sha256": null,
+  "pinned_commit": "59d08a9c5e9f9d3ce96ed9d2353c68b70169cc1a",
+  "lab_build": true,
+  "branch": "dq8",
+  "base": "093224e7",
+  "version": "0.1.1",
+  "cuda_arch": "sm_121"
+ },
+ "draft": {
+  "repo": "incoai/Inkling-2-Mini-DFlash2",
+  "revision": "4f9088ea66c21f2b99ed657d1941c306b03e84d2",
+  "dir": "/home/spark/models/Inkling-2-Mini-DFlash2",
+  "checkpoint_mb": 990.0
+ },
+ "metrics": {
+  "prose_d3_bf16": 84.1,
+  "prose_d3_8bit": 86.8,
+  "prose_d5_bf16": 82.0,
+  "prose_d5_8bit": 84.2,
+  "prose_d8_bf16": 77.6,
+  "prose_d8_8bit": 80.1,
+  "prose_d1_8bit": 77.6,
+  "prose_d2_8bit": 86.5,
+  "prose_proposal_us_bf16": 5981,
+  "prose_proposal_us_8bit": 4343,
+  "prose_p1_bf16": 0.7602,
+  "prose_p1_8bit": 0.7485,
+  "prose_p1_delta": -0.0117,
+  "prose_blocks": 171,
+  "prose_d4_8bit_run2": 84.5,
+  "prose_d4_bf16_run2": 81.3,
+  "prose_d3_8bit_run2": 88.0,
+  "prose_d5_8bit_run2": 85.1
+ },
+ "results": [
+  {
+   "what": "prose-only per-depth sweep, as stored and 8-bit",
+   "file": "raw/prose-q0.txt, raw/prose-q8.txt"
+  }
+ ],
+ "tests": [
+  {
+   "bin": "cargo test --release -p gb-model --test inkling2_loop_dflash2",
+   "filter": "dflash2_mini_acceptance DFLASH2_ONLY=prose, DFLASH2_QUANT 0 and 8",
+   "passed": 2,
+   "failed": 0
+  }
+ ]
+}

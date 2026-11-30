@@ -1,0 +1,9 @@
+engine 9f4fcbea (baseline tree), node-1, greedy, 256 tokens, 4 prompts a category from the external harness set on disk
+(/tmp/extharness/prompts/extharness-v1.json: 73 prompts; ids and messages only in raw/tree-prompts.json, no third-party name in this record),
+server /metrics scraped before and after: 513 series, ZERO with position=" -> the per-position spec counters are not populated by this family
+
+category      drafted  accepted  rounds  tok/round  acceptance
+prose             891       367     653      1.562       0.412
+code             1104       594     426      2.394       0.538
+structured       1319       599     421      2.423       0.454
+multilingual      566       226     794      1.285       0.399

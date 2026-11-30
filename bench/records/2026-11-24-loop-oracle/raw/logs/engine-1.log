@@ -1,0 +1,5 @@
+extra19 engine: 539 tokens forward in 229s, argmax == engine at 509/512
+extra17 engine: 527 tokens forward in 232s, argmax == engine at 510/512
+extra08 engine: 583 tokens forward in 249s, argmax == engine at 510/512
+extra15 engine: 538 tokens forward in 232s, argmax == engine at 511/512
+prose engine: 590 tokens forward in 222s, argmax == engine at 504/512

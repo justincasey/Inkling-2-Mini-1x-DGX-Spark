@@ -1,0 +1,13 @@
+the variant search: fp4_gemm_sk_kernel<8, WARPS, CPW, 1> against the draft's six projection shapes, m = 8, 200 launches each,
+one boot, node-2 at the 2,200 MHz cap (the harness the record's tools/bench.cu ran; the classic kernel's row is the pre-change kernel as
+`raw/prof-4.txt` priced it)
+
+variant   (4096,2304)  (1024,2304)  (2304,4096)  (2304,9216)   total of the six   GB/s
+8x1        128.8        76.5         128.8        141.8         319.4 us          123.6
+8x2        122.3        61.2         122.3        141.1         343.4 us          115.0
+4x2        127.2        67.9         127.2        149.4         323.9 us          121.9
+4x4        117.0        76.4         117.0        146.6         310.1 us          127.3
+16x1         -           66.5          -           149.7         325.8 us          121.2
+12x1         -           76.5          -           123.2         363.5 us          108.6
+classic     (one launch of the gate/up shape: 715.5 us for 8.5 MB)                              11.2
+in situ, the harness's 513 blocks: 8x1 proposal 4,430 us, 4x4 4,651 us (8x1 keeps 106 registers, two blocks an SM)

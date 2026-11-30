@@ -1,0 +1,36 @@
+GPU SM clock capped at 2200 MHz on node-2
+DFLASH2 anchor embeddings: norm
+DFLASH2_QUANT 0
+DFLASH2 draft: 994.1 MiB on the device, head 6 bits
+DFLASH2_DRIFT 0: 133/320 rows of the teacher-forced argmax differ from the decoded text
+DFLASH2 case prose/0: pos1..7 [0.6666666666666666, 0.47368421052631576, 0.4444444444444444, 0.375, 0.3333333333333333, 0.0, 0.0] contained [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] top1 [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] proposal_us 5981 round8_ms 42.29
+DFLASH2_DRIFT 1: 152/320 rows of the teacher-forced argmax differ from the decoded text
+DFLASH2 case prose/1: pos1..7 [0.6666666666666666, 0.7368421052631579, 0.6785714285714286, 0.631578947368421, 0.5833333333333334, 0.42857142857142855, 0.6666666666666666] contained [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] top1 [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] proposal_us 5980 round8_ms 41.89
+DFLASH2_DRIFT 2: 137/320 rows of the teacher-forced argmax differ from the decoded text
+DFLASH2 case prose/2: pos1..7 [0.9473684210526315, 0.9259259259259259, 0.9, 0.8888888888888888, 0.9, 0.9444444444444444, 0.8235294117647058] contained [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] top1 [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] proposal_us 5973 round8_ms 43.23
+DFLASH2_TABLE category position reached matched p
+DFLASH2_TABLE prose 1 171 130 0.7602
+DFLASH2_TABLE prose 2 130 96 0.7385
+DFLASH2_TABLE prose 3 96 72 0.7500
+DFLASH2_TABLE prose 4 72 55 0.7639
+DFLASH2_TABLE prose 5 55 44 0.8000
+DFLASH2_TABLE prose 6 44 37 0.8409
+DFLASH2_TABLE prose 7 37 30 0.8108
+DFLASH2_CAT prose cases 3 blocks 171 proposal_us 5977 (n 171) round8_ms 42.62 (n 15)
+DFLASH2_TABLE all 1 171 130 0.7602
+DFLASH2_TABLE all 2 130 96 0.7385
+DFLASH2_TABLE all 3 96 72 0.7500
+DFLASH2_TABLE all 4 72 55 0.7639
+DFLASH2_TABLE all 5 55 44 0.8000
+DFLASH2_TABLE all 6 44 37 0.8409
+DFLASH2_TABLE all 7 37 30 0.8108
+DFLASH2_CAT all cases 3 blocks 171 proposal_us 5977 (n 171) round8_ms 42.62 (n 15)
+DFLASH2_DEPTH rows window_ms tokens_per_round tok_per_s
+DFLASH2_DEPTH 1 19.04 1.760 70.4
+DFLASH2_DEPTH 2 22.33 2.322 82.0
+DFLASH2_DEPTH 3 27.38 2.743 82.2
+DFLASH2_DEPTH 4 31.71 3.064 81.3
+DFLASH2_DEPTH 5 34.70 3.322 81.7
+DFLASH2_DEPTH 6 39.55 3.538 77.7
+DFLASH2_DEPTH 8 41.77 3.713 77.8
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 21.47s

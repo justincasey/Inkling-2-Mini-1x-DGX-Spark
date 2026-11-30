@@ -1,0 +1,10 @@
+# rows=4 rounds (1 stream, anchor + 3 drafts), one 3,600-token request per boot, REXL3_ROUND_TRACE=1;
+# proposal us = proposed - c_committed (the block + the 7 head rows + host readback), median over the rows=4 rounds
+full  rounds  14  median   6893.5  min   6830  max   8181
+64k   rounds  16  median   5850.0  min   5264  max   6808
+144k  rounds  14  median   6485.5  min   6447  max   7310
+
+head saving vs full: 64K 1,043.5 us (head ~0.46 ms), 144K 408.0 us (head ~1.09 ms). The 7.5 us/1,000-column model predicts
+1,017 us for 64K and 402 us for 144K, so the restricted head is linear in the kept columns at both sizes.
+
+boot cost (draft_vocab event): 64K build_ms 6.8, added 112 MiB; 144K build_ms 12.2, added 251 MiB.

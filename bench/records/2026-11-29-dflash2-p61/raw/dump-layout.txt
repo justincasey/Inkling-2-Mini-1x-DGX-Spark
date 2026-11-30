@@ -1,0 +1,4 @@
+hidden BF16 [49, 600, 2304]
+core_out BF16 [2, 600, 2304]
+h_final BF16 [600, 2304]
+logits F32 [600, 200058]

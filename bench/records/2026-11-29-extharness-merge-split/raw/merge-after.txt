@@ -1,0 +1,6 @@
+source: /tmp/attn-split.sqlite (engine de8d0232: the merge split over two CTAs), 1-row windows, 34 windows kept
+merge_kernel         grid 1x24x2   48.0/win median  28.16 us  1354.1 us/win
+attn_kernel          grid 1x8x6    40.0/win median  28.16 us  1132.5 us/win
+attn_kernel          grid 1x8x8     8.0/win median  60.08 us   486.2 us/win
+split_merge_kernel   grid 1x1x1     1.0/win median  82.80 us    82.8 us/win
+(step: LOOP_GRAPH_step rows 1 median 20378 us; rows 8 median 32587 us, mean 32594, 100 windows)

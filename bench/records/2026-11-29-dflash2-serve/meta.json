@@ -1,0 +1,169 @@
+{
+ "name": "dflash2-serve",
+ "date": "2026-11-29",
+ "recipe": {
+  "commit": "37b6d327463cdd44793c451be28f4ff1b34f741b",
+  "dirty_files": [
+   "bench/records/2026-11-29-dflash2-quant-fix/",
+   "bench/records/2026-11-29-extharness-hotvocab/"
+  ]
+ },
+ "pack": {
+  "repo": "vcruz305/Inkling-2-Mini-SAGE-REXL3-4.23bpw",
+  "revision": "44c78c9d229b43dd45e41506071b9f5f939bed44",
+  "dir": "/home/spark/models/Inkling-2-Mini-SAGE-REXL3-4.23bpw"
+ },
+ "engine": {
+  "commit": "d1d4620ec4e67a98d9d7b77481a12db532b37397",
+  "sha256": "ba0421ebf36b10a35b1e2f1063f357a6c1d63c808a77f17f14fe7a6fb03ef9cc",
+  "pinned_commit": "59d08a9c5e9f9d3ce96ed9d2353c68b70169cc1a",
+  "lab_build": true,
+  "upstream_base": "02ef8cba920e1a86b911c6e20c248c43724ddd66",
+  "version": {
+   "version": "0.1.1",
+   "commit": "d1d4620ec4e67a98d9d7b77481a12db532b37397",
+   "system_fingerprint": "fp_d1d4620ec4e6_4973f0f5_cb1311",
+   "nvcc": "13.0.88",
+   "cuda_arch": "sm_121",
+   "kernel_hash": "4973f0f52f2d8945",
+   "cudart": "13.0",
+   "cuda_driver": "13.0",
+   "cublas": "13.1.1"
+  }
+ },
+ "gpu_clock_sm_max": "2177 MHz, 3003 MHz",
+ "config": {
+  "PROFILE": "bootstrap",
+  "PROFILE_MEASURED": "1",
+  "SERVED_NAME": "inkling-2-mini-1x-dgx-spark",
+  "PORT": "8000",
+  "MAX_MODEL_LEN": "262144",
+  "SLOTS": "4",
+  "KV_TOKENS": "1048576",
+  "PREFILL_CHUNK": "4096",
+  "SPEC": "dflash2",
+  "DRAFT_QUANT": "bf16",
+  "DRAFT_DIR": "/home/spark/models/Inkling-2-Mini-DFlash2",
+  "PREFIX_CACHE": "off",
+  "VISION": "on",
+  "MEMORY_FLOOR_GIB": "",
+  "EXTRA_FLAGS": "",
+  "EXTRA_ENV": "REXL3_INKLING2_LOOP_SPEC_POLICY=fixed REXL3_INKLING2_LOOP_SPEC_TOKENS=3",
+  "GPU_CLOCKS": "2200",
+  "GUARD_START_MIB": "2048",
+  "GUARD_MIB": "1024",
+  "GUARD_SWAP_MAX_MIB": "64",
+  "GUARD_SWAP_AVAIL_MIB": "8192",
+  "DROP_CACHES_EVERY_S": "0"
+ },
+ "serve": {
+  "ssh_user": "spark",
+  "command": "exec env -i HOME=/home/spark USER=spark LOGNAME=spark PATH=/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin RUST_BACKTRACE=1 REXL3_INKLING2_LOOP_DRAFT_QUANT=bf16 REXL3_INKLING2_LOOP_SPEC_POLICY=fixed REXL3_INKLING2_LOOP_SPEC_TOKENS=3 /home/spark/inkling-2-mini-1x-dgx-spark/bin/rexl3-serve --model /home/spark/models/Inkling-2-Mini-SAGE-REXL3-4.23bpw --max-model-len 262144 --slots 4 --kv-tokens 1048576 --prefill-chunk 4096 --kv-dtype int8 --spec dflash2 --draft /home/spark/models/Inkling-2-Mini-DFlash2 --prefix-cache off --allow-unvalidated-pack --served-model-name inkling-2-mini-1x-dgx-spark --host 0.0.0.0 --port 8000"
+ },
+ "results": [
+  {
+   "what": "the drafted==serial gate (gates.py spec): 5 prompts solo + 4 concurrent, ids identical, acceptance 0.578, 2.717 tokens a round",
+   "file": "raw/spec-gate.json"
+  },
+  {
+   "what": "the 3,687-token request with the draft, on a --spec none boot, and under the round trace: one text_sha256 (0f82aca6)",
+   "file": "raw/ids-3687-draft.json"
+  },
+  {
+   "what": "the same request with no speculation (127 rounds, 1.008 tokens a round, the same sha256)",
+   "file": "raw/ids-3687-serial.json"
+  },
+  {
+   "what": "the external harness, full mode, both arms on this engine: per-category and ALL",
+   "file": "raw/harness-full.txt"
+  },
+  {
+   "what": "one 4-row round's host timeline (commit, proposal, window)",
+   "file": "raw/round-trace.txt"
+  },
+  {
+   "what": "the GPU cap the runs were under",
+   "file": "raw/cap-proof.txt"
+  }
+ ],
+ "gate": "dflash2-serve",
+ "result": "pass",
+ "node": "node-1",
+ "draft": {
+  "repo": "incoai/Inkling-2-Mini-DFlash2",
+  "revision": "4f9088ea66c21f2b99ed657d1941c306b03e84d2",
+  "dir": "/home/spark/models/Inkling-2-Mini-DFlash2",
+  "dtype": "bfloat16",
+  "quant": "bf16",
+  "tensors": 81,
+  "layers": 5,
+  "taps": [
+   5,
+   23,
+   41,
+   48
+  ],
+  "mask_token_id": 200056,
+  "block": 8,
+  "device_bytes": 1199624192,
+  "weight_bytes": 963201024,
+  "taps_bytes": 75497472,
+  "load_s": 0.54
+ },
+ "method": "the trained DFlash2 draft integrated behind --spec dflash2 (engine d1d4620e, node-1, 2,200 MHz cap, TP1, greedy), loaded from the sidecar pack; PREFIX_CACHE=off (its rings are not in a snapshot yet), DRAFT_QUANT=bf16; depth 3 fixed (REXL3_INKLING2_LOOP_SPEC_POLICY=fixed, SPEC_TOKENS=3) as the control. gates: bench spec (drafted == serial, concurrent == solo); one 3,687-token request with the draft and on a --spec none boot, ids and text_sha256 against each other and against the recorded pinned bytes 0f82aca6; the external 73-prompt harness in full mode (--effort low --effort-field template --max-tokens 256 --temperature 0 --metrics) on this boot and on a SPEC=dspark boot of the same engine for the like-for-like arm.",
+ "metrics": {
+  "spec_gate_pass": 1,
+  "spec_acceptance": 0.578,
+  "spec_tokens_per_round": 2.717,
+  "spec_drafted": 1244,
+  "spec_accepted": 719,
+  "spec_rounds": 424,
+  "ids_3687_sha256": "0f82aca66af91493b1ff401de5f1f7e3e24e14560df3f6f7e465dbc915b9947d",
+  "ids_3687_draft_acceptance": 0.7807,
+  "ids_3687_draft_tokens_per_round": 3.3684,
+  "ids_3687_draft_rounds": 38,
+  "ids_3687_serial_rounds": 127,
+  "harness_all_median_tok_s": 70.23,
+  "harness_all_geomean_tok_s": 69.68,
+  "harness_all_aggregate_tok_s": 68.47,
+  "harness_all_tokens_per_step": 2.525,
+  "harness_all_step_ms": 36.09,
+  "harness_prompts": 73,
+  "harness_failed": 0,
+  "harness_prose_tok_s": 67.8,
+  "harness_code_tok_s": 73.3,
+  "harness_structured_tok_s": 74.28,
+  "harness_multilingual_tok_s": 52.7,
+  "harness_longctx_tok_s": 71.06,
+  "harness_agentic_tok_s": 73.96,
+  "dspark_all_median_tok_s": 68.7,
+  "dspark_all_geomean_tok_s": 70.87,
+  "dspark_all_aggregate_tok_s": 68.78,
+  "dspark_all_tokens_per_step": 2.179,
+  "dspark_all_step_ms": 31.49,
+  "dspark_prose_tok_s": 59.01,
+  "dspark_code_tok_s": 86.96,
+  "dspark_structured_tok_s": 72.48,
+  "dspark_multilingual_tok_s": 56.12,
+  "dspark_longctx_tok_s": 78.69,
+  "dspark_agentic_tok_s": 77.24,
+  "pair_overall_pct": -1.69,
+  "pair_mde80_pct": 5.3,
+  "pair_identical_prompts": 73,
+  "round_trace_proposal_ms": 6.9,
+  "round_trace_window_ms": 30.5,
+  "round_trace_commit_ms": 0.07,
+  "round_trace_round_ms": 37.5,
+  "phase_a_estimate_tok_s": 79.7,
+  "phase_a_proposal_us": 5958.0,
+  "recipe_tests_passed": 319,
+  "recipe_tests_failed": 1
+ },
+ "notes": [
+  "the phase-A estimate of ~79.7 tok/s at depth 3 is REFUTED: the served round is 37.5 ms (proposal 6.9 + window 30.5) for 2.525 tokens, not 31.2 ms for 2.49, so the harness reads 70.2 median / 69.7 geomean / 68.5 aggregate",
+  "against the pack's own drafter on the same harness and engine the difference is not resolvable (-1.69 %, MDE 5.3 %, cross-session): prose +12.5 %, code -8.75 %, longctx -8.8 %, agentic -6.0 %, structured -0.3 %, multilingual -5.7 %",
+  "all 73 harness prompts produce identical ids under both drafters and the serial path: speculation still changes no byte",
+  "the budget-driven round is NOT measured: the plan policy hit a cost-table floor (DraftCost refuses a 0 ms head) that commit 3e4f6e5c fixes; the fix is committed but was not rebuilt within this item's budget, so the fixed-depth-3 run is the only served measurement",
+  "10 engine and recipe changes landed (engine 63aea17e..3e4f6e5c, recipe 37b6d32); tests/test_recipe.sh is 319 passed, 1 failed, the failure a pre-existing record that names an excluded path (2026-11-29-extharness-depth-survival/raw/depth-table.txt), not this change"
+ ]
+}

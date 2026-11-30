@@ -1,0 +1,13 @@
+the classic fp4_gemm_kernel (before this item), SASS instruction mix, both ROWS templates:
+  297 FFMA
+  291 LDS
+  134 SHF
+  126 LDC
+  106 IMAD
+   95 LOP3
+   62 LEA
+   59 IADD3
+   49 ISETP
+   42 MOV
+
+LDC = the E2M1 constant table read (kE2M1), one per distinct address a warp touches

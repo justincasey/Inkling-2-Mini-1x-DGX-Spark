@@ -1,5 +1,7 @@
 # Roofline and targets
 
+> **Status (2026-11-24).** Written before the engine existed and kept as the arithmetic it was; its present tense ("there is no engine for this model yet", "Not re-measured", "Before the first boot", "Unknown until the engine boots") is of that day. Since then: an engine serves the model (README); `tools/roofline.cu` was run on node-2 and read bandwidth, bf16, fp16 and fp8 are all within 3 % of the Hardware table (`bench/records/2026-11-23-roofline`, SM clock 2,184-2,190 MHz under load); the route log and the drafter's acceptance were measured (`docs/C4-DECODE-PLAN.md`, `docs/DECISIONS.md`); the owner set three stretch targets and none was met (README), and `PLAN.md` says what became of the proposals below.
+
 Arithmetic on hardware ceilings and the pack census; no engine number is in this file (there is no engine for this
 model yet: `PLAN.md`). Every table regenerates from `python3 scripts/roofline.py` (census + config, offline) and
 `python3 scripts/official_bytes.py` (the official checkpoint's header, HTTP range). Targets are **proposals** until the
@@ -9,7 +11,7 @@ owner confirms them: the Small recipe marks a number the owner set with "(user)"
 
 | Fact | Value | Source |
 |---|---|---|
-| sustained read bandwidth | **233.8 GB/s** streaming read (8 GiB); REXL3's EXL3 kernels are profiled against **237 GB/s** ("DRAM read probe 233-237 GB/s is the hard ceiling") | GLM-5.3-EXL3-3.38bpw-4x `docs/ROOFLINE.md` (`tools/roofline.cu`, a GB10 node, 2026-11-04); CYBERFROST `docs/exec-plans/active/cyberfrost-rexl3.md:306` |
+| sustained read bandwidth | **233.8 GB/s** streaming read (8 GiB); REXL3's EXL3 kernels are profiled against **237 GB/s** ("DRAM read probe 233-237 GB/s is the hard ceiling") | GLM-5.3-EXL3-3.38bpw-4x `docs/ROOFLINE.md` (`tools/roofline.cu`, spark-ea79, 2026-11-04); CYBERFROST `docs/exec-plans/active/cyberfrost-rexl3.md:306` |
 | higher figures seen | 258 GB/s "a plain stream reaches"; ~270 GB/s of trellis in a 4-bit EXL3 one-row linear | Inkling-2-Small `docs/exec-plans/completed/autoresearch-segment-a.md:226-227`; skill `gb10-cuda-kernel-perf` |
 | dense bf16 / fp16 / fp8 e4m3, 8192³ | **93.4 / 91.9 / 195.1 TFLOP/s**; register-only mma peak 107.4 | GLM-5.3-EXL3-3.38bpw-4x `docs/ROOFLINE.md`; CYBERFROST exec plan `:371` |
 | SMs / L2 / shared-memory opt-in | 48 / 24 MiB / 101,376 B | GLM-5.3-EXL3-3.38bpw-4x `docs/ROOFLINE.md` |
@@ -18,7 +20,8 @@ owner confirms them: the Small recipe marks a number the owner set with "(user)"
 | NVMe | ~12 GB/s sequential, `O_DIRECT` | GLM-5.3-EXL3-3.38bpw-4x `docs/ROOFLINE.md` |
 
 **Not re-measured for this recipe.** On 2026-11-22 all four Sparks held Inkling-2-Small TP4 ranks at 95-96% GPU
-utilisation with 11.2-12.7 GiB of MemAvailable (read-only probe: `nvidia-smi`, `/proc/meminfo`, `ps`), so
+utilisation with 11.2-12.7 GiB of MemAvailable (a first read-only probe: `nvidia-smi`, `/proc/meminfo`, `ps`; its output was not saved. The later
+`bench/records/2026-11-22-node-probe`, taken 2026-11-23T03:38Z, found the group idle, 0 % GPU, with 11.12 to 12.65 GiB), so
 `tools/roofline.cu` was not run: it would have measured the other workload and risked the ring. Before the first boot,
 on the node that will serve this recipe:
 
@@ -47,8 +50,8 @@ not the 14 GiB on disk: every looped layer is read three times.
 | drafter (`mtp.safetensors`, 3 layers + Markov head) | 0.220 | EXL3 4-bit + BF16 |
 | **resident** | **14.000** | matches the card's 14.00 GiB |
 
-Mean K over all trellis tensors is 4.238 (the card's 4.23). SAGE put the 5-bit tensors where the loop amplifies error:
-none in layers 0-5, up to 61% of layer 17's expert tensors, and 22.8% of `down_proj` against 9.3% of gate/up. A mean
+Mean K over all trellis tensors is 4.238 when weighted by parameters and counting the drafter's 4-bit tensors (4.2404 over the census alone, 4.194 unweighted over its 9,501 tensors; the card says 4.23). SAGE put the 5-bit tensors where the loop amplifies error:
+none in layers 0-5, 61.5% (236 of 384) of layer 17's expert tensors, the most of any layer, and 22.8% of `down_proj` against 9.3% of gate/up. A mean
 expert is 4.00 MB in layers 0-5 and 4.61 MB in layer 17.
 
 ## Decode
@@ -111,10 +114,11 @@ MTP, tokens per second = T / round, round = window + drafter, engine factor 1.08
 | 6 | 49.4 | 40 / 51 / 61 / 71 | 3.7 | 4.9 |
 | 8 | 59.1 | 34 / 42 / 51 / 59 | 4.4 | 5.9 |
 
-T and the expert overlap between a window's rows are **not measured on this model**. Two scenarios bracket them:
+T and the expert overlap between a window's rows were **not measured on this model** when this table was derived (2026-11-22); two scenarios bracket them below. Measured since: eight consecutive tokens touch 28-33 distinct experts a visit against 8 for one (`docs/C4-DECODE-PLAN.md`), and the drafter's tokens per round are 5.75 on code, 4.45 on JSON, 3.35 on structured output and 1.54 on prose (`docs/DECODE-MEAN4-PLAN.md`, section 12).
 
 - **conservative**: independent picks, drafter at its high bound, flat per-position acceptance 0.69 (Inkling-2-Small's
-  DSpark: T = 3.04 at depth 7, `bench/records/2026-11-22-segment-a-v1/harness-runs/run20-a73ff7a-final/metrics.txt`).
+  DSpark: T = 3.04 at depth 7, the `decode_tokens_per_round` of
+  `bench/records/2026-11-22-segment-a-v1/harness-runs/run20-a73ff7a-final/metrics.txt` in the Small recipe's repository, not in this one).
 - **sibling-calibrated**: distinct-expert counts 0.87 / 0.78 / 0.73 / 0.69 of independent at 2 / 4 / 6 / 8 rows
   (measured on GLM-5.3-Flash, GLM-5.3-EXL3 `docs/ROOFLINE.md`), drafter at its low bound, CYBERFROST's measured
   acceptance 73.6 / 77 / 82 / 89 / 86 / 79% (exec plan `:187`).
@@ -198,11 +202,11 @@ starts from keeps int8 KV only (`inkling2` accepts nothing else), so bf16 is a f
 | Sibling | Result | Source |
 |---|---|---|
 | CYBERFROST, 1 Spark, final engine | decode window ~8% above its 237 GB/s byte floor; EXL3 linears and lm_head at 94-100%, MoE ~96% | exec plan `:459-462` |
-| Inkling-2-Small, TP4, run 20 | decode round 56.2 ms against a 53 ms floor at 258 GB/s ("within about 6%"); ~15% above a 237 GB/s floor `[INFERENCE]` | `autoresearch-segment-a.md:266-267` |
-| Inkling-2-Small, run 20, prefill | 2,161 / 1,868 / 1,575 tok/s at 32K / 128K / 256K = 22.6% / 24.5% / 26.0% of 93.4 TFLOP/s per GPU `[INFERENCE: ROOFLINE.md's 39 / 49 / 62 GFLOP a token over 4 GPUs]` | run20 `metrics.txt`, `docs/ROOFLINE.md` |
-| CYBERFROST, first full run vs final | decode 49 -> 78.4, prefill 280 -> 1,996 tok/s: a first boot lands near 60% of final decode and 15% of final prefill | README Benchmarks |
+| Inkling-2-Small, TP4, run 20 | decode round 56.2 ms against a floor of about 53 ms (13.7 GB a round at 258 GB/s; "within about 6%"); the same 13.7 GB at 237 GB/s would be 57.8 ms, so the round is 2.8% under that floor: the 13.7 GB is the source's own estimate `[INFERENCE]` | `autoresearch-segment-a.md:266-267` |
+| Inkling-2-Small, run 20, prefill | 2,161 / 1,868 / 1,575 tok/s at 32K / 128K / 256K = 22.6% / 24.5% / 26.0% of 93.4 TFLOP/s per GPU `[INFERENCE: 39 and 49 GFLOP a token from the Small's ROOFLINE.md; 62 from its formula, 34 + 98,304 x L + 2 GFLOP at L = 262,144 (61.8); over 4 GPUs]` | run20 `metrics.txt`, the Small's `docs/ROOFLINE.md` |
+| CYBERFROST, first full run vs final | decode 49 -> 78.4, prefill 280 -> 1,996 tok/s: a first boot lands near 62% of final decode and 14% of final prefill | README Benchmarks |
 
-So a mature engine runs decode at f = 1.08-1.15 and prefill at 23-26% of bf16 peak. A first boot far below that (serial
+So a mature engine runs decode at f = 1.06-1.08 (against the floor each source states: 13.7 GB at 258 GB/s for the Small, 237 GB/s for CYBERFROST) and prefill at 23-26% of bf16 peak. A first boot far below that (serial
 under ~40 tok/s) points at a bug, not a tuning gap `[INFERENCE]`.
 
 ## Targets (proposals, single Spark, GPU locked at 2,200 MHz, nothing else on the node)

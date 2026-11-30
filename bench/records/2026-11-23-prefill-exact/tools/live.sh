@@ -2,7 +2,7 @@
 # live.sh: the live byte-exactness checks and the speed sweep of the final engine on the running server (node-3), from the recipe worktree.
 # Writes raw/new-<engine>/ under the exact record and raw/sweep-final under the speed record.
 set -u
-R=$HOME/projects/inkling2-mini-k-prefill
+R=/Users/justin/projects/inkling2-mini-k-prefill
 cd "$R" || exit 1
 URL=http://$(sed -n 's/^NODES=//p' .env):8000
 E=bench/records/2026-11-23-prefill-exact

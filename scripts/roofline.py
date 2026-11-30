@@ -23,7 +23,7 @@ GIB = 1 << 30
 
 # Measured on one GB10 (provenance: docs/ROOFLINE.md). GB/s sustained read, TFLOP/s dense cuBLASLt 8192^3.
 HW = {
-    "bw_gbs": 233.8,         # tools/roofline.cu streaming read, 8 GiB (GLM-5.3-EXL3 recipe, a GB10 node, 2026-11-04)
+    "bw_gbs": 233.8,         # tools/roofline.cu streaming read, 8 GiB (GLM-5.3-EXL3 recipe, spark-ea79, 2026-11-04)
     "bw_rexl3_gbs": 237.0,   # the byte floor REXL3's EXL3 kernels are profiled against (CYBERFROST exec plan)
     "bf16_tflops": 93.4,
     "fp16_tflops": 91.9,
@@ -36,7 +36,8 @@ MEM_FLOOR_GIB = 10.0         # MemAvailable floor kept under load (Inkling-2-Sma
 ACTIVATION_GIB = 5.0         # engine activation/graph reserve (CYBERFROST FIT.md)
 IDLE_MS = 0.3                # GPU idle per round (CYBERFROST exec plan: 0.25-0.35 ms)
 # distinct experts per layer / independent-picks model, measured on GLM-5.3-Flash (256 experts, top 8): k=2 13.8/15.8,
-# 4 23.7/30.5, 6 32.2/44.4, 8 39.7/57.4 (GLM-5.3-EXL3 recipe docs/ROOFLINE.md); 3 and 5 interpolated. NOT measured on Inkling.
+# 4 23.7/30.5, 6 32.2/44.4, 8 39.7/57.4 (GLM-5.3-EXL3 recipe docs/ROOFLINE.md); 3 and 5 interpolated. GLM's, not Inkling's: the Mini was
+# measured afterwards (eight consecutive tokens touch 28-33 distinct experts a visit: docs/C4-DECODE-PLAN.md).
 GLM_OVERLAP = {1: 1.0, 2: 0.873, 3: 0.82, 4: 0.777, 5: 0.75, 6: 0.725, 8: 0.692}
 # CYBERFROST measured per-position conditional MTP acceptance, positions 1-6 (exec plan); position 7 repeats position 6.
 ACCEPT_CF = [0.736, 0.77, 0.82, 0.89, 0.86, 0.79, 0.79]
@@ -292,7 +293,7 @@ def main():
     out["spec"] = spec
     print()
 
-    print("### MTP scenarios (T from an acceptance profile; the profile and the expert overlap are NOT measured on this model)\n")
+    print("### MTP scenarios (T from an assumed acceptance profile and expert overlap; both were measured on this model afterwards: see docs/ROOFLINE.md)\n")
     print(f"- conservative: independent expert picks, drafter at its high bound, f=1.08, {IDLE_MS} ms idle per round, flat per-position acceptance {ACCEPT_FLAT} (Inkling-2-Small DSpark fit, T=3.04 at depth 7)")
     print("- sibling-calibrated: expert-union factors measured on GLM-5.3-Flash (distinct/independent), drafter at its low bound, f=1.08, same idle, CYBERFROST's measured per-position acceptance")
     print("- ceiling: as sibling-calibrated with f=1.00 and no idle\n")

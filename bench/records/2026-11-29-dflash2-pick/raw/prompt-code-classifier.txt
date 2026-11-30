@@ -1,0 +1,26 @@
+prompt-lexical code classifier, calibrated on the 73 prompts (prompt TEXT, first 1,200 chars)
+feature ranges per kind: punct = chars in {};()=<>[], over chars; indent = lines starting with 2+ spaces or a tab, over non-empty lines
+  agentic       punct 0.003-0.052  indent 0.00-0.61
+  code          punct 0.000-0.133  indent 0.00-0.80
+  longctx       punct 0.013-0.155  indent 0.00-0.76
+  multilingual  punct 0.000-0.011  indent 0.00-0.00
+  prose         punct 0.000-0.012  indent 0.00-0.00
+  structured    punct 0.000-0.048  indent 0.00-0.00
+
+  punct >= 0.04      : code caught  2/14, false positives 10/59
+  punct >= 0.06      : code caught  2/14, false positives 2/59
+  punct >= 0.08      : code caught  1/14, false positives 1/59
+  punct >= 0.10      : code caught  1/14, false positives 1/59
+  indent >= 0.10     : code caught  2/14, false positives 5/59
+  indent >= 0.20     : code caught  2/14, false positives 3/59
+  indent >= 0.30     : code caught  2/14, false positives 3/59
+  punct>=0.06 OR indent>=0.20: code caught  2/14, false positives 4 ['agentic', 'longctx']
+  punct>=0.08 OR indent>=0.20: code caught  2/14, false positives 4 ['agentic', 'longctx']
+
+Why: the code prompts are SPECIFICATIONS IN PROSE, not code. Samples:
+  code-02 | Write a Go worker pool that fetches a list of URLs concurrently with a configurable limit and context cancellation, usin
+  code-07 | Given tables users(id, signup_date) and events(user_id, ts, kind), write SQL using window functions that computes monthl
+  code-01 | Write a Python tokenizer and recursive-descent parser that evaluates arithmetic expressions with + - * / and parentheses
+
+VERDICT: the prompt carries no code signal on this corpus (best rule 2/14 with 1-4 false positives), so the drafter cannot be
+chosen from the prompt. The generated-window rule stays; the code cell pays for code replies that open in prose.

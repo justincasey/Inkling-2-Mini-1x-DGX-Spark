@@ -1,0 +1,10 @@
+02:12:52 bench prefill-sweep against http://node-2:8000 (inkling-2-mini-1x-dgx-spark, window 262144); results in bench/runs/20261129T081252Z-prefill-sweep
+02:12:52 gate prefill-sweep: python3 /Users/justin/recipes/Inkling-2-Mini-1x-DGX-Spark/bench/tools/prefill_sweep.py --url http://node-2:8000 --model inkling-2-mini-1x-dgx-spark --passes 4 --sizes 8192,32768 --decode-after 128 --out /Users/justin/recipes/Inkling-2-Mini-1x-DGX-Spark/bench/runs/20261129T081252Z-prefill-sweep/prefill-sweep.json
+PASS prefill-sweep
+METRIC decode_after_8k_tok_s=109.95
+METRIC prefill_8k_tok_s=2575.7
+METRIC prefill_8k_ttft_s=3.1805
+METRIC decode_after_32k_tok_s=87.628
+METRIC prefill_32k_tok_s=2383.8
+METRIC prefill_32k_ttft_s=13.7464
+bench prefill-sweep: pass run=bench/runs/20261129T081252Z-prefill-sweep

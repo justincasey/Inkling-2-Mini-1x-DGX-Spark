@@ -33,11 +33,11 @@ LIMITS = {
     "hidden_rel_l2_plane_max": 0.40,  # per visit, whole plane: worst measured 0.2598 (x1.5)
     "hidden_rel_l2_row_median_max": 0.15,  # per visit, median over rows: 0.0972 (x1.5)
     "hidden_cos_row_median_min": 0.95,  # per visit, median over rows: 0.996; the Small's (compare.py GATES_SPEC)
-    "core_out_rel_l2_plane_max": 0.18,  # 0.116 (x1.5)
+    "core_out_rel_l2_plane_max": 0.18,  # 0.1141 (x1.5)
     "h_final_rel_l2_plane_max": 0.17,  # 0.111 (x1.5)
     "h_final_cos_row_median_min": 0.99,  # 0.996; the Small's
     "logits_rel_l2_plane_max": 0.16,  # whole plane: 0.1025 (x1.5)
-    "logits_rel_l2_row_median_max": 0.12,  # 0.0801 (x1.5)
+    "logits_rel_l2_row_median_max": 0.12,  # 0.0800 (x1.5)
     "logits_cos_row_min": 0.80,  # 0.871 (the Small: none; a margin of 0.07 on the worst row of the long prompt)
     "kl_mean_max": 1.5e-2,  # 7.34e-3 (x2)
     "kl_max_max": 0.2,  # 0.0923 (x2)

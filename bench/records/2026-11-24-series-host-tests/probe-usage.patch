@@ -1,0 +1,21 @@
+--- zz_probe_backlog.rs
++++ zz_probe_backlog.rs
+@@ -721,3 +721,18 @@
+     let (ok, over, other) = tally(&real, reps, threads);
+     println!("PROBE paced tool-call reply: ok {ok:4}  503 {over:4}  other {other:3}  (of {reps}, {threads} threads, PROBE_SLEEP_US={:?})", std::env::var("PROBE_SLEEP_US").ok());
+ }
++
++#[test]
++fn probe_usage_of_long_replies() {
++    // one served request per length (run it paced, PROBE_SLEEP_US, so that none overflows the channel): what the server says it generated
++    let tok = Tok::from_dir(&inkling_mock_dir()).unwrap();
++    for n in [20usize, 60, 100, 250, 300, 1000] {
++        let text = "x".repeat(n);
++        let r = plain_reply(&text);
++        let ids = script(&tok, &r).len();
++        let (s, _) = server_emitting(&r);
++        let (st, b) = http(s.port, "POST", "/v1/chat/completions", Some(&body(false, json!({}))));
++        let v: Value = serde_json::from_str(&b).unwrap_or(Value::Null);
++        println!("PROBE usage ids {ids:5}: status {st} completion_tokens {} finish_reason {}", v["usage"]["completion_tokens"], v["choices"][0]["finish_reason"]);
++    }
++}

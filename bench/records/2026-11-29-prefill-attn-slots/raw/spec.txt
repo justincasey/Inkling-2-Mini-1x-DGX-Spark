@@ -1,0 +1,4 @@
+02:10:32 bench spec against http://node-2:8000 (inkling-2-mini-1x-dgx-spark, window 262144); results in bench/runs/20261129T081032Z-spec
+02:10:32 gate spec: python3 /Users/justin/recipes/Inkling-2-Mini-1x-DGX-Spark/bench/tools/gates.py spec /Users/justin/recipes/Inkling-2-Mini-1x-DGX-Spark/bench/runs/20261129T081032Z-spec/spec.json --url http://node-2:8000 --model inkling-2-mini-1x-dgx-spark
+PASS spec
+bench spec: pass run=bench/runs/20261129T081032Z-spec

@@ -2,10 +2,10 @@
 plane, row by row: the EXL3 unembed with the fp16 rotated input (`Emulation.dense_fp16`), the soft cap and the padding mask on the engine's
 input only. Also the exact-numerics unembed (no fp16 rotation), to see how much of the gap the rotation explains.
 
-    python unembed_probe.py --pack DIR --dump D.safetensors [--dump ...] --out REPORT.json [--rows 5,23]
+    python unembed_probe.py --pack DIR --dump D.safetensors [--dump ...] --out REPORT.json
 
 Per row: relative L2 and max abs of each oracle against the engine's logits, the first-max argmax of the three, the top-1 minus top-2
-margin of each, and the engine's logit gap at the fp16 oracle's top-2 tokens against the oracle's.
+margin of each, and the engine's logit gap at the fp16 oracle's top-2 tokens against the oracle's. Every row of every dump is reported (the tool has no row selection).
 """
 
 import argparse

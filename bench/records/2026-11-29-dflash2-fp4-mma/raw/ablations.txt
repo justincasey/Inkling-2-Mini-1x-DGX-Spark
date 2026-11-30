@@ -1,0 +1,29 @@
+== base
+n  1024 k  2304:     16.4 us    76.5 GB/s
+n  2304 k  9216:     77.9 us   144.8 GB/s
+total    318.1 us   124.1 GB/s (one of each projection: a proposal runs 36)
+== lut
+n  1024 k  2304:     17.8 us    70.2 GB/s
+n  2304 k  9216:     73.0 us   154.6 GB/s
+total    297.3 us   132.8 GB/s (one of each projection: a proposal runs 36)
+== x
+n  1024 k  2304:      6.1 us   204.0 GB/s
+n  2304 k  9216:     16.4 us   686.1 GB/s
+total     79.1 us   499.2 GB/s (one of each projection: a proposal runs 36)
+== bof
+n  1024 k  2304:      5.7 us   220.5 GB/s
+n  2304 k  9216:     12.3 us   917.5 GB/s
+total     60.9 us   647.8 GB/s (one of each projection: a proposal runs 36)
+== classic at m=8 (smem x tile, LUT)
+total   2560.4 us    15.4 GB/s (one of each projection: a proposal runs 36)
+
+== the mma prototype (this item's attempt, /tmp only, never in the tree)
+A direct m16n8k16 kernel (one warp an n8 tile, a lane's B = 2 bytes of its column dequantised through the shared table and
+multiplied by the block's E8M0 scale, A = the lane's 4 x values of row l/4, registers-as-fragments, no shared staging):
+  * output wrong on 192 of 512 elements (the A/B/C fragment maps are not right in one pass: the B n index (l/4) and C's column
+    (2*(l%4)) differ, the +8 k half and the padding rows each need their own care);
+  * and SLOWER than the scalar kernel even so: 90.1 GB/s against 123.2, on the same six shapes (438.3 us against 320.6).
+So the mma is not the win by itself: with no staging the x reads become four uncoalesced 16-bit loads a lane and B is read four times
+a column, which is the same amplification the ablation found, moved into different instructions. The staged shape (128-bit x loads
+into shared memory, ldmatrix into the A fragment, the dequant written to smem for B, one barrier a K-block) is the kernel to write, and
+its budget is the one in this record's README (0.9-1.1 ms).

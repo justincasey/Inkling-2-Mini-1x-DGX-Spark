@@ -1,0 +1,97 @@
+{
+ "name": "dflash2-p6",
+ "date": "2026-11-29",
+ "gate": "dflash2-p6",
+ "result": "fail",
+ "node": "node-1",
+ "recipe": {
+  "commit": "748bbc4d6399db2d515de5eab2ab4888ddf1aca5",
+  "dirty_files": [
+   "tests/test_recipe.sh",
+   "bench/records/2026-11-29-qkv-baseline/",
+   "bench/tools/conc_fill.py",
+   "config/profiles/wide16.env",
+   "config/profiles/wide32.env",
+   "config/profiles/wide8.env",
+   "docs/RECON-2026-11-28.md"
+  ]
+ },
+ "pack": {
+  "repo": "vcruz305/Inkling-2-Mini-SAGE-REXL3-4.23bpw",
+  "revision": "44c78c9d229b43dd45e41506071b9f5f939bed44",
+  "dir": "/home/spark/models/Inkling-2-Mini-SAGE-REXL3-4.23bpw"
+ },
+ "engine": {
+  "commit": "8ba2ea4252c7ce0c2e05d4ffcfbfaad4c1df3a4d",
+  "sha256": "b3117f24704ae16bac0ef536ff8fafba0069740fdc8ddc3a232d5d49b9da81a6",
+  "pinned_commit": "59d08a9c5e9f9d3ce96ed9d2353c68b70169cc1a",
+  "lab_build": true,
+  "dirty": false,
+  "upstream_base": "02ef8cba920e1a86b911c6e20c248c43724ddd66"
+ },
+ "draft": {
+  "repo": "incoai/Inkling-2-Mini-DFlash2",
+  "revision": "4f9088ea66c21f2b99ed657d1941c306b03e84d2",
+  "dir": "/home/spark/models/Inkling-2-Mini-DFlash2",
+  "tensors": 81,
+  "checkpoint_mb": 990.0,
+  "streamed_per_proposal_mb": 784.1,
+  "dtype": "bfloat16",
+  "layers": 5,
+  "heads": "32 q / 8 kv, 128",
+  "inter": 6912,
+  "window": 2048,
+  "block": 8,
+  "mask_token_id": 200056,
+  "selector": "rank 256, top-16, softcap 30 after correction",
+  "target_layer_ids": [
+   5,
+   23,
+   41,
+   48
+  ],
+  "taps_match_engine": true
+ },
+ "gate_fail_reason": "the proposal streams 784.1 MB of bf16 weights, measured 3250-3269 us (240 GB/s) at one row on this node with zero compute; an 8-row round is 18.7 + 3.4*8 + proposal ms = 49.2 ms at that floor, over the 49 ms ceiling, and the acceptance was not measurable (no forward ported)",
+ "tests": [
+  {
+   "bin": "cargo test -p gb-model --test dflash2_p6",
+   "filter": "dflash2_checkpoint_inventory (81 tensors, shapes vs config), dflash2_proposal_weight_bandwidth (the 784.1 MB floor)",
+   "passed": 2,
+   "failed": 0
+  }
+ ],
+ "metrics": {
+  "proposal_weight_read_us": 3257.0,
+  "proposal_weight_read_us_best": 3250.0,
+  "proposal_weight_read_gb_s": 241.0,
+  "streamed_per_proposal_mb": 784.1,
+  "checkpoint_mb": 990.0,
+  "codebooks_mb": 205.8,
+  "dspark_proposal_us": 3249.5,
+  "dspark_proposal_unembed_us": 1519.6,
+  "round_8rows_no_proposal_ms": 45.9,
+  "round_8rows_at_floor_ms": 49.2,
+  "round_budget_ms": 49.0,
+  "acceptance_prose_gate": 0.27,
+  "acceptance_prose_measured": null
+ },
+ "results": [
+  {
+   "what": "the checkpoint inventory and the proposal weight-read floor",
+   "file": "raw/p6-tests.txt"
+  },
+  {
+   "what": "the checkpoint inventory as JSON (name, dtype, shape, bytes)",
+   "file": "raw/dflash2-inventory.json"
+  },
+  {
+   "what": "the released config",
+   "file": "raw/dflash2-config.json"
+  },
+  {
+   "what": "the current drafter's proposal graph as measured (41 graphs, 131 nodes) for scale",
+   "file": "raw/dspark-proposal-graph.txt"
+  }
+ ]
+}

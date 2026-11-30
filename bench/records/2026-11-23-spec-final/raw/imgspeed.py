@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Image requests, drafted vs serial on one server: ids equal, tok/s median of 3 after a discarded pass (stdlib; uses the recipe's tools)."""
 import argparse, json, statistics, sys
-sys.path.insert(0, __import__("os").path.expanduser("~/projects/inkling2-mini-k-draftwire/bench/tools"))
+sys.path.insert(0, "/Users/justin/projects/inkling2-mini-k-draftwire/bench/tools")
 import inkling_api as ia, synth_images as si
 
 ap = argparse.ArgumentParser()

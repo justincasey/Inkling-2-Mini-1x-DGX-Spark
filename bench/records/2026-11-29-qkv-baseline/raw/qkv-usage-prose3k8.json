@@ -1,0 +1,16 @@
+{
+ "prompt_tokens": 3687,
+ "completion_tokens": 128,
+ "total_tokens": 3815,
+ "prompt_tokens_details": {
+  "cached_tokens": 0
+ },
+ "completion_tokens_details": {
+  "reasoning_tokens": 126
+ },
+ "spec": {
+  "drafted": 18,
+  "accepted": 6,
+  "rounds": 121
+ }
+}

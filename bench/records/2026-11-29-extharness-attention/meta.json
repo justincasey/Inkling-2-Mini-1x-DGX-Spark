@@ -1,0 +1,86 @@
+{
+ "name": "extharness-attention",
+ "date": "2026-11-29",
+ "gate": "extharness-attention",
+ "result": "fail",
+ "node": "node-1",
+ "recipe": {
+  "commit": "748bbc4d6399db2d515de5eab2ab4888ddf1aca5",
+  "dirty_files": [
+   "tests/test_recipe.sh",
+   "bench/records/2026-11-29-qkv-baseline/",
+   "bench/tools/conc_fill.py",
+   "config/profiles/wide16.env",
+   "config/profiles/wide32.env",
+   "config/profiles/wide8.env",
+   "docs/RECON-2026-11-28.md"
+  ]
+ },
+ "pack": {
+  "repo": "vcruz305/Inkling-2-Mini-SAGE-REXL3-4.23bpw",
+  "revision": "44c78c9d229b43dd45e41506071b9f5f939bed44",
+  "dir": "/home/spark/models/Inkling-2-Mini-SAGE-REXL3-4.23bpw"
+ },
+ "engine": {
+  "commit": "9f4fcbea46ee7687f72297bf073210e8491d9640",
+  "sha256": "259bce8c16362b15f2bddabb9171731c746c8283b6501836d3f0d56f12fe9cdb",
+  "pinned_commit": "59d08a9c5e9f9d3ce96ed9d2353c68b70169cc1a",
+  "lab_build": true,
+  "dirty": false,
+  "upstream_base": "02ef8cba920e1a86b911c6e20c248c43724ddd66"
+ },
+ "gate_fail_reason": "no engine change: the item is scoped to two exact levers and neither was implemented in this budget - merge_kernel is the largest piece of the attention side (29.00 us a visit at 24 CTAs) and splitting its D dimension is exact (per-element fold), attn_kernel is shared-memory bound at ~99 KiB a CTA (2 CTAs an SM); ALL stays at the baseline 70.89",
+ "baseline": {
+  "harness": "/tmp/extharness (Main run)",
+  "all_geomean": 70.89,
+  "median": 68.28,
+  "step_ms": 31.96,
+  "tokens_per_step": 2.179,
+  "ttft_ms": 137,
+  "categories": {
+   "agentic": 79.7,
+   "code": 81.9,
+   "longctx": 78.1,
+   "multilingual": 56.1,
+   "prose": 59.3,
+   "structured": 75.7
+  },
+  "reference": {
+   "the benchmark author_all": 73.7,
+   "the benchmark author_step_ms": 39.85,
+   "the benchmark author_tokens_per_step": 2.94,
+   "frankengine_exact": 76.8
+  }
+ },
+ "tests": [
+  {
+   "bin": "none (no engine change)",
+   "filter": "the tree is byte-identical to the baseline run",
+   "passed": 0,
+   "failed": 0
+  }
+ ],
+ "metrics": {
+  "all_geomean": 70.89,
+  "step_ms": 31.96,
+  "tokens_per_step": 2.179,
+  "attention_us_per_visit": 80.71,
+  "merge_kernel_us_per_visit": 29.0,
+  "merge_kernel_ctas": 24,
+  "attn_sliding_us_per_visit": 24.17,
+  "attn_global_us_per_visit": 10.26,
+  "bias_us_per_visit": 6.89,
+  "prologue_us_per_visit": 6.51,
+  "ring_write_us_per_visit": 2.14,
+  "attn_shared_kib_per_cta": 99,
+  "attn_ctas_per_sm": 2,
+  "merge_d_split_step_gain_ms_est": 0.67,
+  "target_all": 76.8
+ },
+ "results": [
+  {
+   "what": "the attention kernels per visit (nsys, 34 real 1-row windows)",
+   "file": "raw/attention-per-visit.txt"
+  }
+ ]
+}

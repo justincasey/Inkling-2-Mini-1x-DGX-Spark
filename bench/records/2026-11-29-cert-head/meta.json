@@ -1,0 +1,81 @@
+{
+ "name": "cert-head",
+ "date": "2026-11-29",
+ "gate": "cert-head",
+ "result": "fail",
+ "node": "node-1",
+ "recipe": {
+  "commit": "748bbc4d6399db2d515de5eab2ab4888ddf1aca5",
+  "dirty_files": [
+   "tests/test_recipe.sh",
+   "bench/records/2026-11-29-qkv-baseline/",
+   "bench/tools/conc_fill.py",
+   "config/profiles/wide16.env",
+   "config/profiles/wide32.env",
+   "config/profiles/wide8.env",
+   "docs/RECON-2026-11-28.md"
+  ]
+ },
+ "pack": {
+  "repo": "vcruz305/Inkling-2-Mini-SAGE-REXL3-4.23bpw",
+  "revision": "44c78c9d229b43dd45e41506071b9f5f939bed44",
+  "dir": "/home/spark/models/Inkling-2-Mini-SAGE-REXL3-4.23bpw"
+ },
+ "engine": {
+  "commit": "a2d915151b12cf2b820642f0950753ec86d1d2f9",
+  "sha256": "d3fd574d3849fb0b674b9cf166374af1933c326d2cf4b0e7c2d693f7efe5ecfb",
+  "pinned_commit": "59d08a9c5e9f9d3ce96ed9d2353c68b70169cc1a",
+  "lab_build": true,
+  "dirty": false,
+  "upstream_base": "02ef8cba920e1a86b911c6e20c248c43724ddd66"
+ },
+ "gate_fail_reason": "the norm screen excludes 0 of 1,571 strips (unit-norm columns), and the b-bit sketch screen reads more than the exact head at every feasible width: with a per-128-tile scale and the rigorous per-logit bound |err_c| <= ||w_c - w_hat_c||_2 * ||x||_2 the survivors are 99.73 % (b=4), 42.27 % (b=5) and 7.11 % (b=6) of the columns, so sketch+exact reads are 1.664x, 1.256x and 1.071x the 347.5 MB head; the top-1 vs top-2 margin of the real rows is 0.126-3.600 (median 1.384), so no cheaper sketch can certify a skip",
+ "tests": [
+  {
+   "bin": "cargo test -p gb-model --test cert_head",
+   "filter": "cert_head_bound_on_a_real_row (600 real rows, 1,571 strips, the exclusion test and the bound-vs-true ratio)",
+   "passed": 1,
+   "failed": 0
+  }
+ ],
+ "metrics": {
+  "strips": 1571,
+  "rows_measured": 600,
+  "strips_excludable": 0,
+  "strips_excludable_frac": 0.0,
+  "bound_over_lstar_min": 2.67,
+  "bound_over_lstar_median": 4.82,
+  "bound_over_lstar_max": 5.63,
+  "bound_over_true_strip_max_min": 5.97,
+  "bound_over_true_strip_max_max": 18.34,
+  "column_norm_min": 1.0009,
+  "column_norm_max": 1.0026,
+  "x_norm_min": 52.7,
+  "x_norm_max": 206.7,
+  "lstar_pre_softcap_min": 11.3,
+  "lstar_pre_softcap_max": 63.17,
+  "norms_pass_us": 3790000.0,
+  "exact_read_us": 1483.0,
+  "exact_read_gb_s": 234.0,
+  "unembed_bytes": 347500000.0,
+  "sketch_positions_b4": 0.9973,
+  "sketch_positions_b5": 0.4227,
+  "sketch_positions_b6": 0.0711,
+  "sketch_total_read_b4": 1.664,
+  "sketch_total_read_b5": 1.256,
+  "sketch_total_read_b6": 1.071,
+  "margin_min": 0.126,
+  "margin_median": 1.384,
+  "margin_max": 3.6
+ },
+ "results": [
+  {
+   "what": "the measurement: 600 real rows, the per-strip norms, the exclusion test, the bound-vs-true ratio",
+   "file": "raw/cert-head-measurement.txt"
+  },
+  {
+   "what": "the b-bit sketch screen with the rigorous per-logit bound: margins and survivor fractions",
+   "file": "raw/cert-head-sketch.txt"
+  }
+ ]
+}

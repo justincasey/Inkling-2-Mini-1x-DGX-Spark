@@ -1,0 +1,38 @@
+gb-cuda	inkling2_attn_oracle	real::real_tensors_global_layer_11_and_local_layer_0_per_op ... I2L_ATTN_REAL is unset: skipping
+gb-cuda	nccl_oneshot_quad	nccl_oneshot_quad_latency ... not run: REXL3_NCCL_RANK is not set
+gb-cuda	roce_latency_pair	roce_latency_against_nccl ... not run: REXL3_ROCE_RANK is not set
+gb-model	inkling2_loop_graphs	a_capture_refused_inside_the_two_launch_wrappers_runs_eager ... no CUDA device: not run
+gb-model	inkling2_loop_graphs	a_capture_that_fails_after_the_fork_leaves_the_lanes_usable ... no CUDA device: not run
+gb-model	inkling2_loop_graphs	a_graph_captured_early_replays_late_at_a_small_context ... no CUDA device: not run
+gb-model	inkling2_loop_graphs	a_slow_lane_is_waited_for_and_a_dropped_join_is_seen ... no CUDA device: not run
+gb-model	inkling2_loop_graphs	capture_refusal_runs_eager_and_counts ... no CUDA device: not run
+gb-model	inkling2_loop_graphs	changing_the_overlap_forgets_the_captured_graphs ... no CUDA device: not run
+gb-model	inkling2_loop_graphs	commits_that_cannot_be_applied_are_a_fatal_error ... no CUDA device: not run
+gb-model	inkling2_loop_graphs	graph_replay_equals_eager ... no CUDA device: not run
+gb-model	inkling2_loop_prefill_perf	prefill_curve ... no CUDA device: not run
+gb-model	inkling2_loop_prefix	prefix_exact_at_cuts ... no CUDA device: not run
+gb-model	inkling2_loop_prefix	prefix_images_another_image_changes_the_reply ... no CUDA device: not run
+gb-model	inkling2_loop_prefix	prefix_images_exact ... no CUDA device: not run
+gb-model	inkling2_loop_prefix	prefix_logits_planes_equal ... no CUDA device: not run
+gb-model	inkling2_loop_prefix	prefix_long_prompt ... no CUDA device: not run
+gb-model	inkling2_loop_prefix	prefix_restore_after_eviction ... no CUDA device: not run
+gb-model	inkling2_loop_prefix	prefix_restore_beside_decoding_streams ... no CUDA device: not run
+gb-model	inkling2_loop_rank	forward_oracle_gate ... no CUDA device: not run
+gb-model	inkling2_loop_rank	long_context_gate ... no CUDA device: not run
+gb-model	inkling2_loop_routelog	route_log ... LOOP_ROUTE=1 unset: not run
+gb-model	inkling2_loop_spec_timing	round_cost_table ... LOOP_TIMING=1 not set: not run
+gb-model	inkling2_loop_spec	a_cached_decode_equals_the_uncached_one_through_windows ... no CUDA device: not run
+gb-model	inkling2_loop_spec	a_snapshot_restores_the_drafters_proposals ... no CUDA device: not run
+gb-model	inkling2_loop_spec	draft_equals_the_forced_replay ... no CUDA device: not run
+gb-model	inkling2_loop_spec	drafts_are_accepted_on_a_chat_prompt ... no CUDA device: not run
+gb-model	inkling2_loop_spec	flush_releases_the_drafters_staging_when_nothing_proposes ... no CUDA device: not run
+gb-model	inkling2_loop_spec	graph_replay_equals_eager_with_taps_on ... no CUDA device: not run
+gb-model	inkling2_loop_spec	no_drafter_means_no_tap_work_and_the_same_bits ... no CUDA device: not run
+gb-model	inkling2_loop_spec	taps_equal_the_oracle_dump_planes ... no CUDA device: not run
+gb-model	inkling2_loop_spec	the_drafter_follows_prefill_and_commits ... no CUDA device: not run
+gb-model	inkling2_loop_stall	decode_windows_keep_their_latency_during_an_image_encode ... no CUDA device: not run
+gb-model	inkling2_loop_vision	mini_vision_batches_and_bias_modes_on_the_real_pack ... no CUDA device: not run
+gb-model	inkling2_loop_vision	mini_vision_encoder_matches_the_reference_on_the_real_pack ... no CUDA device: not run
+gb-model	inkling2_vision	a_batch_encodes_to_the_bits_of_each_image_alone ... no CUDA device: not run
+gb-model	inkling2_vision	golden_inkling2_vision_hashes ... no CUDA device: not run
+gb-model	inkling2_vision	the_tower_matches_hf_transformers_on_the_real_pack ... no CUDA device: not run

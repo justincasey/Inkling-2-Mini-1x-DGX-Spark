@@ -1,0 +1,180 @@
+{
+ "name": "glue-fusion",
+ "date": "2026-11-29",
+ "recipe": {
+  "commit": "748bbc4d6399db2d515de5eab2ab4888ddf1aca5",
+  "dirty_files": [
+   "tests/test_recipe.sh",
+   "bench/records/2026-11-29-qkv-baseline/",
+   "bench/tools/conc_fill.py",
+   "config/profiles/wide16.env",
+   "config/profiles/wide32.env",
+   "config/profiles/wide8.env",
+   "docs/RECON-2026-11-28.md"
+  ]
+ },
+ "pack": {
+  "repo": "vcruz305/Inkling-2-Mini-SAGE-REXL3-4.23bpw",
+  "revision": "44c78c9d229b43dd45e41506071b9f5f939bed44",
+  "dir": "/home/spark/models/Inkling-2-Mini-SAGE-REXL3-4.23bpw"
+ },
+ "engine": {
+  "commit": "45747cedc4fd9114f3919ec3a11457466a0d1803",
+  "sha256": "4c5f947eacb336bdbc0374741fa7c2b0b4e5eb6c7316d6993a4ef6983e79bd58",
+  "pinned_commit": "59d08a9c5e9f9d3ce96ed9d2353c68b70169cc1a",
+  "lab_build": true,
+  "upstream_base": "02ef8cba920e1a86b911c6e20c248c43724ddd66",
+  "version": {
+   "version": "0.1.1",
+   "commit": "45747cedc4fd9114f3919ec3a11457466a0d1803",
+   "system_fingerprint": "fp_45747cedc4fd_cb68b43c_cb1311",
+   "nvcc": "13.0.88",
+   "cuda_arch": "sm_121",
+   "kernel_hash": "cb68b43c07717240",
+   "cudart": "13.0",
+   "cuda_driver": "13.0",
+   "cublas": "13.1.1"
+  },
+  "dirty": false
+ },
+ "gpu_clock_sm_max": "2190 MHz, 3003 MHz",
+ "config": {
+  "PROFILE": "bootstrap",
+  "PROFILE_MEASURED": "1",
+  "SERVED_NAME": "inkling-2-mini-1x-dgx-spark",
+  "PORT": "8000",
+  "MAX_MODEL_LEN": "262144",
+  "SLOTS": "4",
+  "KV_TOKENS": "1048576",
+  "PREFILL_CHUNK": "4096",
+  "SPEC": "dspark",
+  "PREFIX_CACHE": "on",
+  "VISION": "on",
+  "MEMORY_FLOOR_GIB": "",
+  "EXTRA_FLAGS": "",
+  "EXTRA_ENV": "REXL3_INKLING2_LOOP_GLUE=gainforget",
+  "GPU_CLOCKS": "2200",
+  "GUARD_START_MIB": "2048",
+  "GUARD_MIB": "1024",
+  "GUARD_SWAP_MAX_MIB": "64",
+  "GUARD_SWAP_AVAIL_MIB": "8192",
+  "DROP_CACHES_EVERY_S": "0"
+ },
+ "serve": {
+  "ssh_user": "spark",
+  "command": "exec env -i HOME=/home/spark USER=spark LOGNAME=spark PATH=/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin RUST_BACKTRACE=1 REXL3_INKLING2_LOOP_GLUE=gainforget /home/spark/inkling-2-mini-1x-dgx-spark/bin/rexl3-serve --model /home/spark/models/Inkling-2-Mini-SAGE-REXL3-4.23bpw --max-model-len 262144 --slots 4 --kv-tokens 1048576 --prefill-chunk 4096 --kv-dtype int8 --spec dspark --prefix-cache on --allow-unvalidated-pack --served-model-name inkling-2-mini-1x-dgx-spark --host 0.0.0.0 --port 8000"
+ },
+ "results": [
+  {
+   "what": "decode_step_timing, 1 row, ctx 3800, 100 replayed windows, 3 boots a side",
+   "engine": "45747cedc4fd",
+   "off_us": [
+    19061,
+    19067,
+    19056
+   ],
+   "on_us": [
+    19065,
+    19031,
+    19052
+   ],
+   "table": "raw/step-timing-ab.txt"
+  },
+  {
+   "what": "nsys kernel table, one 3,687-token/128-token request",
+   "off": "raw/nsys-kernel-table-off.txt",
+   "on": "raw/nsys-kernel-table-on.txt",
+   "windows": 38,
+   "rows": "3-5"
+  },
+  {
+   "what": "bench decode c=1 four kinds, one boot a side",
+   "off": "raw/off-decode",
+   "on": "raw/on-decode"
+  },
+  {
+   "what": "reply ids of the one-request prompt, off vs on",
+   "equal": true,
+   "file": "raw/one-request-off.json, raw/one-request-on.json"
+  },
+  {
+   "what": "the one-block chain (rejected, reverted)",
+   "off_us": 19051,
+   "on_us": 24033,
+   "note": "bytes equal, 26% slower: one block cannot stream the controller's 1.77 MB per row"
+  },
+  {
+   "what": "round trace of the one-request prompt (3-5 row windows), off boot",
+   "median_round_us": 33383.5,
+   "file": "raw/round-trace-off.txt"
+  }
+ ],
+ "gate": "glue-fusion",
+ "result": "pass",
+ "node": "node-1",
+ "tests": [
+  {
+   "bin": "./inkling2mini.sh engine-test host",
+   "filter": "gb-model families::inkling2+inkling2_loop, gb-cuda inkling2, gb-server formats::inkling2, inkling2_format",
+   "passed": 190,
+   "failed": 0
+  },
+  {
+   "bin": "./inkling2mini.sh engine-test goldens",
+   "filter": "golden attn, golden ops, golden moe, golden vision",
+   "passed": 5,
+   "failed": 0
+  },
+  {
+   "bin": "cargo test -p gb-cuda --test inkling2_ops",
+   "filter": "mini_linear_pair_equals_two_launches, mini_loop_controller_glue_fusions_are_byte_exact, mini_loop_controller_stages_equal_the_float64_reference_and_rows_are_invariant, mini_loop_controllers_equal_the_oracle_on_the_real_weights",
+   "passed": 4,
+   "failed": 0
+  },
+  {
+   "bin": "./inkling2mini.sh bench spec",
+   "filter": "spec (drafted == serial, concurrent == solo)",
+   "passed": 1,
+   "failed": 0
+  },
+  {
+   "bin": "./inkling2mini.sh bench cache",
+   "filter": "cache (cached == uncached)",
+   "passed": 1,
+   "failed": 0
+  },
+  {
+   "bin": "./inkling2mini.sh bench decode",
+   "filter": "pin (2048 tokens == bench/reference.json)",
+   "passed": 1,
+   "failed": 0
+  }
+ ],
+ "metrics": {
+  "decode_c1_tok_s": 91.895,
+  "decode_prose_tok_s": 52.659,
+  "decode_code_tok_s": 128.259,
+  "decode_structured_tok_s": 88.61,
+  "decode_json_tok_s": 98.054,
+  "decode_c4_tok_s": 113.342,
+  "decode_c8_tok_s": 135.815,
+  "decode_mean4_tok_s": 91.896,
+  "decode_acceptance": 0.5533,
+  "decode_c1_tok_s_off": 91.685,
+  "decode_prose_tok_s_off": 52.238,
+  "decode_code_tok_s_off": 128.658,
+  "decode_structured_tok_s_off": 88.19,
+  "decode_json_tok_s_off": 97.653,
+  "decode_mean4_tok_s_off": 91.685,
+  "step_us_on": 19037.7,
+  "step_us_off": 19063.7,
+  "step_us_delta": -26.0,
+  "glue_gain_forget_us_per_chain_off": 10.77,
+  "glue_gain_forget_us_per_chain_on": 8.17,
+  "glue_gain_forget_us_per_window_off": 1033.9,
+  "glue_gain_forget_us_per_window_on": 783.9,
+  "kernels_per_window_off": 2879.9,
+  "kernels_per_window_on": 2783.9,
+  "chain_fusion_rejected_step_us": 24033.0
+ }
+}

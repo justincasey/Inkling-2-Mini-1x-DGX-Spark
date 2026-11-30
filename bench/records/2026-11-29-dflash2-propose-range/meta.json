@@ -1,0 +1,63 @@
+{
+ "name": "dflash2-propose-range",
+ "date": "2026-11-29T04:40:00Z",
+ "gate": "dflash2-propose-range",
+ "result": "pass",
+ "node": "node-2",
+ "recipe": {
+  "commit": "54a21ca3f1f05c1e3772f7d9033c732d279af4ed"
+ },
+ "pack": {
+  "repo": "vcruz305/Inkling-2-Mini-SAGE-REXL3-4.23bpw",
+  "revision": "44c78c9d229b43dd45e41506071b9f5f939bed44"
+ },
+ "engine": {
+  "commit": "65e4e6b0863591b761d68eb1dc5401d16cc983b0",
+  "binary_sha256": null,
+  "pinned_commit": "59d08a9c5e9f9d3ce96ed9d2353c68b70169cc1a",
+  "lab_build": true,
+  "branch": "dq8",
+  "base": "093224e7",
+  "version": "0.1.1",
+  "cuda_arch": "sm_121"
+ },
+ "draft": {
+  "repo": "incoai/Inkling-2-Mini-DFlash2",
+  "revision": "4f9088ea66c21f2b99ed657d1941c306b03e84d2",
+  "dir": "/home/spark/models/Inkling-2-Mini-DFlash2",
+  "checkpoint_mb": 990.0
+ },
+ "metrics": {
+  "head_us_a_proposal": 1502.0,
+  "head_launches_a_proposal": 1,
+  "head_grid": "(1571,1)",
+  "head_share_pct": 34,
+  "fp4_us_a_proposal_after": 2000.0,
+  "small_kernels_us": 500.0,
+  "gaps_us": 448.0,
+  "proposal_span_us": 35900.0,
+  "proposal_us_after_fix": 4430,
+  "hot128k_ms": 0.96,
+  "hot96k_ms": 0.72,
+  "hot64k_ms": 0.48,
+  "hot32k_ms": 0.24,
+  "hot64k_proposal_ms": 3.41,
+  "hot32k_proposal_ms": 3.17,
+  "round_d5_ms_hot64k": 35.0,
+  "round_d7_ms_hot64k": 41.9
+ },
+ "results": [
+  {
+   "what": "the proposal attributed per launch inside its burst",
+   "file": "raw/propose-attribution.txt"
+  }
+ ],
+ "tests": [
+  {
+   "bin": "nsys -t cuda of dflash2_mini_acceptance (the harness)",
+   "filter": "the proposal's burst attribution: one head launch a proposal",
+   "passed": 1,
+   "failed": 0
+  }
+ ]
+}

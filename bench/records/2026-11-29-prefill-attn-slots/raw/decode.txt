@@ -1,0 +1,21 @@
+02:08:18 bench decode against http://node-2:8000 (inkling-2-mini-1x-dgx-spark, window 262144); results in bench/runs/20261129T080818Z-decode
+02:08:18 bench.py warm,decode,conc
+PASS pin
+warm: done (discarded)
+decode prose: 512 tokens, ttft 0.1308 s, 51.988 tok/s, spec {'drafted': 199, 'accepted': 47, 'rounds': 464, 'acceptance': 0.2362, 'tokens_per_round': 1.1034}
+decode code: 512 tokens, ttft 0.1836 s, 124.524 tok/s, spec {'drafted': 559, 'accepted': 407, 'rounds': 104, 'acceptance': 0.7281, 'tokens_per_round': 4.9231}
+decode structured: 512 tokens, ttft 0.169 s, 88.652 tok/s, spec {'drafted': 680, 'accepted': 352, 'rounds': 159, 'acceptance': 0.5176, 'tokens_per_round': 3.2201}
+decode json: 512 tokens, ttft 0.2023 s, 96.902 tok/s, spec {'drafted': 729, 'accepted': 385, 'rounds': 126, 'acceptance': 0.5281, 'tokens_per_round': 4.0635}
+conc c=4: 2048 tokens in 17.82 s = 114.96 tok/s (span number)
+conc c=8: 4096 tokens in 28.28 s = 144.83 tok/s (8 requests on 4 slots: two waves, not an 8-stream batch)
+METRIC decode_acceptance=0.5496
+METRIC decode_c1_tok_s=90.517
+METRIC decode_c4_tok_s=114.956
+METRIC decode_c8_tok_s=144.83
+METRIC decode_code_tok_s=124.524
+METRIC decode_json_tok_s=96.902
+METRIC decode_prose_tok_s=51.988
+METRIC decode_structured_tok_s=88.652
+METRIC decode_tokens=2048
+METRIC decode_tokens_per_round=2.4009
+bench decode: pass run=bench/runs/20261129T080818Z-decode

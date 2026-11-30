@@ -1,0 +1,10 @@
+source: /home/spark/inkling-2-mini-1x-dgx-spark/logs/glue-off2.sqlite (the 2026-11-29 glue-fusion server trace, engine 59d08a9c),
+41 proposal graphs of 131 nodes each, the drafter's Markov head's folded unembed:
+  linear_kernel  grid 1571  1.0 launches/proposal  median 1507.78 us  1519.6 us/proposal
+fold_W is bf16 [201,088][256] = 103.0 MB, read once a proposal (crates/cuda/src/inkling2/dspark/mini.rs:26-29)
+=> 103.0 MB / 1.50778 ms = 68.3 GB/s on this read
+restricted to N columns (the fold read is linear in N):
+  32K  16.3 MB  = 0.239 ms  (-1.269)
+  64K  32.8 MB  = 0.478 ms  (-1.030)
+  96K  49.2 MB  = 0.717 ms  (-0.791)
+  128K 65.5 MB  = 0.956 ms  (-0.552)

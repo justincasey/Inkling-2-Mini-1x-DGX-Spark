@@ -1,0 +1,5 @@
+extra18 none: 540 tokens forward in 260s, argmax == engine at 506/512
+extra14 none: 529 tokens forward in 172s, argmax == engine at 511/512
+extra11 none: 561 tokens forward in 190s, argmax == engine at 512/512
+extra21 none: 548 tokens forward in 204s, argmax == engine at 512/512
+extra00 none: 547 tokens forward in 200s, argmax == engine at 506/512

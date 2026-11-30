@@ -1,0 +1,83 @@
+DFLASH2 anchor embeddings: norm
+DFLASH2 draft: 994.1 MiB on the device, head 6 bits
+DFLASH2_DRIFT code-02: 15/351 rows of the teacher-forced argmax differ from the decoded text
+DFLASH2 case code/code-02: pos1..7 [0.6741214057507987, 0.6303317535545023, 0.6917293233082706, 0.6739130434782609, 0.7419354838709677, 0.8043478260869565, 0.8648648648648649] contained [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] top1 [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] proposal_us 5953 round8_ms 39.70
+DFLASH2_DRIFT code-06: 25/448 rows of the teacher-forced argmax differ from the decoded text
+DFLASH2 case code/code-06: pos1..7 [0.8753993610223643, 0.8175182481751825, 0.8482142857142857, 0.8263157894736842, 0.8407643312101911, 0.8712121212121212, 0.7913043478260869] contained [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] top1 [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] proposal_us 5952 round8_ms 38.08
+DFLASH2_DRIFT code-09: 12/343 rows of the teacher-forced argmax differ from the decoded text
+DFLASH2 case code/code-09: pos1..7 [0.7028753993610224, 0.740909090909091, 0.7239263803680982, 0.7457627118644068, 0.7727272727272727, 0.7205882352941176, 0.7346938775510204] contained [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] top1 [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] proposal_us 5945 round8_ms 41.76
+DFLASH2_DRIFT code-12: 12/340 rows of the teacher-forced argmax differ from the decoded text
+DFLASH2 case code/code-12: pos1..7 [0.9201277955271565, 0.8819444444444444, 0.8464566929133859, 0.813953488372093, 0.8, 0.7642857142857142, 0.7102803738317757] contained [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] top1 [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] proposal_us 5942 round8_ms 36.94
+DFLASH2_DRIFT multilingual-01: 12/344 rows of the teacher-forced argmax differ from the decoded text
+DFLASH2 case multilingual/multilingual-01: pos1..7 [0.44089456869009586, 0.463768115942029, 0.421875, 0.48148148148148145, 0.6153846153846154, 0.375, 0.3333333333333333] contained [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] top1 [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] proposal_us 5948 round8_ms 38.36
+DFLASH2_DRIFT multilingual-03: 11/343 rows of the teacher-forced argmax differ from the decoded text
+DFLASH2 case multilingual/multilingual-03: pos1..7 [0.5942492012779552, 0.6075268817204301, 0.5752212389380531, 0.5230769230769231, 0.47058823529411764, 0.5, 0.125] contained [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] top1 [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] proposal_us 5956 round8_ms 39.52
+DFLASH2_DRIFT multilingual-04: 8/338 rows of the teacher-forced argmax differ from the decoded text
+DFLASH2 case multilingual/multilingual-04: pos1..7 [0.3738019169329074, 0.2564102564102564, 0.3333333333333333, 0.3, 0.0, 0.0, 0.0] contained [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] top1 [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] proposal_us 5961 round8_ms 39.34
+DFLASH2_DRIFT multilingual-07: 12/343 rows of the teacher-forced argmax differ from the decoded text
+DFLASH2 case multilingual/multilingual-07: pos1..7 [0.4472843450479233, 0.4928571428571429, 0.5362318840579711, 0.5405405405405406, 0.65, 0.46153846153846156, 0.16666666666666666] contained [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] top1 [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] proposal_us 5956 round8_ms 33.88
+DFLASH2_DRIFT prose-04: 15/343 rows of the teacher-forced argmax differ from the decoded text
+DFLASH2 case prose/prose-04: pos1..7 [0.9105431309904153, 0.9017543859649123, 0.9066147859922179, 0.9055793991416309, 0.8815165876777251, 0.8709677419354839, 0.8271604938271605] contained [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] top1 [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] proposal_us 5961 round8_ms 37.06
+DFLASH2_DRIFT prose-07: 10/341 rows of the teacher-forced argmax differ from the decoded text
+DFLASH2 case prose/prose-07: pos1..7 [0.6485623003194888, 0.6009852216748769, 0.5901639344262295, 0.5972222222222222, 0.5813953488372093, 0.6, 0.4666666666666667] contained [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] top1 [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] proposal_us 5964 round8_ms 36.37
+DFLASH2_DRIFT prose-08: 12/335 rows of the teacher-forced argmax differ from the decoded text
+DFLASH2 case prose/prose-08: pos1..7 [0.5942492012779552, 0.6236559139784946, 0.6637931034482759, 0.6493506493506493, 0.64, 0.625, 0.65] contained [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] top1 [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] proposal_us 5961 round8_ms 40.59
+DFLASH2_DRIFT prose-11: 9/340 rows of the teacher-forced argmax differ from the decoded text
+DFLASH2 case prose/prose-11: pos1..7 [0.6869009584664537, 0.5813953488372093, 0.568, 0.5633802816901409, 0.6, 0.6666666666666666, 0.625] contained [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] top1 [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] proposal_us 5963 round8_ms 41.37
+DFLASH2_DRIFT structured-05: 17/351 rows of the teacher-forced argmax differ from the decoded text
+DFLASH2 case structured/structured-05: pos1..7 [0.7859424920127795, 0.7804878048780488, 0.6822916666666666, 0.6793893129770993, 0.6741573033707865, 0.7166666666666667, 0.7209302325581395] contained [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] top1 [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] proposal_us 5962 round8_ms 39.43
+DFLASH2_DRIFT structured-06: 13/349 rows of the teacher-forced argmax differ from the decoded text
+DFLASH2 case structured/structured-06: pos1..7 [0.7699680511182109, 0.7261410788381742, 0.7885714285714286, 0.717391304347826, 0.696969696969697, 0.6521739130434783, 0.5333333333333333] contained [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] top1 [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] proposal_us 5966 round8_ms 41.57
+DFLASH2_DRIFT structured-09: 17/347 rows of the teacher-forced argmax differ from the decoded text
+DFLASH2 case structured/structured-09: pos1..7 [0.6006389776357828, 0.5691489361702128, 0.45794392523364486, 0.5102040816326531, 0.68, 0.6470588235294118, 0.7272727272727273] contained [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] top1 [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] proposal_us 5965 round8_ms 37.36
+DFLASH2_DRIFT structured-11: 10/345 rows of the teacher-forced argmax differ from the decoded text
+DFLASH2 case structured/structured-11: pos1..7 [0.8370607028753994, 0.8206106870229007, 0.7534883720930232, 0.7654320987654321, 0.7903225806451613, 0.7551020408163265, 0.7837837837837838] contained [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] top1 [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] proposal_us 5965 round8_ms 39.45
+DFLASH2_TABLE category position reached matched p
+DFLASH2_TABLE code 1 1252 993 0.7931
+DFLASH2_TABLE code 2 993 774 0.7795
+DFLASH2_TABLE code 3 774 615 0.7946
+DFLASH2_TABLE code 4 615 482 0.7837
+DFLASH2_TABLE code 5 482 386 0.8008
+DFLASH2_TABLE code 6 386 308 0.7979
+DFLASH2_TABLE code 7 308 235 0.7630
+DFLASH2_CAT code cases 4 blocks 1252 proposal_us 5949 (n 1252) round8_ms 39.23 (n 20)
+DFLASH2_TABLE multilingual 1 1252 581 0.4641
+DFLASH2_TABLE multilingual 2 581 276 0.4750
+DFLASH2_TABLE multilingual 3 276 139 0.5036
+DFLASH2_TABLE multilingual 4 139 70 0.5036
+DFLASH2_TABLE multilingual 5 70 37 0.5286
+DFLASH2_TABLE multilingual 6 37 17 0.4595
+DFLASH2_TABLE multilingual 7 17 3 0.1765
+DFLASH2_CAT multilingual cases 4 blocks 1252 proposal_us 5955 (n 1252) round8_ms 38.36 (n 20)
+DFLASH2_TABLE prose 1 1252 889 0.7101
+DFLASH2_TABLE prose 2 889 620 0.6974
+DFLASH2_TABLE prose 3 620 453 0.7306
+DFLASH2_TABLE prose 4 453 344 0.7594
+DFLASH2_TABLE prose 5 344 267 0.7762
+DFLASH2_TABLE prose 6 267 213 0.7978
+DFLASH2_TABLE prose 7 213 164 0.7700
+DFLASH2_CAT prose cases 4 blocks 1252 proposal_us 5962 (n 1252) round8_ms 37.56 (n 20)
+DFLASH2_TABLE structured 1 1252 937 0.7484
+DFLASH2_TABLE structured 2 937 689 0.7353
+DFLASH2_TABLE structured 3 689 480 0.6967
+DFLASH2_TABLE structured 4 480 337 0.7021
+DFLASH2_TABLE structured 5 337 244 0.7240
+DFLASH2_TABLE structured 6 244 173 0.7090
+DFLASH2_TABLE structured 7 173 121 0.6994
+DFLASH2_CAT structured cases 4 blocks 1252 proposal_us 5965 (n 1252) round8_ms 39.43 (n 20)
+DFLASH2_TABLE all 1 5008 3400 0.6789
+DFLASH2_TABLE all 2 3400 2359 0.6938
+DFLASH2_TABLE all 3 2359 1687 0.7151
+DFLASH2_TABLE all 4 1687 1233 0.7309
+DFLASH2_TABLE all 5 1233 934 0.7575
+DFLASH2_TABLE all 6 934 711 0.7612
+DFLASH2_TABLE all 7 711 523 0.7356
+DFLASH2_CAT all cases 16 blocks 5008 proposal_us 5958 (n 5008) round8_ms 38.65 (n 80)
+DFLASH2_DEPTH rows window_ms tokens_per_round tok_per_s
+DFLASH2_DEPTH 1 18.42 1.679 0.3
+DFLASH2_DEPTH 2 22.34 2.150 0.4
+DFLASH2_DEPTH 3 25.24 2.487 0.4
+DFLASH2_DEPTH 4 28.85 2.733 0.5
+DFLASH2_DEPTH 5 31.63 2.920 0.5
+DFLASH2_DEPTH 6 34.13 3.062 0.5
+DFLASH2_DEPTH 8 38.45 3.166 0.5

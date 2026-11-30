@@ -1,0 +1,35 @@
+the proposal, attributed from the timeline (nsys -t cuda of the harness, the 4-bit draft, 153 proposals; the run predates the fp4
+kernel fix, so its fp4 row is the old 717 us launch — the head, selector and small kernels are the same in both)
+
+A proposal is one contiguous burst of draft-only kernels (the 200 us gap between bursts splits them; the signature is the fp4 pattern
+plus exactly ONE launch with grid (1571,1) = 201,088 head columns / 128 a block). One burst of 17 proposals:
+  2,881 kernels, span 612.5 ms, union-busy 604.9 ms, gaps 7.6 ms  ->  per proposal 35.9 ms
+
+per proposal (launches x mean = time):
+   46.7 x 717.1 us = 33,500 us  fp4_gemm_kernel            (the draft's projections; 717 us a launch before the fix)
+     1 x 1,502 us   =  1,502 us  linear_kernel grid (1571,1) = THE DRAFT'S HEAD (201,088 x 256, one launch a proposal)
+    11 x   15.7 us  =    173 us  small_linear_k
+     5 x   25.6 us  =    128 us  attn_split_kernel
+   46.6 x    1.2 us =     56 us  f16_to_bf16_k
+     1 x   48.8 us  =     49 us  topk_stage1_k
+     5 x    6.2 us  =     31 us  ctx_kv_kernel
+    20 x    1.5 us  =     30 us  dynconv_kernel
+    12 x    2.5 us  =     30 us  rmsnorm_k
+     5 x    3.7 us  =     19 us  attn_merge_kernel
+     5 x    3.4 us  =     17 us  attn_prep_k
+     1 x   28.1 us  =     28 us  walk_kernel               (the selector: one launch, gathers the top-16 candidate rows)
+     5 x    1.7 us  =      9 us  ew_vec_k<OpSwiglu>
+     2 x    4.0 us  =      8 us  copy_rows_vec_k
+     1 x    6.5 us  =      7 us  topk_stage2_k
+     1 x    3.2 us  =      3 us  embed_vec_k
+     1 x    1.6 us  =      2 us  rot_in_kernel
+     1 x    5.7 us  =      6 us  plan_kernel
+                                  ------------------------------------
+                                  sum 35,588 us + 448 us of gaps = 35.9 ms (the harness's own host median 34.5 ms)
+
+the head's grid check over the whole run: linear_kernel launches inside the proposal bursts = 442, of which grid (1571,1) = 154
+(one a proposal; 153 proposals + the warm-up) and the other grids ((8,4), (24,4), (3,4), (18,4)) are the target's own layers.
+
+AFTER the fp4 fix (46.7 launches of 4.45 MB at the measured 124 GB/s isolated / ~104 in situ) the same decomposition is
+  fp4 ~1.9-2.1 ms + head 1.50 + the small kernels 0.5 + gaps ~0.3  =  4.3-4.4 ms, the harness's 4,430 us
+so the head is 34% of the proposal, the draft's weights 45%, everything else 20%.

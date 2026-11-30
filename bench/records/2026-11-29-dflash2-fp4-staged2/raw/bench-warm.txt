@@ -1,0 +1,19 @@
+$ nvcc -arch=sm_121 -O3 -std=c++17 --fmad=false -I. bench.cu -o bench && ./bench   (200 reps a shape, weights L2-resident)
+
+staged m16n8k16 (the landed arm, through gb_fp4_linear):
+n  6912 k  2304:     30.7 us   275.3 GB/s
+n  2304 k  6912:     36.9 us   229.4 GB/s
+n  4096 k  2304:     16.4 us   305.9 GB/s
+n  2304 k  4096:     24.6 us   203.7 GB/s
+n  1024 k  2304:     12.3 us   102.0 GB/s
+n  2304 k  9216:     51.2 us   220.3 GB/s
+total    172.1 us   229.4 GB/s (one of each projection: a proposal runs 36)
+
+scalar fp4_gemm_sk_kernel (8x1, the same bench before the commit, run this session):
+n  6912 k  2304:     73.7 us   114.7 GB/s
+n  2304 k  6912:     62.1 us   136.3 GB/s
+n  4096 k  2304:     48.5 us   103.4 GB/s
+n  2304 k  4096:     38.9 us   128.8 GB/s
+n  1024 k  2304:     16.4 us    76.5 GB/s
+n  2304 k  9216:     79.6 us   141.7 GB/s
+total    319.2 us   123.7 GB/s (one of each projection: a proposal runs 36)

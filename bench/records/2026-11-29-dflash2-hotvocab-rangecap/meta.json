@@ -1,0 +1,54 @@
+{
+ "name": "dflash2-hotvocab-rangecap",
+ "date": "2026-11-29T07:00:00Z",
+ "gate": "dflash2-hotvocab-rangecap",
+ "result": "pass",
+ "node": "node-2",
+ "recipe": {
+  "commit": "54a21ca3f1f05c1e3772f7d9033c732d279af4ed"
+ },
+ "pack": {
+  "repo": "vcruz305/Inkling-2-Mini-SAGE-REXL3-4.23bpw",
+  "revision": "44c78c9d229b43dd45e41506071b9f5f939bed44"
+ },
+ "engine": {
+  "commit": "65e4e6b0863591b761d68eb1dc5401d16cc983b0",
+  "binary_sha256": null,
+  "pinned_commit": "59d08a9c5e9f9d3ce96ed9d2353c68b70169cc1a",
+  "lab_build": true,
+  "branch": "dq8",
+  "base": "093224e7",
+  "version": "0.1.1",
+  "cuda_arch": "sm_121"
+ },
+ "draft": {
+  "repo": "incoai/Inkling-2-Mini-DFlash2",
+  "revision": "4f9088ea66c21f2b99ed657d1941c306b03e84d2",
+  "dir": "/home/spark/models/Inkling-2-Mini-DFlash2",
+  "checkpoint_mb": 990.0
+ },
+ "metrics": {
+  "cap_ranges": 4,
+  "cost_basis": "total strips kept, boot-time",
+  "head_us_per_1000_columns": 7.5,
+  "head_us_full": 1502,
+  "hot64k_head_ms": 0.48,
+  "hot32k_head_ms": 0.24,
+  "hot64k_proposal_ms": 3.41,
+  "launches_a_proposal_for_head": 1
+ },
+ "results": [
+  {
+   "what": "the cap's site and the selection cost site",
+   "file": "raw/vocab-strips-source.txt"
+  }
+ ],
+ "tests": [
+  {
+   "bin": "code reading with the source quoted",
+   "filter": "vocab_strips' cap and select_strips_timed's cost model",
+   "passed": 1,
+   "failed": 0
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+PROBE moe_prefill::MAX_ROWS = 4096
+PROBE glm P2_MAX_PREFILL_CHUNK = 4096, MAX_PREFILL_CHUNK = 2048
+PROBE P2_MAX_PREFILL_CHUNK == moe_prefill::MAX_ROWS: true
+PROBE scratch_items_chunked(window 128, chunk 127): Err: a prefill chunk takes 128..=4096 rows, not 127
+PROBE scratch_items_chunked(window 128, chunk 128): Err: CUDA error 100 (cudaErrorNoDevice)
+PROBE scratch_items_chunked(window 128, chunk 4096): Err: CUDA error 100 (cudaErrorNoDevice)
+PROBE scratch_items_chunked(window 128, chunk 4097): Err: a prefill chunk takes 128..=4096 rows, not 4097
+PROBE scratch_items_chunked(window 128, chunk 8192): Err: a prefill chunk takes 128..=4096 rows, not 8192
+PROBE scratch_items_chunked(window 128, chunk 8193): Err: a prefill chunk takes 128..=4096 rows, not 8193
+PROBE prefill_chunk_for_contract(9000, P2) = 4096
+PROBE prefill_chunk_for_contract(4096, P2) = 4096
+PROBE prefill_chunk_for_contract(8192, P2) = 4096
+PROBE prefill_chunk_for_contract(3000, P1) = 2048
+PROBE prefill_chunk_for_contract(9000, P1) = 2048

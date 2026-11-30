@@ -13,10 +13,10 @@ the host, the glue and the bandwidth **at once**: it is a stretch, not a plan. (
 
 ## 0. Correction to `C4-DECODE-PLAN.md`: the proposal is at its byte floor
 
-The c=4 plan said the proposal's bytes are 0.34 GB (1.45 ms) so 6-7 ms of it is latency. That was wrong. `weights_bytes = 339,917,888` (`timing.txt`) is the drafter's 0.236 GB **plus the folded
-Markov table** (201,024 x 256 bf16 = 102.9 MB: 236.6 + 102.9 = 339.5 MB [INFERENCE: sums to within 0.1 %]); the seven Markov steps each re-read that table (it does not fit the 24 MiB L2:
-`markov_logits_kernel`, 446 us a step at 231 GB/s, `DECODE-SPEED.md`), and the head reads the unembed (0.348 GB, 1.5 ms) once. Bytes of a proposal: 0.340 + 6 x 0.103 + 0.348 =
-**1.306 GB = 5.58 ms at 233.8 GB/s**. The proposal measures 6.69 ms (synthetic ids) / 6.90 ms (real texts) after DecodeFuse's three changes: **within 1.3 ms of its bytes**. DecodeFuse's
+The c=4 plan said the proposal's bytes are 0.34 GB (1.45 ms) so 6-7 ms of it is latency. That was wrong. `weights_bytes = 339,917,888` (`timing.txt`) is the drafter's 0.237 GB **plus the folded
+Markov table** (`fold_w` `[201,088][256]` bf16 = 102,957,056 B and `fold_b` 402,176 B, 103,359,232 B together; the rest is the pack's drafter, 236,558,740 B less 29 group markers plus the f32 mixing weights: `docs/FIT.md`, which prices every figure to the byte); the seven Markov steps each re-read `fold_w` (it does not fit the 24 MiB L2:
+`markov_logits_kernel`, 446 us a step at 231 GB/s, `DECODE-SPEED.md`), and the head reads the unembed (0.348 GB, 1.5 ms) once. Bytes of a proposal: 339,917,888 + 6 x 102,957,056 + 347,886,852 =
+**1,305,547,076 B = 5.58 ms at 233.8 GB/s** (not counted: `fold_b` and the base logits, 402,176 B each a step for one request, about +0.02 ms). The proposal measures 6.69 ms (synthetic ids) / 6.90 ms (real texts) after DecodeFuse's three changes: **1.1 ms and 1.3 ms over its bytes**. DecodeFuse's
 remaining items (fused argmax in the Markov logits 0.17 ms, L2 policy for the folded table about 0.3 ms, the global-layer attention 600 us against about 200 [INFERENCE]) sum to about 0.9 ms: 5.8 ms.
 Going lower changes the drafter's arithmetic (Markov logits that do not re-read the table each step, or a quantised table): the outputs stay byte-exact (any draft is verified), the drafts and so
 the acceptance change, which needs a measurement (M4). The lead's 4.5 ms target needs that. The same correction applies to the c=4 plan's A1: at four requests the floor is about 5.6 ms of
@@ -68,7 +68,7 @@ single levers (each alone, on the measured rounds): estimate / bound
 | lever                                                                        | mean4 estimate (delta) | mean4 bound (delta) |
 |------------------------------------------------------------------------------|------------------------|---------------------|
 | prose never drafts (serial 52.5 with probe rounds / 53.5)                    |          85.77 (+2.45) |       86.03 (+2.70) |
-| proposal 6.9 -> 5.8 ms (DecodeFuse's named items) / 5.59 ms (its byte floor) |          85.41 (+2.09) |       85.84 (+2.51) |
+| proposal 6.9 -> 5.8 ms (DecodeFuse's named items) / 5.58 ms (its byte floor) |          85.41 (+2.09) |       85.84 (+2.51) |
 | proposal with a changed drafter: 4.5 ms / 2.94 ms (table read once)          |          88.02 (+4.70) |       91.38 (+8.05) |
 | host residual halved / removed                                               |          84.65 (+1.33) |       86.04 (+2.71) |
 | O: -0.85 ms / -1.7 ms (half / all of DecodeFuse's 1.7 ms glue chain)         |          84.93 (+1.61) |       86.60 (+3.28) |
@@ -194,7 +194,7 @@ proposal items land (it is the only way past 94), B1 from day one if the owner a
 
 * **Copy hybrid (lever 5, M7): built, +1.49 on mean4.** `decode_mean4_tok_s` 83.92 -> 85.41 (median of three, same binary, `REXL3_INKLING2_LOOP_SPEC_COPY=off|on`, node-4; record `copy-hybrid`, exactness `copy-hybrid-exact`, same engine commit). Structured +3.7 %, json +1.5 %,
   prose and code unchanged; c = 4 aggregate and the rolling metric unchanged within noise (134.4 -> 134.8). The offline bound (+1.47 half / +2.93 oracle) was within reach only because the real joint was better than the independence assumption: where a copy of the stream's own text matched 16 tokens or more it was
-  right more often than the block drafter (shadow measurement in the record). A first policy (copy from 8 matched tokens) gave +1.55 but lost 2.7 % on code, so the shipped minimum is 16. The model's `copy=0.5` term stays at its estimate; the lever is now worth +1.5, not more: structured/json only.
+  right more often than the block drafter (shadow measurement in the record). A first policy (copy from 8 matched tokens) gave +1.55 but lost 2.8 % on code (117.99 against 121.339, `copy-hybrid/raw/on-v1-min8` and `raw/off-v1`), so the shipped minimum is 16. The model's `copy=0.5` term stays at its estimate; the lever is now worth +1.5, not more: structured/json only.
   A combined draft (copy extending the block's) is impossible at 8 rows a slot; the proposal is skipped only when every stream copies, so at c = 4 it matters little.
 * **Serial-window chain (lever 6 residual): no-go.** The round trace of a serial stream shows 18.65 ms of which 0.05 ms is host turnaround; the 1.5 ms idle of the earlier note was a profiler artefact. A built device-fed chain measured serial c = 1 53.41 -> 53.32, c = 4 100.57 -> 100.17, drafted prose
   50.13 -> 49.52 (record `serial-chain`); it was removed. The +0.9 on mean4 attributed to it in `docs/DECODE-SPEED.md` is struck.

@@ -1,0 +1,111 @@
+{
+ "name": "quality-arms",
+ "date": "2026-11-29",
+ "what": "inkqc 295 items (200 GSM8K, 75 qeval, 20 long-context), 3 seeds (1,2,3), temperature 0.6, top_p 1, reasoning_effort low via chat_template_kwargs, non-streaming, conc 4 (the rig's slots, not the reference c=24)",
+ "why": "the quality cost of the claiming decode configuration, against the shipping default, on the same engine build",
+ "engine": {
+  "commit": "7c135bfc7e034ffb9301255c5b53b33dd32913e8",
+  "note": "lab build 7c135bfc. The launcher's doctor prints the pin mismatch as a note (the FAIL that stopped a first attempt was the foreign container only); ~/pack/config/pins.sh was nonetheless pointed at the lab commit for the run and has been restored to the pin 59d08a9c."
+ },
+ "arms": {
+  "default": {
+   "env": {
+    "SPEC": "dspark"
+   },
+   "seeds": [
+    {
+     "seed": 1,
+     "total": 287,
+     "gsm8k": 196,
+     "qeval": 71,
+     "lc": 20,
+     "wall_s": 971.6
+    },
+    {
+     "seed": 2,
+     "total": 284,
+     "gsm8k": 195,
+     "qeval": 69,
+     "lc": 20,
+     "wall_s": 963.6
+    },
+    {
+     "seed": 3,
+     "total": 286,
+     "gsm8k": 198,
+     "qeval": 68,
+     "lc": 20,
+     "wall_s": 954.7
+    }
+   ]
+  },
+  "claiming": {
+   "env": {
+    "SPEC": "auto",
+    "DRAFT_PICK": "auto",
+    "DRAFT_QUANT": "8",
+    "PREFIX_CACHE": "off",
+    "EXTRA_ENV": "(not set: REXL3_INKLING2_LOOP_SPEC_COPY stayed at its default, so this arm is the claiming decode config without the copy flag)"
+   },
+   "seeds": [
+    {
+     "seed": 1,
+     "total": 287,
+     "gsm8k": 196,
+     "qeval": 71,
+     "lc": 20,
+     "wall_s": 1149.4
+    },
+    {
+     "seed": 2,
+     "total": 284,
+     "gsm8k": 195,
+     "qeval": 69,
+     "lc": 20,
+     "wall_s": 1139.7
+    },
+    {
+     "seed": 3,
+     "total": 286,
+     "gsm8k": 198,
+     "qeval": 68,
+     "lc": 20,
+     "wall_s": 1121.7
+    }
+   ]
+  }
+ },
+ "reference": {
+  "board_quality_leader_3seed_mean": 287.3,
+  "board_exact_checkpoint_3seed_mean": 286.7,
+  "note": "public rows, c=24; ours at c=4"
+ },
+ "items_sha256": "341bde518a20fe6c9700c1dcbcbbb33e525d7dc327aa4e1b2b09069e8dc8becd",
+ "verdict": "identical seed for seed (287/284/286 both arms; gsm8k 196/195/198, qeval 71/69/68): the claiming decode configuration costs nothing in quality",
+ "carries_to": "engine 0bcd26c4 (v0.1.3) by the 73/73 reply identity in 2026-11-29-rexl3-v013-port; the quality run itself was on 7c135bfc",
+ "reply_identity": {
+  "scope": "295 items x 3 seeds, both arms",
+  "identical": 885,
+  "differ": 0,
+  "method": "the per-item reply sha in each arm's inkqc-seed*.json"
+ },
+ "exact_config": {
+  "note": "the claimed 75.x boot also ran EXTRA_ENV=REXL3_INKLING2_LOOP_SPEC_COPY=off (2026-11-29-dflash2-proposal-graph meta); the exact-config arm on engine 0bcd26c4 is recorded in 2026-11-29-rexl3-v013-port/raw/inkqc-exact-s1.json",
+  "env": {
+   "SPEC": "auto",
+   "DRAFT_PICK": "auto",
+   "DRAFT_QUANT": "8",
+   "PREFIX_CACHE": "off",
+   "EXTRA_ENV": "REXL3_INKLING2_LOOP_SPEC_COPY=off"
+  },
+  "run": {
+   "engine": "0bcd26c4",
+   "seed": 1,
+   "total": 287,
+   "gsm8k": 196,
+   "qeval": 71,
+   "lc": 20,
+   "identity_vs_default_s1": "295/295 replies identical (per-item sha)"
+  }
+ }
+}

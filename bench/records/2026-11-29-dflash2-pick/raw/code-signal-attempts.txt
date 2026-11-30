@@ -1,0 +1,15 @@
+code-SPECIFICATION keyword signal, calibrated on the 73 prompts (lowercased prompt text). Bars: code >= 10/14, false positives <= 2/59.
+any keyword (write, implement, function, class, parser, sql, ...) code 14/14  fp 44/59 (agentic,longctx,prose,structured)
+any STRONG term                                      code 12/14  fp 18/59 (agentic,longctx,structured)
+strong minus query/script/api/code/debug             code 11/14  fp  8/59 (agentic,longctx,structured)
+function|class|parser|sql|regex|compile              code  8/14  fp  7/59 (agentic,longctx,structured)
+language/format words only                           code  8/14  fp  7/59 (agentic,structured)
+write/implement AND (function|class|parser|sql|query|regex|script|program) code  8/14  fp 10/59 (agentic,longctx,structured)
+
+Every variant misses the false-positive bar (best 8/59 against the <= 2 asked for); the generic verb write alone fires on 11/18 prose prompts.
+
+code cell, trained drafter + DRAFT_QUANT=8, forced depth (harness, code-only):
+  depth 3: geomean  72.84  median  70.17  tok/step 2.287  step 31.58 ms  n=14
+  depth 4: geomean  72.57  median  69.02  tok/step 2.372  step 33.83 ms  n=14
+  depth 6: geomean  72.60  median  69.53  tok/step 2.407  step 34.47 ms  n=14
+  the pack's drafter on the same cell: 87.0 median / 81.7 geomean (full-dspark-plan); the pick: 81.8 (partial mixture)

@@ -1,0 +1,36 @@
+PF_CHUNK rep=0 first=0 rows=4096 ms=1528.66
+PF_CHUNK rep=0 first=4096 rows=4096 ms=1585.14
+PF_CHUNK rep=0 first=8192 rows=4096 ms=1629.06
+PF_CHUNK rep=0 first=12288 rows=4096 ms=1674.19
+PF_CHUNK rep=0 first=16384 rows=4096 ms=1723.50
+PF_CHUNK rep=0 first=20480 rows=4096 ms=1764.60
+PF_CHUNK rep=0 first=24576 rows=4096 ms=1803.17
+PF_CHUNK rep=0 first=28672 rows=4096 ms=1856.18
+PF_CHUNK rep=0 first=32768 rows=4096 ms=1900.38
+PF_CHUNK rep=0 first=36864 rows=4096 ms=1958.68
+PF_CHUNK rep=0 first=40960 rows=4096 ms=2000.40
+PF_CHUNK rep=0 first=45056 rows=4096 ms=2050.55
+PF_CHUNK rep=0 first=49152 rows=4096 ms=2088.87
+PF_CHUNK rep=0 first=53248 rows=4096 ms=2141.32
+PF_CHUNK rep=0 first=57344 rows=4096 ms=2196.39
+PF_CHUNK rep=0 first=61440 rows=4096 ms=2237.98
+PF_CHUNK rep=0 first=65536 rows=4096 ms=2279.27
+PF_CHUNK rep=0 first=69632 rows=4096 ms=2325.88
+PF_CHUNK rep=0 first=73728 rows=4096 ms=2375.15
+PF_CHUNK rep=0 first=77824 rows=4096 ms=2414.88
+PF_CHUNK rep=0 first=81920 rows=4096 ms=2473.17
+PF_CHUNK rep=0 first=86016 rows=4096 ms=2509.83
+PF_CHUNK rep=0 first=90112 rows=4096 ms=2561.46
+PF_CHUNK rep=0 first=94208 rows=4096 ms=2615.21
+PF_CHUNK rep=0 first=98304 rows=4096 ms=2664.02
+PF_CHUNK rep=0 first=102400 rows=4096 ms=2703.55
+PF_CHUNK rep=0 first=106496 rows=4096 ms=2756.92
+PF_CHUNK rep=0 first=110592 rows=4096 ms=2789.73
+PF_CHUNK rep=0 first=114688 rows=4096 ms=2843.49
+PF_CHUNK rep=0 first=118784 rows=4096 ms=2899.10
+PF_CHUNK rep=0 first=122880 rows=4096 ms=3057.91
+PF_CHUNK rep=0 first=126976 rows=4096 ms=3261.49
+PF_CHUNK rep=0 first=131072 rows=4096 ms=3187.03
+PF_TOTAL rep=0 tokens=135168 chunk=4096 s=75.858 tok_s=1781.9
+PF_DIGEST=9cab713e14f17f1208628d1b84d374c54b2b362faa6b0a607a6a93dd8aae0eb9
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 87.51s

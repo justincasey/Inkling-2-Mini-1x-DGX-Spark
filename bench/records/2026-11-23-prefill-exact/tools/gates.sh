@@ -4,8 +4,8 @@
 # work changed), restored afterwards. Every line the gates print that starts LOOP_ or PF_ or BENCH, and every `test result` line, goes to OUTFILE.
 set -u
 VARIANT=$1; OUT=$2
-ENGINE=${ENGINE:-$HOME/projects/rexl3-inkling2-loop-prefill}
-RECIPE=${RECIPE:-$HOME/projects/inkling2-mini-k-prefill}
+ENGINE=${ENGINE:-/Users/justin/projects/rexl3-inkling2-loop-prefill}
+RECIPE=${RECIPE:-/Users/justin/projects/inkling2-mini-k-prefill}
 NODE_ADDR=$(sed -n 's/^NODES=//p' "$RECIPE/.env")
 LAB=/home/spark/inkling-2-mini-1x-dgx-spark/lab/rexl3-inkling2-loop-prefill
 export NODE=$NODE_ADDR LAB_SRC=$ENGINE

@@ -1,0 +1,154 @@
+{
+ "name": "qkv-baseline",
+ "date": "2026-11-29",
+ "recipe": {
+  "commit": "748bbc4d6399db2d515de5eab2ab4888ddf1aca5",
+  "dirty_files": [
+   "bench/tools/bench.py",
+   "bench/records/2026-11-29-qkv-baseline/",
+   "config/profiles/wide16.env",
+   "config/profiles/wide32.env",
+   "config/profiles/wide8.env",
+   "docs/RECON-2026-11-28.md"
+  ]
+ },
+ "pack": {
+  "repo": "vcruz305/Inkling-2-Mini-SAGE-REXL3-4.23bpw",
+  "revision": "44c78c9d229b43dd45e41506071b9f5f939bed44",
+  "dir": "/home/spark/models/Inkling-2-Mini-SAGE-REXL3-4.23bpw"
+ },
+ "engine": {
+  "commit": "59d08a9c5e9f9d3ce96ed9d2353c68b70169cc1a",
+  "sha256": "a5fc40a7f2ef97ebdaed9fc88934ea3f714c54d7fd26c263a897040f2f6db35c",
+  "pinned_commit": "59d08a9c5e9f9d3ce96ed9d2353c68b70169cc1a",
+  "lab_build": false,
+  "upstream_base": "02ef8cba920e1a86b911c6e20c248c43724ddd66",
+  "version": {
+   "version": "0.1.1",
+   "commit": "59d08a9c5e9f9d3ce96ed9d2353c68b70169cc1a",
+   "system_fingerprint": "fp_59d08a9c5e9f_f2c81e67_cb1311",
+   "nvcc": "13.0.88",
+   "cuda_arch": "sm_121",
+   "kernel_hash": "f2c81e67b7de2016",
+   "cudart": "13.0",
+   "cuda_driver": "13.0",
+   "cublas": "13.1.1"
+  },
+  "dirty": false
+ },
+ "gpu_clock_sm_max": "2190 MHz, 3003 MHz",
+ "config": {
+  "PROFILE": "bootstrap",
+  "PROFILE_MEASURED": "0",
+  "SERVED_NAME": "inkling-2-mini-1x-dgx-spark",
+  "PORT": "8000",
+  "MAX_MODEL_LEN": "262144",
+  "SLOTS": "4",
+  "KV_TOKENS": "1048576",
+  "PREFILL_CHUNK": "4096",
+  "SPEC": "dspark",
+  "PREFIX_CACHE": "on",
+  "VISION": "on",
+  "MEMORY_FLOOR_GIB": "",
+  "EXTRA_FLAGS": "",
+  "EXTRA_ENV": "",
+  "GPU_CLOCKS": "2200",
+  "GUARD_START_MIB": "2048",
+  "GUARD_MIB": "1024",
+  "GUARD_SWAP_MAX_MIB": "64",
+  "GUARD_SWAP_AVAIL_MIB": "8192",
+  "DROP_CACHES_EVERY_S": "0"
+ },
+ "serve": {
+  "ssh_user": "spark",
+  "command": "exec env -i HOME=/home/spark USER=spark LOGNAME=spark PATH=/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin RUST_BACKTRACE=1 /home/spark/inkling-2-mini-1x-dgx-spark/bin/rexl3-serve --model /home/spark/models/Inkling-2-Mini-SAGE-REXL3-4.23bpw --max-model-len 262144 --slots 4 --kv-tokens 1048576 --prefill-chunk 4096 --kv-dtype int8 --spec dspark --prefix-cache on --allow-unvalidated-pack --served-model-name inkling-2-mini-1x-dgx-spark --host 0.0.0.0 --port 8000"
+ },
+ "results": [
+  {
+   "nsys_report": "/home/spark/inkling-2-mini-1x-dgx-spark/logs/nsys-qkv-prose3k8.nsys-rep",
+   "sha256": "29a69f5c84053d100083e886a74f5cec89e0b167c6afd1469e5f5c78d78b43b3",
+   "rows": 1,
+   "positions": 3687,
+   "tokens": 128,
+   "rounds": 121,
+   "table": "raw/nsys-kernel-table-1row.txt"
+  },
+  {
+   "nsys_report": "/home/spark/inkling-2-mini-1x-dgx-spark/logs/nsys-qkv-3k8.nsys-rep",
+   "sha256": "2377067b47c5f97ed7835f3b932f769c63e021bb0df4d0439cb4d8a88a5fa499",
+   "rows": "3-8 (drafted)",
+   "positions": 3827,
+   "tokens": 128,
+   "rounds": 39,
+   "table": "raw/nsys-kernel-table-8row.txt"
+  },
+  {
+   "nsys_report": "/home/spark/inkling-2-mini-1x-dgx-spark/logs/nsys-qkv-prose.nsys-rep",
+   "sha256": "e2d58166de3e81c2dfc1b6b0933c7aee02f6402c42cfaea8713bce0b49ce4146",
+   "rows": 1,
+   "positions": 2353,
+   "tokens": 128,
+   "rounds": 125,
+   "table": "raw/nsys-kernel-table-1row.txt (same analysis, 2,353 positions)"
+  }
+ ],
+ "node": "node-1",
+ "gate": "speed-kernel-baseline",
+ "result": "pass",
+ "tests": [
+  {
+   "bin": "bench/tools/smoke.py",
+   "filter": "chat, completion, tool, think-on, think-off, image",
+   "passed": 6,
+   "failed": 0
+  },
+  {
+   "bin": "bench/tools/bench.py",
+   "filter": "pin (decode replies == bench/reference.json)",
+   "passed": 1,
+   "failed": 0
+  }
+ ],
+ "metrics": {
+  "decode_c1_tok_s": 93.139,
+  "decode_c4_tok_s": 117.14,
+  "decode_c8_tok_s": 140.467,
+  "decode_prose_tok_s": 52.742,
+  "decode_code_tok_s": 130.859,
+  "decode_structured_tok_s": 89.663,
+  "decode_json_tok_s": 99.292,
+  "decode_acceptance": 0.549,
+  "decode_tokens_per_round": 2.4586,
+  "window_span_1row_median_us": 19410.5,
+  "round_period_1row_median_us": 20980.5,
+  "linear_8x4_median_us": 18.43,
+  "linear_8x4_gbs": 96,
+  "linear_3x4_median_us": 11.55,
+  "linear_3x4_gbs": 57,
+  "linear_24x4_median_us": 25.63,
+  "linear_18x4_median_us": 25.66,
+  "unembed_1571_median_us": 1483.04,
+  "rot_in_sum_us": 1038.7,
+  "rot_out_sum_us": 1009.6,
+  "rot_total_sum_us": 2048.3,
+  "moe_gemv_gateup_median_us": 61.7,
+  "moe_gemv_down_median_us": 47.81,
+  "moe_gemv_sum_us": 12679.5,
+  "attn_median_us": 28.38,
+  "attn_sum_us": 1626.8,
+  "merge_median_us": 28.19,
+  "window_kernels_sum_us": 37705.4
+ },
+ "commands": [
+  "./inkling2mini.sh doctor",
+  "DROP_CACHES_EVERY_S=0 ./inkling2mini.sh start",
+  "./inkling2mini.sh smoke",
+  "./inkling2mini.sh bench decode",
+  "DROP_CACHES_EVERY_S=0 SERVE_WRAP='nsys profile -t cuda,nvtx --cuda-graph-trace=node -o logs/nsys-qkv-prose3k8 --force-overwrite true' ./inkling2mini.sh start",
+  "one POST /v1/chat/completions, max_tokens 128, prompt 3,687 tokens (raw/qkv-usage-prose3k8.json)",
+  "./inkling2mini.sh stop",
+  "nsys export --type sqlite -o nsys-qkv-prose3k8.sqlite nsys-qkv-prose3k8.nsys-rep",
+  "python3 tools/kernel_rounds.py nsys-qkv-prose3k8.sqlite --one-rows"
+ ],
+ "notes": "1-row figures are the medians over the 106 windows of the 3,687-token prose request that cost under 21 ms (the rows ladder: 1 row 19.1 ms, 2 rows 22.5). DROP_CACHES_EVERY_S=0 because the node's sudoers grants only true and nvidia-smi -lgc (the guard's page-cache drop needs a password); the guard itself armed and enforced its floors on every start. nsys inflates every figure by about 10 percent (the profiler bracket of docs/DECODE-SPEED.md)."
+}

@@ -1,0 +1,104 @@
+{
+ "name": "dflash2-pa",
+ "date": "2026-11-29",
+ "gate": "dflash2-pa",
+ "result": "pass",
+ "node": "node-1",
+ "recipe": {
+  "commit": "748bbc4d6399db2d515de5eab2ab4888ddf1aca5"
+ },
+ "pack": {
+  "repo": "vcruz305/Inkling-2-Mini-SAGE-REXL3-4.23bpw",
+  "revision": "44c78c9d229b43dd45e41506071b9f5f939bed44",
+  "dir": "/home/spark/models/Inkling-2-Mini-SAGE-REXL3-4.23bpw"
+ },
+ "engine": {
+  "commit": "90b89271a3df6c7af620f20e22f5252cb8cdf004",
+  "pinned_commit": "59d08a9c5e9f9d3ce96ed9d2353c68b70169cc1a",
+  "lab_build": true,
+  "dirty": false
+ },
+ "draft": {
+  "repo": "incoai/Inkling-2-Mini-DFlash2",
+  "revision": "4f9088ea66c21f2b99ed657d1941c306b03e84d2",
+  "dtype": "bfloat16",
+  "tensors": 81,
+  "layers": 5,
+  "taps": [
+   5,
+   23,
+   41,
+   48
+  ],
+  "mask_token_id": 200056,
+  "block": 8
+ },
+ "method": "16 prompts (4 prose, 4 code, 4 structured, 4 multilingual), each + 320 tokens the target generated greedily; a teacher-forced prefill dump gives the four tap planes and the target argmax per row; the draft absorbs taps 0..p-1 and proposes seven tokens at every generated position; acceptance at position k given the prefix matched. Proposal timed per call (median over 5008); an 8-row verification window and the depth sweep timed on the same boot.",
+ "metrics": {
+  "proposal_us_bf16": 5958.0,
+  "window8_ms": 38.65,
+  "blocks": 5008,
+  "proposals_timed": 5008,
+  "survival_prose_p1": 0.7101,
+  "survival_prose_p2": 0.6974,
+  "survival_prose_p3": 0.7306,
+  "survival_prose_p4": 0.7594,
+  "survival_prose_p5": 0.7762,
+  "survival_prose_p6": 0.7978,
+  "survival_prose_p7": 0.77,
+  "survival_code_p1": 0.7931,
+  "survival_code_p2": 0.7795,
+  "survival_code_p3": 0.7946,
+  "survival_code_p4": 0.7837,
+  "survival_code_p5": 0.8008,
+  "survival_code_p6": 0.7979,
+  "survival_code_p7": 0.763,
+  "survival_structured_p1": 0.7484,
+  "survival_structured_p2": 0.7353,
+  "survival_structured_p3": 0.6967,
+  "survival_structured_p4": 0.7021,
+  "survival_structured_p5": 0.724,
+  "survival_structured_p6": 0.709,
+  "survival_structured_p7": 0.6994,
+  "survival_multilingual_p1": 0.4641,
+  "survival_multilingual_p2": 0.475,
+  "survival_multilingual_p3": 0.5036,
+  "survival_multilingual_p4": 0.5036,
+  "survival_multilingual_p5": 0.5286,
+  "survival_multilingual_p6": 0.4595,
+  "survival_multilingual_p7": 0.1765,
+  "survival_all_p1": 0.6789,
+  "survival_all_p2": 0.6938,
+  "survival_all_p3": 0.7151,
+  "survival_all_p4": 0.7309,
+  "survival_all_p5": 0.7575,
+  "survival_all_p6": 0.7612,
+  "survival_all_p7": 0.7356,
+  "tokens_per_round_prose": 3.356,
+  "tokens_per_round_code": 4.03,
+  "tokens_per_round_structured": 3.381,
+  "tokens_per_round_multilingual": 1.897,
+  "tokens_per_round_all": 3.166,
+  "window_ms_rows1": 18.42,
+  "window_ms_rows2": 22.34,
+  "window_ms_rows3": 25.24,
+  "window_ms_rows4": 28.85,
+  "window_ms_rows5": 31.63,
+  "window_ms_rows6": 34.13,
+  "window_ms_rows8": 38.45,
+  "tok_s_depth3_bf16_all": 79.7,
+  "baseline_step_ms": 31.96,
+  "baseline_tokens_per_step": 2.179
+ },
+ "results": [
+  {
+   "what": "per-position survival, tokens/round, proposal us, window and depth sweep (every DFLASH2 line of the run)",
+   "file": "raw/phase-a.log"
+  }
+ ],
+ "notes": [
+  "the noise embedding is the target's embed_norm-ed embedding: the raw table gave 0.03 position-1 acceptance, the normalised one 0.65",
+  "the engine's f64 reference and the official model code agree with this port at cos 1.000000 on all seven state rows",
+  "the 8-row round is 38.65 + 5.96 ms; depth 3 (25.24 + 5.96 ms for 2.49 tokens) is the measured optimum at bf16"
+ ]
+}

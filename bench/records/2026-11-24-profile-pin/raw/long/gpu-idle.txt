@@ -1,0 +1,4 @@
+utilization.gpu [%], clocks.current.sm [MHz], clocks.max.sm [MHz]
+0 %, 2197 MHz, 3003 MHz
+pid, used_gpu_memory [MiB]
+MemAvailable:   122919436 kB

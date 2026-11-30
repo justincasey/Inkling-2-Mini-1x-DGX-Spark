@@ -1,0 +1,21 @@
+The k-split arm (tools/ of the staged2 record's scratch stack: one n8 tile a block, SPLIT warps over contiguous k ranges, the partials
+summed in a fixed split order through shared memory) rebuilt with the LANDED bf16 decode (packed-bf16 table x E8M0 in one
+mul.rn.bf16x2 a byte), cold, one of each of the six shapes:
+
+split 8 warps a tile, 64-k block, prefetch 2      316.3 us   124.8 GB/s   (48 warps an SM for n = 2304)
+split 8 warps a tile, 64-k block, prefetch 4      333.3 us   118.4 GB/s
+split 4 warps a tile, 64-k block, prefetch 2      358.9 us   110.0 GB/s   (24 warps an SM)
+split 4 warps a tile, 64-k block, prefetch 4      350.3 us   112.7 GB/s
+split 4 warps a tile, 64-k block, prefetch 6      330.9 us   119.3 GB/s
+split 4 warps a tile, 128-k block, prefetch 4     330.5 us   119.5 GB/s
+split 8 warps a tile, 64-k block, prefetch 6      333.9 us   118.3 GB/s
+
+against the landed kernel's 6 warps an SM at 120.3 GB/s. Eight times the resident warps buys 3.7 %: the SM's sustained
+strided-read-with-consumption rate is not warp-limited, so a persistent kernel that only re-arranges the same work over the same warps
+has no ceiling above this one. The k-split does not change any product (a row's partials are summed split 0..N-1 in order, fixed), and
+determinism and row invariance are unaffected by construction -- the arm passes the same verify.cu as the landed kernel at 4 and 8
+splits.
+
+The persistent-kernel design, if it is measured next: a work queue of (tile, k-range) items over a fixed grid of 3 blocks x 8 warps a
+SM (24 warps an SM, PRE = 2, one prologue a launch instead of one a block), the k-split partials in a global workspace reduced by a
+second fixed-order kernel. Its expected ceiling is this table's 124.8 plus the prologue amortisation -- i.e. 130-140 at best, not 160.

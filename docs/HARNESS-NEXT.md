@@ -1,8 +1,10 @@
 # HARNESS-NEXT: the segment-3 `autoresearch.sh` for the Mini
 
+> **Status (2026-11-24).** The speed-loop harness of sections 1 to 6 (`target_score`, `REQUIRED_GATES`) was **not written**: the bring-up ladder (`autoresearch.sh`, now at segment 10 with 60 rungs, `EVAL-MATRIX.md`) and the records in `bench/records/` took its place. Sections 7 and 8 describe things that exist: the rolling c=4 record (`2026-11-23-final-speed-c4`) and `scripts/final_run.sh`. The text from "Design only" down to the end of section 6 is the design as it was written before an engine existed and is kept as written: its present tense ("no engine serves the model yet", "segment 1 ... today") is of that day.
+
 Design only. Nothing here runs: no engine serves the model yet, so there is nothing to benchmark and the harness is not
 written. Segment 1 of `autoresearch.sh` (today) is the Mac-only bring-up ladder; segment 2 is the node bring-up by
-hand (`docs/EVAL-MATRIX.md`, plan Phase 6); this document is segment 3, the speed loop of plan Phase 7. The lead writes
+hand (`EVAL-MATRIX.md`, plan Phase 6); this document is segment 3, the speed loop of plan Phase 7. The lead writes
 the script after plan step 4.8 (the engine pinned as its own byte-exact reference) and after a first baseline record.
 The model is the Small's `autoresearch.sh` (333 lines, 11 gates, one score), one node instead of four ranks.
 
@@ -175,8 +177,7 @@ python3 bench/tools/finalize_record.py bench/records/<UTC date>-speed-c4 SPEC.js
 `result` is `pass` only when `bench rolling` printed `bench rolling: pass` (no short reply, every reply equal to its solo
 one); the threshold on `decode_c4_rolling_tok_s` belongs to the ladder rung, not to the record. Copy the printed metric
 values into `metrics` as numbers; put the `bench/runs/<stamp>-rolling/` files the README quotes into the record directory
-(`bench-rolling.out`, `bench-rolling.json`) so every figure has its raw output. No record exists yet: none was made
-(this section is desk work).
+(`bench-rolling.out`, `bench-rolling.json`) so every figure has its raw output. The final run made this record: `bench/records/2026-11-23-final-speed-c4/`.
 
 ## 8. The final run (`scripts/final_run.sh`)
 

@@ -30,7 +30,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from check_record import commit_time  # noqa: E402  (one ordering rule for the checker and the index)
+from check_record import RecordsError, commit_time, load  # noqa: E402  (one reading and one ordering rule for the checker and the index)
 
 MARKERS = {"index": ("<!-- records-index:start -->", "<!-- records-index:end -->"),
            "headline": ("<!-- headline:start -->", "<!-- headline:end -->")}
@@ -41,17 +41,14 @@ LOCK_LINES = ("GPU clocks set to", "GPU SM clock capped at")
 
 def newest_per_gate(root: Path) -> dict:
     best = {}
-    for meta in sorted((root / "bench" / "records").glob("*/meta.json")):
-        try:
-            d = json.loads(meta.read_text(encoding="utf-8"))
-        except (OSError, ValueError):
-            continue
-        gate = d.get("gate") if isinstance(d, dict) else None
-        if not isinstance(gate, str) or not gate:
-            continue
-        key = (str(d.get("date", "")), commit_time(root, meta), meta.parent.name)
-        if gate not in best or key > best[gate][0]:
-            best[gate] = (key, meta.parent.name, d)
+    try:
+        records = load(root)
+    except RecordsError as e:   # a record the rule cannot place: the table is not written from the others (it would quote an older record of its gate)
+        raise SystemExit(f"records_index: {e}")
+    for d, meta in records:
+        key = (d["date"], commit_time(root, meta), meta.parent.name)
+        if d["gate"] not in best or key > best[d["gate"]][0]:
+            best[d["gate"]] = (key, meta.parent.name, d)
     return best
 
 

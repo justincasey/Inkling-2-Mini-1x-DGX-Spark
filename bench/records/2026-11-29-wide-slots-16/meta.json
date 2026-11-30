@@ -1,0 +1,145 @@
+{
+ "name": "wide-slots-16",
+ "date": "2026-11-29",
+ "recipe": {
+  "commit": "748bbc4d6399db2d515de5eab2ab4888ddf1aca5",
+  "dirty_files": [
+   "tests/test_recipe.sh",
+   "bench/records/2026-11-29-glue-fusion/",
+   "bench/records/2026-11-29-qkv-baseline/",
+   "bench/records/2026-11-29-wide-slots-8/",
+   "bench/tools/conc_fill.py",
+   "config/profiles/wide16.env",
+   "config/profiles/wide32.env",
+   "config/profiles/wide8.env",
+   "docs/RECON-2026-11-28.md"
+  ]
+ },
+ "pack": {
+  "repo": "vcruz305/Inkling-2-Mini-SAGE-REXL3-4.23bpw",
+  "revision": "44c78c9d229b43dd45e41506071b9f5f939bed44",
+  "dir": "/home/spark/models/Inkling-2-Mini-SAGE-REXL3-4.23bpw"
+ },
+ "engine": {
+  "commit": "59d08a9c5e9f9d3ce96ed9d2353c68b70169cc1a",
+  "sha256": "8034d8a1681d9fdf4a4055bdc9ef935e125742abe8e373bc29c5f359ea3853e0",
+  "pinned_commit": "59d08a9c5e9f9d3ce96ed9d2353c68b70169cc1a",
+  "lab_build": false,
+  "upstream_base": "02ef8cba920e1a86b911c6e20c248c43724ddd66",
+  "version": {
+   "version": "0.1.1",
+   "commit": "59d08a9c5e9f9d3ce96ed9d2353c68b70169cc1a",
+   "system_fingerprint": "fp_59d08a9c5e9f_f2c81e67_cb1311",
+   "nvcc": "13.0.88",
+   "cuda_arch": "sm_121",
+   "kernel_hash": "f2c81e67b7de2016",
+   "cudart": "13.0",
+   "cuda_driver": "13.0",
+   "cublas": "13.1.1"
+  },
+  "dirty": false
+ },
+ "gpu_clock_sm_max": "2184 MHz, 3003 MHz",
+ "config": {
+  "PROFILE": "wide16",
+  "PROFILE_MEASURED": "1",
+  "SERVED_NAME": "inkling-2-mini-1x-dgx-spark",
+  "PORT": "8000",
+  "MAX_MODEL_LEN": "65536",
+  "SLOTS": "16",
+  "KV_TOKENS": "1048576",
+  "PREFILL_CHUNK": "4096",
+  "SPEC": "dspark",
+  "PREFIX_CACHE": "on",
+  "VISION": "on",
+  "MEMORY_FLOOR_GIB": "",
+  "EXTRA_FLAGS": "",
+  "EXTRA_ENV": "",
+  "GPU_CLOCKS": "2200",
+  "GUARD_START_MIB": "2048",
+  "GUARD_MIB": "1024",
+  "GUARD_SWAP_MAX_MIB": "64",
+  "GUARD_SWAP_AVAIL_MIB": "8192",
+  "DROP_CACHES_EVERY_S": "0"
+ },
+ "serve": {
+  "ssh_user": "spark",
+  "command": "exec env -i HOME=/home/spark USER=spark LOGNAME=spark PATH=/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin RUST_BACKTRACE=1 /home/spark/inkling-2-mini-1x-dgx-spark/bin/rexl3-serve --model /home/spark/models/Inkling-2-Mini-SAGE-REXL3-4.23bpw --max-model-len 65536 --slots 16 --kv-tokens 1048576 --prefill-chunk 4096 --kv-dtype int8 --spec dspark --prefix-cache on --allow-unvalidated-pack --served-model-name inkling-2-mini-1x-dgx-spark --host 0.0.0.0 --port 8000"
+ },
+ "results": [],
+ "node": "node-2",
+ "gate": "wide-slots",
+ "result": "pass",
+ "tests": [
+  {
+   "bin": "inkling2mini.sh",
+   "filter": "wide16: boot at the pin (profile=wide16, SPEC=dspark PREFIX_CACHE=on VISION=on)",
+   "passed": 1,
+   "failed": 0
+  },
+  {
+   "bin": "bench/tools/conc_fill.py",
+   "filter": "--streams 16 --wave --tokens 512: occupancy >= 95 %, queue 0, round width >= 0.9 N, replies equal solo",
+   "passed": 1,
+   "failed": 0
+  },
+  {
+   "bin": "inkling2mini.sh",
+   "filter": "bench check (capacity line against the profile, guard above its floor)",
+   "passed": 1,
+   "failed": 0
+  }
+ ],
+ "metrics": {
+  "wide16_avail_ready_mib": 65102.0,
+  "wide16_boot_s": 16.0,
+  "wide16_fill_exact": 1,
+  "wide16_fill_passes": 2,
+  "wide16_fill_passes_ok": 2,
+  "wide16_fill_requests": 16,
+  "wide16_gpu_ready_mib": 53270.0,
+  "wide16_guard_headroom_mib": 54722.0,
+  "wide16_guard_loading_min_mib": 65102.0,
+  "wide16_guard_min_mib": 62914.0,
+  "wide16_guard_ready_min_mib": 62914.0,
+  "wide16_kv_gib": 18.21,
+  "wide16_kv_tokens": 1048576.0,
+  "wide16_lanes_at_max_context": 16.0,
+  "wide16_pass1_active_min": 16.0,
+  "wide16_pass1_frac_active_full": 1.0,
+  "wide16_pass1_gate_ok": 1,
+  "wide16_pass1_queue_max": 0.0,
+  "wide16_pass1_round_fill_ratio": 0.9363,
+  "wide16_pass1_samples": 31,
+  "wide16_pass1_streams_per_round": 14.981,
+  "wide16_pass2_active_min": 16.0,
+  "wide16_pass2_frac_active_full": 1.0,
+  "wide16_pass2_gate_ok": 1,
+  "wide16_pass2_per_stream_tok_s": 14.71,
+  "wide16_pass2_queue_max": 0.0,
+  "wide16_pass2_round_fill_ratio": 0.9357,
+  "wide16_pass2_samples": 31,
+  "wide16_pass2_span_tok_s": 235.357,
+  "wide16_pass2_steady_tok_s": 343.153,
+  "wide16_pass2_streams_per_round": 14.971,
+  "wide16_per_stream_tok_s": 14.282,
+  "wide16_prefix_entries": 64.0,
+  "wide16_prefix_gib": 14.09,
+  "wide16_prefix_reach_tokens": 196608.0,
+  "wide16_slots": 16.0,
+  "wide16_span_s": 35.849,
+  "wide16_span_tok_s": 228.517,
+  "wide16_spare_gib": 66.76,
+  "wide16_state_mib_per_slot": 174.4,
+  "wide16_steady_tok_s": 343.019,
+  "wide16_steady_window_s": 17.253,
+  "wide16_weights_gib": 13.88,
+  "wide16_window": 65536.0
+ },
+ "commands": [
+  "NODES=<node> PROFILE=wide16 ./inkling2mini.sh start   (16 s)",
+  "python3 bench/tools/conc_fill.py --url <api> --model inkling-2-mini-1x-dgx-spark --streams 16 --wave --tokens 512 --out raw/conc-fill-wave-16.json   (then -pass2)",
+  "NODES=<node> PROFILE=wide16 ./inkling2mini.sh bench check; memwatch report; stop"
+ ],
+ "notes": "wide16: 16 lanes x 65536 tokens on the bootstrap KV pool (1048576 tokens, 18.21 GiB int8 + drafter plane), pinned engine 59d08a9c, node-2, GPU capped at 2,200 MHz, fresh boot, the guard armed, two wave passes. A wave of 16 requests filled the engine: active_sequences + prefilling_sequences == 16 in 100% of 31 samples from the first full sample to the steady end, queue_depth 0 throughout, round width 0.9363 N, and every concurrent reply equal to its solo reply. Rate (pass1): 228.517 tok/s over the span, 343.019 steady, 14.282 per stream. pass2 also passed the gate: 235.357 tok/s over the span, 343.153 steady, 14.71 per stream."
+}

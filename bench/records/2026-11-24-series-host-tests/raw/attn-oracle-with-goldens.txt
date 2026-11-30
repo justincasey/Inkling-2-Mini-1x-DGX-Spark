@@ -1,0 +1,4 @@
+test real::real_tensors_global_layer_11_and_local_layer_0_per_op ... ok
+test small::cpu_reference_matches_the_python_oracle ... ok
+test mini::cpu_reference_matches_the_python_oracle ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 19.67s

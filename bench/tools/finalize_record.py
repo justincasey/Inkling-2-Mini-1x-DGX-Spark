@@ -6,7 +6,7 @@
 SPEC.json carries the parts the controller cannot know: gate, result (pass|fail), tests [{bin, filter, passed, failed}],
 metrics {name: number}, commands [str], notes, and optionally extra top-level keys. They are merged into DIR/meta.json
 together with node (--node, default node-4) and engine.dirty (false when the recorded engine commit is a commit of the engine repository:
-the build stages it with `git archive`). Every text file of DIR then has its lab addresses (192.168.x.x, 10.100.x.x) replaced by the node name, because
+the build stages it with `git archive`). Every text file of DIR then has its lab addresses (192.168.x.x, 10.100.x.x, 100.64-100.127.x.x) replaced by the node name, because
 scripts/check_record.py refuses a record that carries one. README.md must exist in DIR.
 """
 import json
@@ -15,7 +15,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-LAB = re.compile(r"192\.168\.\d+\.\d+|10\.100\.\d+\.\d+")
+LAB = re.compile(r"192\.168\.\d+\.\d+|10\.100\.\d+\.\d+|100\.(?:6[4-9]|[7-9]\d|1[0-2]\d)\.\d+\.\d+")
 
 
 def finalize(d, spec, eng, node="node-4"):
@@ -48,7 +48,7 @@ def finalize(d, spec, eng, node="node-4"):
 
 
 def main(argv):
-    eng = str(Path.home() / "projects/rexl3-inkling2-loop")
+    eng = "/Users/justin/projects/rexl3-inkling2-loop"
     node = "node-4"
     args = list(argv)
     for opt in ("--engine-worktree", "--node"):

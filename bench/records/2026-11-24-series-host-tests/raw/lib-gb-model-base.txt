@@ -1,0 +1,57 @@
+failures:
+
+---- families::bailing_moe_v3::load::tests::gathered_rows_are_the_tables_rows_and_a_bad_id_is_a_zero_row stdout ----
+
+thread 'families::bailing_moe_v3::load::tests::gathered_rows_are_the_tables_rows_and_a_bad_id_is_a_zero_row' panicked at crates/model/src/families/bailing_moe_v3/load.rs:434:34:
+called `Result::unwrap()` on an `Err` value: Config("mapping the embedding table of /var/folders/r8/81bp4l1d16q94tr34qp278br0000gn/T/rexl3-ling-embed-gather-51326/model-00002-of-00002.safetensors failed (CUDA error 2 (cudaErrorMemoryAllocation))")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- families::bailing_moe_v3::load::tests::the_table_read_in_place_is_the_bytes_the_device_copy_uploads stdout ----
+
+thread 'families::bailing_moe_v3::load::tests::the_table_read_in_place_is_the_bytes_the_device_copy_uploads' panicked at crates/model/src/families/bailing_moe_v3/load.rs:413:34:
+called `Result::unwrap()` on an `Err` value: Config("mapping the embedding table of /var/folders/r8/81bp4l1d16q94tr34qp278br0000gn/T/rexl3-ling-embed-same-51326/model-00002-of-00002.safetensors failed (CUDA error 2 (cudaErrorMemoryAllocation))")
+
+---- families::nemotron_h_omni::weights::tests::the_ssm_fixture_header_reads_and_agrees_with_the_mamba_plan stdout ----
+
+thread 'families::nemotron_h_omni::weights::tests::the_ssm_fixture_header_reads_and_agrees_with_the_mamba_plan' panicked at crates/model/src/families/nemotron_h_omni/weights.rs:1547:59:
+called `Result::unwrap()` on an `Err` value: "/private<base-extract>/crates/model/../../testdata/nemotron_omni/ssm/layer0_fixture.safetensors: /private<base-extract>/crates/model/../../testdata/nemotron_omni/ssm/layer0_fixture.safetensors: No such file or directory (os error 2)"
+
+---- intervention::files_tests::a_corrupt_direction_file_is_refused_by_hash stdout ----
+
+thread 'intervention::files_tests::a_corrupt_direction_file_is_refused_by_hash' panicked at crates/model/src/intervention.rs:960:64:
+called `Result::unwrap()` on an `Err` value: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+
+---- intervention::files_tests::a_weight_mutation_manifest_is_refused stdout ----
+
+thread 'intervention::files_tests::a_weight_mutation_manifest_is_refused' panicked at crates/model/src/intervention.rs:1008:64:
+called `Result::unwrap()` on an `Err` value: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+
+---- intervention::files_tests::a_mock_forward_proves_the_apply_and_the_off_case stdout ----
+
+thread 'intervention::files_tests::a_mock_forward_proves_the_apply_and_the_off_case' panicked at crates/model/src/intervention.rs:1021:62:
+called `Result::unwrap()` on an `Err` value: "intervention: directions/layer025-post_layer_outputs.pt: No such file or directory (os error 2)"
+
+---- intervention::files_tests::an_out_of_range_layer_is_refused_naming_both_sides stdout ----
+
+thread 'intervention::files_tests::an_out_of_range_layer_is_refused_naming_both_sides' panicked at crates/model/src/intervention.rs:984:64:
+called `Result::unwrap()` on an `Err` value: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+
+---- intervention::files_tests::the_real_blackfrost_manifest_loads_and_expands stdout ----
+
+thread 'intervention::files_tests::the_real_blackfrost_manifest_loads_and_expands' panicked at crates/model/src/intervention.rs:926:62:
+called `Result::unwrap()` on an `Err` value: "intervention: directions/layer025-post_layer_outputs.pt: No such file or directory (os error 2)"
+
+
+failures:
+    families::bailing_moe_v3::load::tests::gathered_rows_are_the_tables_rows_and_a_bad_id_is_a_zero_row
+    families::bailing_moe_v3::load::tests::the_table_read_in_place_is_the_bytes_the_device_copy_uploads
+    families::nemotron_h_omni::weights::tests::the_ssm_fixture_header_reads_and_agrees_with_the_mamba_plan
+    intervention::files_tests::a_corrupt_direction_file_is_refused_by_hash
+    intervention::files_tests::a_mock_forward_proves_the_apply_and_the_off_case
+    intervention::files_tests::a_weight_mutation_manifest_is_refused
+    intervention::files_tests::an_out_of_range_layer_is_refused_naming_both_sides
+    intervention::files_tests::the_real_blackfrost_manifest_loads_and_expands
+
+test result: FAILED. 1383 passed; 8 failed; 17 ignored; 0 measured; 0 filtered out; finished in 81.24s
+
+error: test failed, to rerun pass `-p gb-model --lib`

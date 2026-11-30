@@ -1,0 +1,285 @@
+{
+ "name": "dflash2-pick",
+ "date": "2026-11-29",
+ "recipe": {
+  "commit": "a27f5064818d2a1eca5e2f9eb5309fa8acb24a2e",
+  "dirty_files": [
+   "bench/records/2026-11-29-dflash2-quant-fix/raw/decode-dflash2-q8.txt"
+  ]
+ },
+ "pack": {
+  "repo": "vcruz305/Inkling-2-Mini-SAGE-REXL3-4.23bpw",
+  "revision": "44c78c9d229b43dd45e41506071b9f5f939bed44",
+  "dir": "/home/spark/models/Inkling-2-Mini-SAGE-REXL3-4.23bpw"
+ },
+ "engine": {
+  "commit": "7c135bfc7e03",
+  "sha256": "cba5ff08658ac5b84f445cfe48ce8cd80a593224f8976ce168c508e66afdcc58",
+  "pinned_commit": "59d08a9c5e9f9d3ce96ed9d2353c68b70169cc1a",
+  "lab_build": true,
+  "upstream_base": "02ef8cba920e1a86b911c6e20c248c43724ddd66",
+  "version": {
+   "version": "0.1.1",
+   "commit": "619da82845cf39829feced7791be55df9ac17caf",
+   "system_fingerprint": "fp_619da82845cf_4973f0f5_cb1311",
+   "nvcc": "13.0.88",
+   "cuda_arch": "sm_121",
+   "kernel_hash": "4973f0f52f2d8945",
+   "cudart": "13.0",
+   "cuda_driver": "13.0",
+   "cublas": "13.1.1"
+  }
+ },
+ "gpu_clock_sm_max": "2184 MHz, 3003 MHz",
+ "config": {
+  "PROFILE": "bootstrap",
+  "PROFILE_MEASURED": "1",
+  "SERVED_NAME": "inkling-2-mini-1x-dgx-spark",
+  "PORT": "8000",
+  "MAX_MODEL_LEN": "262144",
+  "SLOTS": "4",
+  "KV_TOKENS": "1048576",
+  "PREFILL_CHUNK": "4096",
+  "SPEC": "auto",
+  "DRAFT_QUANT": "bf16",
+  "DRAFT_DIR": "/home/spark/models/Inkling-2-Mini-DFlash2",
+  "DRAFT_PICK": "auto",
+  "PREFIX_CACHE": "off",
+  "VISION": "on",
+  "MEMORY_FLOOR_GIB": "",
+  "EXTRA_FLAGS": "",
+  "EXTRA_ENV": "",
+  "GPU_CLOCKS": "2200",
+  "GUARD_START_MIB": "2048",
+  "GUARD_MIB": "1024",
+  "GUARD_SWAP_MAX_MIB": "64",
+  "GUARD_SWAP_AVAIL_MIB": "8192",
+  "DROP_CACHES_EVERY_S": "0"
+ },
+ "serve": {
+  "ssh_user": "spark",
+  "command": "exec env -i HOME=/home/spark USER=spark LOGNAME=spark PATH=/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin RUST_BACKTRACE=1 REXL3_INKLING2_LOOP_DRAFT_QUANT=bf16 REXL3_INKLING2_LOOP_SPEC_PICK=auto /home/spark/inkling-2-mini-1x-dgx-spark/bin/rexl3-serve --model /home/spark/models/Inkling-2-Mini-SAGE-REXL3-4.23bpw --max-model-len 262144 --slots 4 --kv-tokens 1048576 --prefill-chunk 4096 --kv-dtype int8 --spec auto --draft /home/spark/models/Inkling-2-Mini-DFlash2 --prefix-cache off --allow-unvalidated-pack --served-model-name inkling-2-mini-1x-dgx-spark --host 0.0.0.0 --port 8000"
+ },
+ "results": [
+  {
+   "what": "the budget-driven depth on the harness, per category",
+   "file": "raw/depth-and-pick.txt"
+  },
+  {
+   "what": "the two per-category reports (budget, per-stream choice)",
+   "file": "raw/plan-and-pick.txt"
+  },
+  {
+   "what": "both arms' full tables",
+   "file": "raw/harness-tables.txt"
+  },
+  {
+   "what": "the generated-window pick at the 0.30 markup bar (still the pack's drafter on every category)",
+   "file": "raw/pick-gen-30.txt"
+  },
+  {
+   "what": "the pick with the attach fix in: per-category, the paired sensitivity against the pack's drafter, and the pick counts",
+   "file": "raw/pick-live.txt"
+  },
+  {
+   "what": "the 800-token document gate: per-category, ALL, the pick counts and the paired comparison against the pack's drafter",
+   "file": "raw/pick-800.txt"
+  },
+  {
+   "what": "prose over HTTP at forced depths 3, 5, 7 on the trained draft, and the pick arm's prose cell",
+   "file": "raw/prose-depths.txt"
+  },
+  {
+   "what": "the merged engine, boot-alternated arms: pack, pick bf16, pick + DRAFT_QUANT=8, two pairs, prose cell",
+   "file": "raw/merged-arms.txt"
+  },
+  {
+   "what": "the prompt-lexical code classifier calibrated on the 73 prompts (confusion table, feature ranges, why it cannot work)",
+   "file": "raw/prompt-code-classifier.txt"
+  },
+  {
+   "what": "the code-specification keyword calibration (six variants, none clearing both bars) and the code cell at forced depths 3/4/6 on the trained drafter at 8 bits",
+   "file": "raw/code-signal-attempts.txt"
+  },
+  {
+   "what": "the final claim on the mma-merged engine: two boot-alternated pairs (prose cell and full), pick counts, exactness",
+   "file": "raw/final-mma-pairs.txt"
+  },
+  {
+   "what": "the served per-position survival on prose, depth-matched against phase A, and the first-round pick fix's prose arm",
+   "file": "raw/served-survival.txt"
+  }
+ ],
+ "gate": "dflash2-pick",
+ "result": "pass",
+ "node": "node-1",
+ "metrics": {
+  "plan_all_median_tok_s": 69.87,
+  "plan_all_geomean_tok_s": 71.18,
+  "plan_all_tokens_per_step": 2.602,
+  "plan_all_step_ms": 37.35,
+  "plan_prose_tok_s": 67.1,
+  "plan_code_tok_s": 76.1,
+  "plan_structured_tok_s": 74.6,
+  "plan_longctx_tok_s": 74.0,
+  "plan_multilingual_tok_s": 56.9,
+  "plan_agentic_tok_s": 77.5,
+  "pick_all_median_tok_s": 68.74,
+  "pick_all_geomean_tok_s": 71.03,
+  "pick_all_tokens_per_step": 2.179,
+  "pick_all_step_ms": 31.5,
+  "pick_prose_tok_s": 59.13,
+  "pick_code_tok_s": 87.05,
+  "pick_structured_tok_s": 72.77,
+  "pick_longctx_tok_s": 78.79,
+  "pick_multilingual_tok_s": 56.32,
+  "pick_agentic_tok_s": 77.37,
+  "pick_over_dspark_pct": 0.22,
+  "pick_mde80_pct": 4.0,
+  "probe_prose_acceptance": 0.6418,
+  "probe_prose_tokens_per_round": 3.2,
+  "recipe_tests_passed": 324,
+  "pick30_all_median_tok_s": 68.1,
+  "pick30_all_geomean_tok_s": 70.63,
+  "pick30_tokens_per_step": 2.179,
+  "pick_gen_all_median_tok_s": 71.0,
+  "pick_gen_tokens_per_step": 2.195,
+  "probe_chat_tokens_per_round": 2.04,
+  "probe_completion_tokens_per_round": 3.2,
+  "live_all_median_tok_s": 70.03,
+  "live_all_geomean_tok_s": 71.96,
+  "live_all_aggregate_tok_s": 70.31,
+  "live_tokens_per_step": 2.576,
+  "live_step_ms": 37.0,
+  "live_prose_tok_s": 66.5,
+  "live_code_tok_s": 77.9,
+  "live_structured_tok_s": 75.2,
+  "live_longctx_tok_s": 75.6,
+  "live_multilingual_tok_s": 56.7,
+  "live_agentic_tok_s": 79.9,
+  "live_over_dspark_geomean_pct": 1.54,
+  "live_picks_dflash2": 66,
+  "live_picks_dspark": 66,
+  "gate800_all_geomean_tok_s": 72.4,
+  "gate800_all_median_tok_s": null,
+  "gate800_prose_tok_s": 66.5,
+  "gate800_code_tok_s": 78.0,
+  "gate800_structured_tok_s": 75.6,
+  "gate800_longctx_tok_s": 78.0,
+  "gate800_multilingual_tok_s": 57.1,
+  "gate800_agentic_tok_s": 79.7,
+  "gate800_tokens_per_step": 2.681,
+  "gate800_picks_dflash2": 56,
+  "gate800_picks_dspark": 56,
+  "gate800_over_dspark_geomean_pct": 2.2,
+  "prose_d3_median_tok_s": 67.67,
+  "prose_d3_geomean_tok_s": 66.47,
+  "prose_d3_tokens_per_step": 2.362,
+  "prose_d3_step_ms": 35.44,
+  "prose_d5_median_tok_s": 63.92,
+  "prose_d5_geomean_tok_s": 63.37,
+  "prose_d5_tokens_per_step": 2.55,
+  "prose_d5_step_ms": 40.31,
+  "prose_d5_failed": 3,
+  "prose_d7_median_tok_s": 58.99,
+  "prose_d7_geomean_tok_s": 58.67,
+  "prose_d7_tokens_per_step": 2.563,
+  "prose_d7_step_ms": 44.58,
+  "pick_prose_median_tok_s": 68.42,
+  "pick_prose_geomean_tok_s": 66.79,
+  "pick_prose_tokens_per_step": 2.406,
+  "board_prose_leader_tok_s": 67.5,
+  "draft_depth_knob": "REXL3_DRAFT_DEPTH",
+  "merged_pack_prose_geomean": [
+   58.4,
+   58.35
+  ],
+  "merged_pick_bf16_prose_geomean": [
+   66.78,
+   66.78
+  ],
+  "merged_pick8_prose_geomean": [
+   70.38,
+   70.27
+  ],
+  "merged_pick8_prose_geomean_full": 70.6,
+  "merged_pick8_prose_ci": [
+   68.3,
+   73.0
+  ],
+  "merged_pick8_all_geomean": 75.63,
+  "merged_pick8_all_median": 73.3,
+  "merged_pick8_all_aggregate": 73.91,
+  "merged_pick8_tokens_per_step": 2.659,
+  "merged_pick8_over_pack_pct": 6.71,
+  "merged_pick8_over_pack_ci": [
+   3.08,
+   10.48
+  ],
+  "merged_pick8_over_pack_p": 0.000278,
+  "merged_identical_prompts": 73,
+  "merged_spec_gate": "pass",
+  "board_prose_geomean_leader": 67.47,
+  "prompt_code_classifier_code_caught": "2/14",
+  "prompt_code_classifier_false_positives": "1-4/59",
+  "code_keyword_best_code_caught": "11/14",
+  "code_keyword_best_fp": "8/59",
+  "code_depth3_trained8_geomean": 72.84,
+  "code_depth4_trained8_geomean": 72.57,
+  "code_depth6_trained8_geomean": 72.6,
+  "code_pack_geomean": 81.7,
+  "code_pick_geomean": null,
+  "final_mma_prose_geomean_full": [
+   70.92,
+   70.71
+  ],
+  "final_mma_prose_geomean_cell": [
+   70.37,
+   70.18
+  ],
+  "final_mma_all_geomean": [
+   75.71,
+   75.51
+  ],
+  "final_mma_all_median": [
+   73.65,
+   73.48
+  ],
+  "final_mma_tokens_per_step": 2.602,
+  "final_mma_step_ms": [
+   34.7,
+   34.83
+  ],
+  "final_over_pack_pct": 6.54,
+  "final_over_pack_ci": [
+   2.93,
+   10.27
+  ],
+  "final_over_pack_p": 0.000359,
+  "final_identical_prompts": 73,
+  "final_spec_gate": "pass",
+  "served_survival_p1": 0.687,
+  "served_survival_p2": 0.602,
+  "served_survival_p3": 0.64,
+  "served_survival_p4": 0.682,
+  "served_tokens_per_round_depth3": 2.365,
+  "phase_a_tokens_per_round_depth3": 2.567,
+  "phase_a_tokens_per_round_depth7": 3.355,
+  "gap_depth3": 0.202,
+  "round1_fix_prose_geomean": 70.46
+ },
+ "notes": [
+  "the planner takes depth 3 on prose and 3-4 on code/structured/long context, from the measured DFlash2 round table (proposal 5.958 ms)",
+  "the per-stream choice is wired (both drafters on one tap buffer, one proposal per stream) but its classifier picked the pack's drafter for all 73 chat prompts: the chat template's markup passes the 0.20 single-byte bar for the whole reply",
+  "a direct completion on the same boot does take the trained draft (0.642 acceptance, 3.20 tokens a round), so the mechanism routes correctly; the classifier's window and the multilingual signal are the next pass",
+  "the prompt boundary did NOT take effect on the served path: a raw-id completion takes the trained draft (3.20 tokens a round) while a short prose chat does not (2.04), with the same classifier -- so the window is still the whole stream and the chat template decides it. The hook is Backend::prefill_slice_cuts; the fix is to record the prompt length inside the rank where the ring resets, and the length-only fallback rule is still unmeasured",
+  "THE MECHANISM IS LIVE (engine b3b99e60): SPEC=auto DRAFT_PICK=auto, copy hybrid off, 66 picks of each drafter over the run. ALL geomean 71.96 against the pack's drafter's 70.87 (+1.54 %; median +1.9 %, aggregate +2.2 %); prose keeps its +12.7 % (66.5 against 59.0), code -4.6 % and longctx -4.65 % because the markup bar still sends part of them to the trained draft. Two defects were found on the way and are fixed: attach_drafter replaced the RankDraft with dflash2: None (so every pick read the pack's drafter and the earlier 'auto' arms were that drafter through the chained round), and the prompt boundary is set one round late (prompt_len is 0 on a stream's first pick, exact from its second)",
+  "THE BEST ARM (engine 3d8fb4d6): ALL geomean 72.4 [69.6, 75.2] against the pack's drafter's 70.87 (+2.2 %), prose +12.7 %, structured +4.3 %, agentic +3.4 %, multilingual +1.8 %, longctx -0.9 % (the gate closed its 4.6 % leak), code -3.7 % (the markup bar still sends some prose-ish code to the trained draft). 56 picks of each drafter. The engine has no chat/code/reasoning text class -- its budget classes are the sampling mode and the copy-match bucket -- so the document gate at the measured 800-token boundary plus the markup bar on the generated window are what the pick has; a per-category text class would need a classifier this engine does not carry",
+  "PROSE COLUMN: the pick arm's prose cell is 66.79 GEOMEAN (68.42 median, 2.406 tokens a 35.4 ms round, 18/18, 0 failed) against the board's 67.47 geomean -- SECOND by 0.7 tok/s; the median is not the board column and must not be compared to it. DEEPER IS NOT FASTER: depth 5 = 63.92 median (2.550 tokens, 40.3 ms) and depth 7 = 58.99 (2.563, 44.6 ms), so the served round collects +0.19 tokens for depth 5's +4.9 ms and the phase-A per-position table overstates what HTTP collects; the budget's own curve already picks the optimum and the phase-A survival seeding is opt-in (REXL3_DRAFT_SURVIVAL=1) and measured to lose 4 %. REXL3_DRAFT_DEPTH is the one depth control (1..=7, read after the budget's pick)",
+  "MERGED AND CLAIMABLE: engine 856e3267 = the pick base plus the quant lane's six commits; boot-alternated two pairs, prose geomean 58.40/58.35 (pack), 66.78/66.78 (pick bf16), 70.38/70.27 (pick + 8-bit), i.e. a boot SD of 0.08 and +3.5 for the 8-bit proposal. The full 73-prompt run on the 8-bit arm: prose geomean 70.6 [68.3, 73.0], ALL geomean 75.63 [72.8, 78.6], against the pack's drafter +6.71 % [+3.08, +10.48] p=0.0003, 73/73 prompts identical, PASS spec. Prose leads the board's 67.47 by 3.1 points with the CI's lower bound above it. The 8-bit draft changes no draft (tok/step 2.406 in both, identical ids). Code remains the one category under the pack's drafter (-6 %).",
+  "REFUTED BY MEASUREMENT: a prompt-lexical code classifier is impossible on this corpus -- the 'code' prompts are specifications in prose ('Write a Go worker pool that ...'), so punctuation+indent catch 2 of 14 code prompts with 1-4 false positives across the other five kinds. The code signal stays on the generated window (bar 0.30 over the last 128 generated tokens), and the code cell's 81.8 against the pack's 87.0 is the price of code replies that open in prose, not a classifier defect. No arm was run: there was no classifier to test",
+  "CODE IS THE NAMED PRICE: the keyword signal misses its bar (best 11/14 code with 8/59 false positives against <=2; 'write' alone fires on 11/18 prose), and the trained drafter on code does not respond to depth (3/4/6 = 72.84/72.57/72.60 geomean against the pack's 81.7 on the same cell, 2.29-2.41 tokens a step against 2.89). So neither route clears, and the trade stands as recorded: prose 70.6 [68.3, 73.0] (the owner's column, board leader 67.47), ALL 75.63 [72.8, 78.6] second by 1.2, code 81.8 the price.",
+  "FINAL CLAIM (engine 073d410a = 856e3267 + d30e6cc2): pick + DRAFT_QUANT=8, boot-alternated two pairs. prose geomean 70.92 and 70.71 on the full runs (70.37/70.18 on the prose-cell runs), ALL 75.71 and 75.51 (medians 73.65/73.48), 2.602 tokens a 34.7 ms step, +6.54 % over the pack's drafter [+2.93, +10.27] p=0.00036, 73/73 prompts identical, PASS spec on this boot. The staged mma kernel is inside noise of the pre-mma merge (ALL 75.63 -> 75.61 mean, step 33.4 both): +0.13 ms on a 34 ms round is 0.4 %, below the 0.1-0.2 geomean boot spread",
+  "SERVED SURVIVAL (diagnostic, no lever taken): p1 0.687 / p2 0.602 / p3 0.640 against phase A's 0.710 / 0.697 / 0.731. Phase A at DEPTH 3 is 2.567 tokens a round, not 3.14 (3.355 is its depth-7 total), so the gap we serve is 0.202, not 0.73. p1 is at parity -- no anchor/mask defect -- and the p2/p3 deficit is what drafting on the drafter's own accepted prefix produces. Recorded as a model fact per the guardrail, not tuned around. EXCLUDED LEVERS (would move the number only by changing the reply): verify-width/near-tie caps, the certified head, survival-curve seeding (REXL3_DRAFT_SURVIVAL=1, measured a loss), and any classifier tuned against the 73 evaluation prompts."
+ ]
+}

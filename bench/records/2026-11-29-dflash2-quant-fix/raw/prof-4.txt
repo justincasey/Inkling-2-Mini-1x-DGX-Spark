@@ -1,0 +1,14 @@
+the proposal's kernels, draft at 4-bit (nsys -t cuda, the harness's 153 blocks; the target's own layers dominate the run)
+kernels 109229
+   7236 5177639.2 ms    715.5 us  grid [(32, 1, 1), (32, 4, 1)]  void fp4_gemm_kernel<
+   7182 1449395.6 ms    201.8 us  grid [(9, 1, 1), (18, 34, 1)]  void gateup_kernel<
+   2509  806875.5 ms    321.6 us  grid [(3, 4, 1), (8, 4, 1)]  void linear_kernel<
+   7182  731086.7 ms    101.8 us  grid [(18, 1, 1), (36, 34, 1)]  void down_kernel<
+   5472  547779.4 ms    100.1 us  grid [(3, 4, 1), (3, 5, 1)]  gemm_kernel
+   7600  284558.2 ms     37.4 us  grid [(1, 2, 1), (1, 3, 1)]  lin_wide2_kernel
+   5785  144936.4 ms     25.1 us  grid [(1, 5, 1), (1, 6, 1)]  rot_in_kernel
+   1764  139416.6 ms     79.0 us  grid [(18, 6, 1), (18, 6, 2)]  void moe_gemv_kernel<
+   1248   76357.7 ms     61.2 us  grid [(1, 8, 1), (1, 8, 6)]  void attn_kernel<
+   1199   75854.1 ms     63.3 us  grid [(1, 18, 1), (2, 18, 1)]  void combine_f32_kernel<
+   1248   70782.0 ms     56.7 us  grid [(1, 4, 4), (2, 4, 4)]  void bias_kernel<
+   1872   65775.4 ms     35.1 us  grid [(1, 1, 1), (2, 1, 1)]  void mix_raw_kernel<

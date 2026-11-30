@@ -1,0 +1,37 @@
+graph launches 34, windows 34, kept 34, kernels 110632
+window span us: median 26644.6  min 24795.5  max 28279.6
+void <unnamed>::moe_gemv_kernel<(int)8, (int)2, (int)4>(const __         9x6x32    69.0    104.86       8630.8      2.654         25
+void <unnamed>::moe_gemv_kernel<(int)8, (int)2, (int)4>(const __        18x1x32    42.0     86.35       3796.7      1.327         15
+void <unnamed>::moe_gemv_kernel<(int)10, (int)2, (int)4>(const _        18x1x32    36.0     62.35       2187.6      1.659         27
+void <unnamed>::moe_gemv_kernel<(int)10, (int)2, (int)4>(const _         9x6x32     9.0    122.66       1116.7      3.318         27
+void <unnamed>::moe_gemv_kernel<(int)10, (int)2, (int)4>(const _         9x6x27     3.0     81.79        245.8      3.318         41
+void <unnamed>::moe_gemv_kernel<(int)10, (int)2, (int)4>(const _         9x6x25     3.0     80.59        230.0      3.318         41
+void <unnamed>::moe_gemv_kernel<(int)8, (int)2, (int)4>(const __         9x6x28     6.0     37.12        223.0      2.654         72
+void <unnamed>::moe_gemv_kernel<(int)8, (int)2, (int)4>(const __        18x1x28     6.0     30.19        211.4      1.327         44
+void <unnamed>::moe_gemv_kernel<(int)10, (int)2, (int)4>(const _        18x1x12     6.0     34.90        191.4      1.659         48
+void <unnamed>::moe_gemv_kernel<(int)10, (int)2, (int)4>(const _        18x1x27     3.0     61.50        184.8      1.659         27
+void <unnamed>::moe_gemv_kernel<(int)10, (int)2, (int)4>(const _         18x1x5     4.0     45.07        184.8      1.659         37
+void <unnamed>::moe_gemv_kernel<(int)10, (int)2, (int)4>(const _         9x6x12     6.0     29.14        172.1      3.318        114
+void <unnamed>::moe_gemv_kernel<(int)10, (int)2, (int)4>(const _        18x1x25     3.0     57.50        171.6      1.659         29
+void <unnamed>::moe_gemv_kernel<(int)10, (int)2, (int)4>(const _          9x6x5     3.0     45.55        144.7      3.318         73
+void <unnamed>::moe_gemv_kernel<(int)8, (int)2, (int)4>(const __         9x6x17     3.0     45.52        139.1      2.654         58
+void <unnamed>::moe_gemv_kernel<(int)10, (int)2, (int)4>(const _        18x1x17     3.0     45.63        133.8      1.659         36
+void <unnamed>::moe_gemv_kernel<(int)10, (int)2, (int)4>(const _         9x6x14     3.0     41.62        124.9      3.318         80
+void <unnamed>::moe_gemv_kernel<(int)10, (int)2, (int)4>(const _         9x6x19     3.0     42.80        123.8      3.318         78
+void <unnamed>::moe_gemv_kernel<(int)10, (int)2, (int)4>(const _        18x1x19     3.0     42.02        120.5      1.659         39
+void <unnamed>::moe_gemv_kernel<(int)10, (int)2, (int)4>(const _        18x1x14     3.0     42.14        116.6      1.659         39
+void <unnamed>::moe_gemv_kernel<(int)8, (int)2, (int)4>(const __          9x6x7     3.0     25.98         70.1      2.654        102
+void <unnamed>::moe_gemv_kernel<(int)10, (int)2, (int)4>(const _         18x1x7     3.0     28.11         69.0      1.659         59
+void <unnamed>::moe_gemv_kernel<(int)10, (int)2, (int)4>(const _          9x6x4     3.0      9.18         65.3      3.318        361
+void <unnamed>::moe_gemv_kernel<(int)10, (int)2, (int)4>(const _         18x1x4     3.0      6.94         61.1      1.659        239
+void <unnamed>::moe_gemv_kernel<(int)8, (int)2, (int)4>(const __         9x6x15     3.0      7.62         55.6      2.654        349
+void <unnamed>::moe_gemv_kernel<(int)10, (int)2, (int)4>(const _        18x1x15     3.0      4.14         47.5      1.659        400
+void <unnamed>::moe_gemv_kernel<(int)10, (int)2, (int)4>(const _         18x1x2     1.0     42.50         41.1      1.659         39
+void <unnamed>::moe_gemv_kernel<(int)10, (int)2, (int)4>(const _         18x1x8     1.0     39.14         39.0      1.659         42
+void <unnamed>::moe_gemv_kernel<(int)8, (int)2, (int)4>(const __          9x6x8     1.0     38.21         38.9      2.654         69
+void <unnamed>::moe_gemv_kernel<(int)10, (int)2, (int)4>(const _          9x6x1     4.0      3.68         30.5      3.318        902
+void <unnamed>::moe_gemv_kernel<(int)8, (int)2, (int)4>(const __          9x6x2     1.0     27.87         28.3      2.654         95
+void <unnamed>::moe_gemv_kernel<(int)8, (int)2, (int)4>(const __          9x6x5     1.0     29.86         28.1      2.654         89
+void <unnamed>::moe_gemv_kernel<(int)10, (int)2, (int)4>(const _         18x1x1     6.0      1.34         23.6      1.659       1234
+void <unnamed>::moe_gemv_kernel<(int)8, (int)2, (int)4>(const __          9x6x1     2.0      2.85          6.9      2.654        932
+sum of all kernel us per window 42553.4

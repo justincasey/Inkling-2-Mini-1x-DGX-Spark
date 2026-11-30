@@ -1,0 +1,6 @@
+02:18:45 bench exactness against http://node-2:8000 (inkling-2-mini-1x-dgx-spark, window 262144); results in bench/runs/20261129T081845Z-exactness
+02:18:45 gate exact-record: python3 /Users/justin/recipes/Inkling-2-Mini-1x-DGX-Spark/bench/tools/exactness.py record /Users/justin/recipes/Inkling-2-Mini-1x-DGX-Spark/bench/runs/20261129T081845Z-exactness/exact-chunk4096.json --url http://node-2:8000 --model inkling-2-mini-1x-dgx-spark --label PREFILL_CHUNK=4096 SPEC=dspark PREFIX_CACHE=on VISION=on --max-tokens 128
+PASS exact-record
+02:18:59 gate exact-concurrent: python3 /Users/justin/recipes/Inkling-2-Mini-1x-DGX-Spark/bench/tools/exactness.py concurrent --url http://node-2:8000 --model inkling-2-mini-1x-dgx-spark --max-tokens 128
+PASS exact-concurrent
+bench exactness: pass run=bench/runs/20261129T081845Z-exactness

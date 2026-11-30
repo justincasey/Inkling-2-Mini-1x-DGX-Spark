@@ -1,0 +1,19 @@
+GPU SM clock capped at 2200 MHz on node-2
+== gb-cuda mul1_bands_decode_equals_prefill_mini_shape
+test mul1_bands_decode_equals_prefill_mini_shape ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 3.66s
+== gb-cuda band_split_equals_single_band_mini_shape
+test band_split_equals_single_band_mini_shape ... rows=33 hot=false: pairs per class [150, 79, 35]
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 1.45s
+GPU SM clock capped at 2200 MHz on node-2
+built /home/spark/inkling-2-mini-1x-dgx-spark/lab/rexl3-inkling2-loop-prefill3k/target/release/deps/score-d3795446291b3267
+GPU SM clock capped at 2200 MHz on node-2
+== gb-engine scored_prefill_rows_are_bounded_when_generation_competes_and_limit_resets
+test scored_prefill_rows_are_bounded_when_generation_competes_and_limit_resets ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s
+GPU SM clock capped at 2200 MHz on node-2
+built /home/spark/inkling-2-mini-1x-dgx-spark/lab/rexl3-inkling2-loop-prefill3k/target/release/deps/deadline-fd19f505e2bc8d51
+GPU SM clock capped at 2200 MHz on node-2
+== gb-engine an_in_flight_short_reply_finishes_inside_the_drain_grace_when_the_backend_limits_prefill_rows
+test an_in_flight_short_reply_finishes_inside_the_drain_grace_when_the_backend_limits_prefill_rows ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.42s

@@ -1,0 +1,75 @@
+LOOP_GRAPH_step_us mode graph ctx 3800 rows 1 steps 30 median 20468 mean 20580 min 19525
+graph launches 34, windows 34, kept 34, kernels 110632
+window span us: median 19147.5  min 19031.8  max 21853.9
+kernel (template args)                                                     grid  perwin median_us   sum_us/win  MB/launch       GB/s
+void <unnamed>::moe_gemv_kernel<(int)8, (int)2, (int)4, (int)64>         18x6x8    82.0     59.58       4953.3                      
+void <unnamed>::linear_kernel<(int)12, (int)2, (int)4, (int)1, (         24x4x1    96.0     25.63       2595.7                      
+void <unnamed>::down_combine_kernel<float, (bool)1>(const float          1x18x1   126.0     17.70       2489.3                      
+void <unnamed>::moe_gemv_kernel<(int)10, (int)2, (int)4, (int)64         36x1x8    61.0     43.17       2231.7                      
+void <unnamed>::moe_gemv_kernel<(int)8, (int)2, (int)4, (int)64>         36x1x8    48.0     47.04       2116.2                      
+void <unnamed>::linear_kernel<(int)12, (int)2, (int)4, (int)1, (          8x4x1    96.0     18.82       1889.9                      
+void <unnamed>::gateup_epilogue_kernel<(int)1>(const float *, co          8x3x1   126.0     13.79       1886.7                      
+void <unnamed>::linear_kernel<(int)12, (int)2, (int)8, (int)1, (       1571x1x1     1.0   1478.42       1487.3                      
+void <unnamed>::moe_gemv_kernel<(int)10, (int)2, (int)4, (int)64         18x6x8    27.0     45.71       1363.8                      
+void <unnamed>::linear_kernel<(int)12, (int)2, (int)4, (int)1, (         18x4x1    48.0     25.92       1264.5                      
+void <unnamed>::merge_kernel<(int)8, (int)3, (bool)0>(<unnamed>:         1x24x1    40.0     28.50       1150.6                      
+void <unnamed>::attn_kernel<(int)8, (int)3, (bool)0, (int)16, (b          1x8x6    40.0     28.35       1149.1                      
+void <unnamed>::lin_narrow_kernel<(int)1>(const __nv_bfloat16 *,        288x1x1   192.0      4.13       1012.7                      
+void <unnamed>::lin_narrow_kernel<(int)1>(const __nv_bfloat16 *,          8x1x1    96.0      8.48        800.1                      
+void <unnamed>::linear_kernel<(int)12, (int)2, (int)4, (int)1, (          3x4x1    48.0     12.03        611.1                      
+<unnamed>::select_kernel(const float *, const float *, int *, fl          1x1x1    48.0     11.68        569.8                      
+<unnamed>::own_remap_kernel(const int *, const int *, int *, flo          8x1x1   126.0      1.23        499.6                      
+void <unnamed>::attn_kernel<(int)8, (int)3, (bool)1, (int)16, (b          1x8x8     8.0     60.98        493.5                      
+<unnamed>::rot_in_kernel(const void *, int, const __half *, __ha          1x5x1   241.0      1.92        479.4                      
+<unnamed>::conv_kernel(<unnamed>::ConvArgs)                               1x3x1    96.0      4.64        473.5                      
+<unnamed>::rot_in_kernel(const void *, int, const int *, const _          8x5x2   126.0      2.46        473.4                      
+<unnamed>::rot_out_kernel(const float *, const __half *, const _          1x6x1    96.0      2.62        344.4                      
+void <unnamed>::lin_narrow_kernel<(int)1>(const __nv_bfloat16 *,         16x1x1    48.0      6.85        336.5                      
+<unnamed>::blend_kernel(const float *, const float *, const floa          1x1x1    96.0      2.85        287.9                      
+<unnamed>::pair_kernel(const float *, const float *, __nv_bfloat          1x1x1    96.0      2.98        277.3                      
+<unnamed>::rot_out_kernel(const float *, const __half *, const _          1x2x1    96.0      2.50        277.1                      
+<unnamed>::rot_out_kernel(const float *, const __half *, const _          1x1x1    48.0      6.40        276.1                      
+void <unnamed>::bias_kernel<(int)8, (int)3, (bool)0>(<unnamed>::          1x4x4    40.0      6.08        257.5                      
+<unnamed>::group_kernel(const int *, int *, int *, int *, int *,          1x1x1   126.0      1.92        251.3                      
+void <unnamed>::prologue_kernel<(int)8, (int)3, (bool)0>(<unname          1x2x1    40.0      6.27        249.9                      
+void <unnamed>::merge_kernel<(int)8, (int)3, (bool)1>(<unnamed>:         1x24x1     8.0     27.76        225.0                      
+void <unnamed>::mix_raw_kernel<(int)2, (int)4>(<unnamed>::MixRaw          1x1x1    24.0      7.68        191.8                      
+void <unnamed>::lin_narrow_kernel<(int)1>(const __nv_bfloat16 *,          3x1x1    48.0      3.55        182.6                      
+void <unnamed>::moe_gemv_kernel<(int)10, (int)2, (int)4, (int)64         36x1x5     4.0     35.30        126.3                      
+void <unnamed>::mix_raw_kernel<(int)3, (int)1>(<unnamed>::MixRaw          1x1x1    22.0      5.47        124.8                      
+void <unnamed>::mix_raw_kernel<(int)4, (int)1>(<unnamed>::MixRaw          1x1x1    20.0      5.66        115.3                      
+void <unnamed>::moe_gemv_kernel<(int)10, (int)2, (int)4, (int)64         18x6x5     3.0     34.27        100.7                      
+void <unnamed>::ring_write_kernel<(int)8>(<unnamed>::Args)                1x1x1    40.0      2.50        100.0                      
+<unnamed>::rot_out_kernel(const float *, const __half *, const _          1x5x1    48.0      1.70         85.9                      
+<unnamed>::split_merge_kernel(const float *, int, int, float *,           1x1x1     1.0     83.04         84.9                      
+void <unnamed>::mix_kernel<(int)4, (int)1>(<unnamed>::MixArgs)            1x1x1    11.0      6.85         79.9                      
+void <unnamed>::mix_kernel<(int)5, (int)1>(<unnamed>::MixArgs)            1x1x1    11.0      7.07         79.8                      
+void <unnamed>::combine_f32_kernel<(bool)1>(const float *, const         1x18x1    41.0      1.86         78.0                      
+void <unnamed>::bias_kernel<(int)8, (int)3, (bool)1>(<unnamed>::          1x4x4     8.0      8.93         74.7                      
+void <unnamed>::mix_kernel<(int)3, (int)1>(<unnamed>::MixArgs)            1x1x1    11.0      6.50         73.8                      
+<unnamed>::rot_in_kernel(const void *, int, const __half *, __ha          1x6x1    48.0      1.47         72.7                      
+void <unnamed>::mix_kernel<(int)2, (int)1>(<unnamed>::MixArgs)            1x1x1    11.0      6.18         69.2                      
+void <unnamed>::lin_narrow_kernel<(int)1>(const __nv_bfloat16 *,          4x1x1    16.0      3.81         63.9                      
+void <unnamed>::prologue_kernel<(int)8, (int)3, (bool)1>(<unname          1x2x1     8.0      8.29         62.2                      
+<unnamed>::split_local_kernel(const float *, int, int, int, floa         98x1x1     1.0     52.82         53.8                      
+void <unnamed>::moe_gemv_kernel<(int)10, (int)2, (int)4, (int)64         36x1x7     3.0      1.54         46.4                      
+void <unnamed>::moe_gemv_kernel<(int)8, (int)2, (int)4, (int)64>         18x6x7     3.0      6.40         38.1                      
+void <unnamed>::moe_gemv_kernel<(int)10, (int)2, (int)4, (int)64         18x6x4     3.0      4.11         31.0                      
+void <unnamed>::moe_gemv_kernel<(int)10, (int)2, (int)4, (int)64         36x1x4     3.0      3.15         26.9                      
+void <unnamed>::moe_gemv_kernel<(int)10, (int)2, (int)4, (int)64         36x1x2     1.0      4.48         23.9                      
+void <unnamed>::moe_gemv_kernel<(int)8, (int)2, (int)4, (int)64>         18x6x2     1.0      7.15         16.6                      
+void <unnamed>::moe_gemv_kernel<(int)8, (int)2, (int)4, (int)64>         18x6x5     1.0     10.59         16.0                      
+void <unnamed>::moe_gemv_kernel<(int)10, (int)2, (int)4, (int)64         18x6x1     4.0      2.16         16.0                      
+void <unnamed>::moe_gemv_kernel<(int)10, (int)2, (int)4, (int)64         36x1x1     6.0      1.58         15.9                      
+void <unnamed>::mix_raw_kernel<(int)4, (int)3>(<unnamed>::MixRaw          1x1x1     2.0      6.69         13.5                      
+void <unnamed>::mix_raw_kernel<(int)3, (int)3>(<unnamed>::MixRaw          1x1x1     2.0      6.34         13.2                      
+void <unnamed>::mix_raw_kernel<(int)2, (int)1>(<unnamed>::MixRaw          1x1x1     2.0      5.12         11.8                      
+void <unnamed>::mix_kernel<(int)4, (int)3>(<unnamed>::MixArgs)            1x1x1     1.0      9.95         11.3                      
+void <unnamed>::mix_kernel<(int)5, (int)3>(<unnamed>::MixArgs)            1x1x1     1.0     10.66         11.0                      
+void <unnamed>::mix_kernel<(int)3, (int)3>(<unnamed>::MixArgs)            1x1x1     1.0      9.18         10.1                      
+void <unnamed>::mix_kernel<(int)2, (int)3>(<unnamed>::MixArgs)            1x1x1     1.0      8.51          8.9                      
+<unnamed>::epilogue_kernel(float *, int, int, int, float, int, i        786x1x1     1.0      7.68          8.6                      
+void <unnamed>::moe_gemv_kernel<(int)8, (int)2, (int)4, (int)64>         18x6x1     2.0      3.62          7.6                      
+void <unnamed>::rmsnorm_k<(bool)0>(const unsigned short *, const          1x1x1     2.0      2.75          5.9                      
+<unnamed>::embed_vec_k(const unsigned short *, const int *, unsi          1x1x1     1.0      4.88          5.4                      
+sum of all kernel us per window 34932.1

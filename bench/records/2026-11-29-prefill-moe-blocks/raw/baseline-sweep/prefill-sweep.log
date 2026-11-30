@@ -1,0 +1,14 @@
+prefill 8k pass 0 (warm-up, discarded): 8192 tokens in 3.1879 s = 2569.7 tok/s; decode 63.096 tok/s (16 tokens)
+prefill 8k pass 1: 8192 tokens in 3.2508 s = 2520.0 tok/s; decode 61.522 tok/s (128 tokens)
+prefill 8k pass 2: 8192 tokens in 3.1768 s = 2578.7 tok/s; decode 112.749 tok/s (128 tokens)
+prefill 8k pass 3: 8192 tokens in 3.1784 s = 2577.4 tok/s; decode 86.774 tok/s (128 tokens)
+METRIC decode_after_8k_tok_s=86.774
+METRIC prefill_8k_tok_s=2577.4
+METRIC prefill_8k_ttft_s=3.1784
+prefill 32k pass 0 (warm-up, discarded): 32768 tokens in 13.7568 s = 2381.9 tok/s; decode 49.263 tok/s (16 tokens)
+prefill 32k pass 1: 32768 tokens in 13.7907 s = 2376.1 tok/s; decode 67.599 tok/s (128 tokens)
+prefill 32k pass 2: 32768 tokens in 13.7825 s = 2377.5 tok/s; decode 97.428 tok/s (128 tokens)
+prefill 32k pass 3: 32768 tokens in 13.7943 s = 2375.5 tok/s; decode 107.798 tok/s (128 tokens)
+METRIC decode_after_32k_tok_s=97.428
+METRIC prefill_32k_tok_s=2376.1
+METRIC prefill_32k_ttft_s=13.7907

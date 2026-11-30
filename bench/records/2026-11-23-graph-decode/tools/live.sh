@@ -2,7 +2,7 @@
 # live.sh LABEL MODE "ENV..." : start the installed engine, run the byte-exactness tools, stop.  MODE pin|ref
 set -u
 LABEL=$1; MODE=$2; XENV=$3
-cd $HOME/projects/inkling2-mini-k-graph
+cd /Users/justin/projects/inkling2-mini-k-graph
 OUT=/tmp/gl/live-$LABEL; mkdir -p $OUT
 export EXTRA_ENV="REXL3_ALLOW_UNGATED_COMPONENTS=1 $XENV"
 export INKLING2MINI_URL=http://node-2:8000

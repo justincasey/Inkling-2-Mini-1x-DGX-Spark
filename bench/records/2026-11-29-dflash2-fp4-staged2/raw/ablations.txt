@@ -1,0 +1,14 @@
+== cold, the final configuration, one build with the parts switched off (tools carry the final kernel; the ablations were made in
+   /tmp copies of it, the tree is untouched)
+full kernel                                              120.6 GB/s
+the decode replaced by a raw nibble store (load live)     152.6 GB/s   -> the decode is 21 %
+the decode's table + scale folded to a constant           278.8 GB/s   INVALID: the weight loads become dead and the compiler
+                                                                        drops them (the earlier record's same trap)
+the bare strided read, no smem/barrier/mma (72 blocks x 4 warps, 8 rows a warp, 64-B chunks)   288.0 GB/s
+the bare strided read at 48/144/288/576 blocks                 288.0 / 295.2 / 288.2 / 287.5 GB/s
+the bare strided read at 128-B chunks, 72 blocks               288.2 GB/s
+(the pattern's ceiling does not move with the chunk size or the block count: the kernel's 120 is the consume, not the pattern)
+
+== the earlier (float-decode) shape of the same kernel, for the record
+  full (float table x scale, 8 ops a byte)                124.2 GB/s
+  bxor-free raw store                                     152.6 GB/s

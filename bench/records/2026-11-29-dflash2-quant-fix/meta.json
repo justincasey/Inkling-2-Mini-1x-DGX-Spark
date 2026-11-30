@@ -1,0 +1,123 @@
+{
+ "name": "dflash2-quant-fix",
+ "date": "2026-11-29T03:15:00Z",
+ "gate": "dflash2-quant-fix",
+ "result": "pass",
+ "node": "node-2",
+ "recipe": {
+  "commit": "54a21ca3f1f05c1e3772f7d9033c732d279af4ed"
+ },
+ "pack": {
+  "repo": "vcruz305/Inkling-2-Mini-SAGE-REXL3-4.23bpw",
+  "revision": "44c78c9d229b43dd45e41506071b9f5f939bed44"
+ },
+ "engine": {
+  "commit": "5be42fb5f88ae7ab700a9a150f86140fd041e4b7",
+  "binary_sha256": "e666351c45b64def9299836450a419f3c7c9840ee9a96058827a0bbc8983ccfc",
+  "pinned_commit": "59d08a9c5e9f9d3ce96ed9d2353c68b70169cc1a",
+  "lab_build": true,
+  "upstream_base": null,
+  "branch": "dq8",
+  "base": "db812088",
+  "commits": [
+   "0712c6d8 the quantised weights packed from the loader's unfilled copy",
+   "1442de96 the taps index visits",
+   "19109d6f the plan's drafter subtraction",
+   "5be42fb5 the head cost table"
+  ],
+  "version": "0.1.1",
+  "cuda_arch": "sm_121"
+ },
+ "draft": {
+  "repo": "incoai/Inkling-2-Mini-DFlash2",
+  "revision": "4f9088ea66c21f2b99ed657d1941c306b03e84d2",
+  "dir": "/home/spark/models/Inkling-2-Mini-DFlash2",
+  "checkpoint_mb": 990.0
+ },
+ "metrics": {
+  "linear_cos_8bit": 0.999644,
+  "linear_cos_4bit": 0.992964,
+  "linear_cos_8bit_rows128": 0.999644,
+  "linear_cos_4bit_rows128": 0.992997,
+  "acceptance_p1_as_stored": 0.731,
+  "acceptance_p1_8bit": 0.7251,
+  "acceptance_p1_4bit": 0.7076,
+  "acceptance_p1_delta_8bit": -0.0059,
+  "acceptance_p1_delta_4bit": -0.0234,
+  "acceptance_p1_before": 0.0,
+  "proposal_us_as_stored": 5977,
+  "proposal_us_8bit": 4347,
+  "proposal_us_4bit": 34510,
+  "proposal_us_before_8bit": 4312,
+  "proposal_us_before_4bit": 7358,
+  "draft_mib_as_stored": 994.1,
+  "draft_mib_8bit": 633.8,
+  "draft_mib_4bit": 475.7,
+  "decode_acceptance_dflash2_q8": 0.5077,
+  "decode_tokens_per_round_dflash2_q8": 3.2405,
+  "decode_c1_tok_s_dflash2_q8": 89.734,
+  "decode_c4_tok_s_dflash2_q8": 125.499,
+  "decode_c8_tok_s_dflash2_q8": 140.52,
+  "mean4_dflash2_q8": 89.734,
+  "mean4_dspark_before": 91.438,
+  "round_d8_ms_8bit": 42.85,
+  "round_d8_ms_as_stored": 44.48,
+  "round_d8_ms_4bit": 73.01,
+  "fp4_gemm_us_a_launch": 715.5,
+  "fp8_gemm_us_a_launch": 42.4
+ },
+ "results": [
+  {
+   "what": "the isolated block-scaled linear against bf16, 8 and 4 bits, 8 and 128 rows",
+   "file": "raw/quantcheck-8.txt, raw/quantcheck-4.txt"
+  },
+  {
+   "what": "the whole draft wiring: acceptance per position, proposal cost, device bytes, 0/8/4 bits",
+   "file": "raw/wire-q0.txt, raw/wire-q8.txt, raw/wire-q4.txt"
+  },
+  {
+   "what": "the defect reproduced and the bisect (before the fix)",
+   "file": "raw/wire-q8-broken.txt"
+  },
+  {
+   "what": "the kernels of a proposal at 8 and 4 bits (nsys)",
+   "file": "raw/prof-q8.txt, raw/prof-q4.txt"
+  },
+  {
+   "what": "PASS pin and PASS spec with the 8-bit draft in the serving loop",
+   "file": "raw/decode-dflash2-q8.txt, raw/spec-dflash2-q8.txt"
+  }
+ ],
+ "tests": [
+  {
+   "bin": "cargo test --release -p gb-model --test inkling2_loop_dflash2",
+   "filter": "draft_quantised_linear_matches_bf16 (--ignored) at DFLASH2_ROWS 8 and 128, DFLASH2_QUANTKERNEL 8 and 4",
+   "passed": 4,
+   "failed": 0
+  },
+  {
+   "bin": "cargo test --release -p gb-model --test inkling2_loop_dflash2",
+   "filter": "dflash2_mini_acceptance (--ignored) DFLASH2_QUANT 0, 8 and 4",
+   "passed": 3,
+   "failed": 0
+  },
+  {
+   "bin": "cargo test --release -p gb-model --test inkling2_loop_dflash2",
+   "filter": "dflash2_mini_acceptance with DFLASH2_QUANT_ONLY (the bisect: fc, gate_proj, none)",
+   "passed": 3,
+   "failed": 0
+  },
+  {
+   "bin": "./inkling2mini.sh bench decode",
+   "filter": "pin, SPEC=dflash2 DRAFT_QUANT=8",
+   "passed": 1,
+   "failed": 0
+  },
+  {
+   "bin": "./inkling2mini.sh bench spec",
+   "filter": "spec, SPEC=dflash2 DRAFT_QUANT=8",
+   "passed": 1,
+   "failed": 0
+  }
+ ]
+}

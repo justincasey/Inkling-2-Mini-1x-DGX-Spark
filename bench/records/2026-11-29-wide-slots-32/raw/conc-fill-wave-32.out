@@ -1,0 +1,8 @@
+streams 32: span 56.25 s, 16384 tokens, 291.255 tok/s span, 408.394 steady, {'samples': 47, 'frac_active_full': 1.0, 'round_fill_ratio': 0.8962, 'active_min': 32.0, 'active_median': 32.0, 'busy_definition': 'active_sequences + prefilling_sequences', 'queue_max': 0.0, 'streams_per_round': 28.679}
+METRIC conc_streams=32
+METRIC conc_gate_ok=0
+METRIC conc_frac_active_full=1.0
+METRIC conc_active_min=32.0
+METRIC conc_streams_per_round=28.679
+METRIC conc_round_fill_ratio=0.8962
+conc_fill rc=2

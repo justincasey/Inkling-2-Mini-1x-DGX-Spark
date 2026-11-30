@@ -1,0 +1,9 @@
+extra05 engine: 559 tokens forward in 231s, argmax == engine at 507/512
+extra07 engine: 545 tokens forward in 238s, argmax == engine at 501/512
+extra10 engine: 593 tokens forward in 240s, argmax == engine at 508/512
+extra13 engine: 526 tokens forward in 217s, argmax == engine at 511/512
+extra22 engine: 547 tokens forward in 250s, argmax == engine at 511/512
+extra23 engine: 558 tokens forward in 241s, argmax == engine at 510/512
+extra24 engine: 556 tokens forward in 243s, argmax == engine at 508/512
+extra28 engine: 543 tokens forward in 222s, argmax == engine at 511/512
+extra29 engine: 541 tokens forward in 136s, argmax == engine at 510/512

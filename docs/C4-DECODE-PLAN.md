@@ -33,7 +33,7 @@ Two different workloads are both called "c=4" in the records; the lead's 111.4 i
 | c=8 (4 slots, two waves) | serial 103.708; drafted **125.888** | not run |
 
 There is no drafted bench.py c=4 record on the merged engine. The two drafted c=4 numbers (101.1 vs 111.4) agree at c=1 (per-kind rates
-within 7 %: prose 43.9 vs chat 47.0, code 120.1 vs 117.6, json 88.1 vs 85.0, structured 73.7 vs reasoning 72.7) and still differ by 10 % at c=4;
+within 7.1 %: prose 43.9 vs chat 47.0 is the largest gap, code 120.1 vs 117.6, json 88.1 vs 85.0, structured 73.7 vs reasoning 72.7) and still differ by 10 % at c=4;
 the records cannot say why (bench.py's run keeps no per-request raw; the learnt budget depends on the traffic before it, `spec-speed` README).
 Experiment E4 settles it in five minutes.
 
@@ -333,7 +333,7 @@ serial: rolling 99.8 tok/s (97 % of the span with all four active) | span metric
   optimum on the real cost: rolling 128.5 tok/s (94 % of the span with all four active) | span metric (one request each) 109.7 | steady 154.8
 
 Span 108-111 against steady 152-155 (section 1.2): the tail alone is 27-30 %. The rolling metric removes it (model 129.8 today). A-lane levers on the rolling
-number scale like the steady ones: x1.18 for A1-A5 = **152** (simulated rolling: 128.5 -> 152.3), x1.41 for the absolute bound = 183.
+number scale like the steady ones: x1.18 for A1-A5 = **152** (simulated rolling from the optimum's 128.5: 152.3), x1.41 for the absolute bound = 183 (129.8 x 1.408, the engine rule's rolling value; 181 from 128.5).
 
 ### 4.3 Ceiling per lever (steady state unless noted; bound = the lever's maximum, estimate = what a plausible engineering result gives)
 
@@ -452,8 +452,8 @@ context, the longest correct prefix accepted plus the bonus token. The target's 
 
 The copy drafter alone is far below the block drafter on every kind (1.00-1.74 tokens a round against 1.97-5.74) and has a proposal in 0-15 % of the rounds at match length 8
 (27 % of json rounds at 4). A hybrid bound that picks the better chain with an oracle (independence assumed; selection needs a predictor, so real gain is smaller) is x1.00 (prose), x1.00 (code), x1.06
-(structured), x1.08-1.14 (json). On the specbench-like mix it is at most x1.05, probably x1.01-1.03, so it is the last item on the list. (Prompts of 521 and 2,030 tokens, `spec-exact`: copy 1.88 and 1.51 tokens a round on 128 replies,
-19 % and 11 % of the rounds with a proposal: useful for summarisation-like traffic, not for the bench's.)
+(structured), x1.08-1.14 (json). On the specbench-like mix it is at most x1.05, probably x1.01-1.03, so it is the last item on the list. (Prompts of 521 and 2,030 tokens, the 128-token replies of `spec-exact`: the table above gives copy 1.88 and 1.51 tokens a round offline,
+a proposal in 19 % and 11 % of the rounds; the live `SPEC=copy` run of that record (`raw/spec-copy.out`) took 1.80 and 1.45 (71 and 88 rounds, 85 % and 80 % of the drafted tokens accepted): useful for summarisation-like traffic, not for the bench's.)
 
 ### 5.4 Tree / multi-candidate and a bigger batch
 

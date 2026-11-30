@@ -1,0 +1,14 @@
+test mini_linear_pair_equals_two_launches ... k 64 n 2304 rows 1: pair == two launches
+k 64 n 2304 rows 8: pair == two launches
+k 64 n 2304 rows 16: pair == two launches
+k 64 n 2304 rows 64: pair == two launches
+k 9216 n 64 rows 16: pair == two launches
+k 2304 n 2304 rows 8: pair == two launches
+k 4608 n 4608 rows 64: pair == two launches
+test mini_loop_controller_glue_fusions_are_byte_exact ... 1 rows: the fused chain == the five launches
+8 rows: the fused chain == the five launches
+64 rows: the fused chain == the five launches
+test mini_loop_controller_stages_equal_the_float64_reference_and_rows_are_invariant ... ok
+test mini_loop_controllers_equal_the_oracle_on_the_real_weights ... l6_attn: blend vs oracle 3.90e-7 of rms, normed output 0 bf16 steps beyond the floor, 0.000% differ
+48 controllers (layers 6-17 x q, k, v, mlp): 4 with a bf16 flip against the oracle; blend vs oracle worst 1.05e-3 of rms; normed output worst 0.6736889491453928 bf16 steps beyond the floor, 1.888% of elements differ at most
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 33 filtered out; finished in 1.61s

@@ -1,0 +1,6 @@
+METRIC decode_after_8k_tok_s=86.774
+METRIC prefill_8k_tok_s=2577.4
+METRIC prefill_8k_ttft_s=3.1784
+METRIC decode_after_32k_tok_s=97.428
+METRIC prefill_32k_tok_s=2376.1
+METRIC prefill_32k_ttft_s=13.7907

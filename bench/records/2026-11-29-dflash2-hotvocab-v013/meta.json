@@ -1,0 +1,49 @@
+{
+ "name": "dflash2-hotvocab-v013",
+ "date": "2026-11-29",
+ "result": "negative (not shipped)",
+ "what": "the 144K-column hot list (147,456 of 201,024), rebased onto v0.1.3 (branch hotvac-v013, engine 9f0c6593) and measured on the 73-prompt claiming harness",
+ "list": {
+  "columns": 147456,
+  "of": 201024,
+  "ranges": 166,
+  "coverage": ">=95% per language (held-out)",
+  "boot": "rexl3 event=draft_vocab columns=147456/201024 added_mib=251"
+ },
+ "gates": {
+  "spec": "pass (drafted == serial)"
+ },
+ "measurement": {
+  "with_list": {
+   "ALL": 75.96,
+   "by_category": {
+    "prose": 71.12,
+    "code": 82.09,
+    "structured": 78.7,
+    "longctx": 78.33,
+    "multilingual": 59.66,
+    "agentic": 84.85
+   },
+   "step_ms": 34.39,
+   "tokens_per_step": 2.55,
+   "median_tok_s": 73.39
+  },
+  "without_list": {
+   "ALL": 76.33,
+   "by_category": {
+    "prose": 71.08,
+    "code": 82.54,
+    "structured": 78.85,
+    "longctx": 79.49,
+    "multilingual": 59.65,
+    "agentic": 85.81
+   },
+   "step_ms": 34.59,
+   "tokens_per_step": 2.602,
+   "median_tok_s": 74.46
+  },
+  "delta_pct": -0.48,
+  "why": "the ~0.4 ms the smaller head saves is erased by 0.05 fewer tokens a step: 2.550 against 2.602"
+ },
+ "note": "the list's own arm (64K) on the earlier engine was also a loss (ALL 70.01 against 70.22 in the dflash2-hotvocab-list record); at 144K the coverage gate passes and the exactness gates pass, but the tokens a step still fall. The full head stays: no default change."
+}

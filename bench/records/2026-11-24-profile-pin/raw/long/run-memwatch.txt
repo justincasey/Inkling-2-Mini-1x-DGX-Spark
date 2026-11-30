@@ -1,0 +1,1 @@
+memwatch guard=running window=20261124T011749Z-8179 window_min_mib=35453 window_min_at=2026-11-24T01:51:10Z loading_min_mib=36895 ready_min_mib=35453 min_mib=35453 min_at=2026-11-24T01:51:10Z now_mib=35594 updated=2026-11-24T01:51:33Z

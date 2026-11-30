@@ -1,0 +1,48 @@
+WARNING: CPU IP/backtrace sampling not supported, disabling.
+Try the 'nsys status --environment' command to learn more.
+
+WARNING: CPU context switch tracing not supported, disabling.
+Try the 'nsys status --environment' command to learn more.
+
+
+running 1 test
+test prefill_curve ... rexl3 event=mem_stage stage=weights_embedding cuda_free_mib=108459 took_mib=0.0 mem_available_mib=118116
+rexl3 event=mem_stage stage=weights_layer_4 cuda_free_mib=107498 took_mib=960.8 mem_available_mib=116247
+rexl3 event=inkling2_loop_load layers=4 gib=2.85 s=2.0
+rexl3 event=mem_stage stage=weights_layer_8 cuda_free_mib=105379 took_mib=2118.4 mem_available_mib=114131
+rexl3 event=inkling2_loop_load layers=8 gib=4.86 s=2.9
+rexl3 event=mem_stage stage=weights_layer_12 cuda_free_mib=103138 took_mib=2241.3 mem_available_mib=111890
+rexl3 event=inkling2_loop_load layers=12 gib=6.98 s=3.9
+rexl3 event=mem_stage stage=weights_layer_16 cuda_free_mib=100881 took_mib=2257.2 mem_available_mib=109610
+rexl3 event=inkling2_loop_load layers=16 gib=9.10 s=5.0
+rexl3 event=mem_stage stage=weights_layer_20 cuda_free_mib=98783 took_mib=2097.8 mem_available_mib=107512
+rexl3 event=inkling2_loop_load layers=20 gib=11.24 s=6.0
+rexl3 event=mem_stage stage=weights_layer_24 cuda_free_mib=96682 took_mib=2101.3 mem_available_mib=105412
+rexl3 event=inkling2_loop_load layers=24 gib=13.23 s=6.9
+rexl3 event=mem_stage stage=rank_start cuda_free_mib=96345 took_mib=336.5 mem_available_mib=105078
+rexl3 event=mem_stage stage=visit_state_kv_pool_rings cuda_free_mib=95633 took_mib=712.3 mem_available_mib=104365
+rexl3 event=mem_stage stage=slot_state_conv_tables cuda_free_mib=95628 took_mib=4.4 mem_available_mib=104361
+rexl3 event=mem_stage stage=lane_scratch cuda_free_mib=95461 took_mib=167.6 mem_available_mib=104193
+rexl3 event=mem_stage stage=step_buffers cuda_free_mib=94884 took_mib=576.7 mem_available_mib=103617
+rexl3 event=mem_stage stage=attention_and_controller_scratch cuda_free_mib=94530 took_mib=354.3 mem_available_mib=103262
+rexl3 event=mem_stage stage=moe_scratch_decode_prefill_owned cuda_free_mib=93834 took_mib=695.6 mem_available_mib=102567
+rexl3 event=mem_stage stage=rank_ready cuda_free_mib=93832 took_mib=1.8 mem_available_mib=102565
+PF_CHUNK rep=0 first=0 rows=4096 ms=1537.10
+PF_CHUNK rep=0 first=4096 rows=4096 ms=1586.48
+PF_CHUNK rep=0 first=8192 rows=4096 ms=1639.34
+PF_CHUNK rep=0 first=12288 rows=4096 ms=1693.49
+PF_CHUNK rep=0 first=16384 rows=4096 ms=1727.91
+PF_CHUNK rep=0 first=20480 rows=4096 ms=1769.02
+PF_CHUNK rep=0 first=24576 rows=4096 ms=1822.65
+PF_CHUNK rep=0 first=28672 rows=4096 ms=1872.18
+PF_TOTAL rep=0 tokens=32768 chunk=4096 s=13.650 tok_s=2400.6
+PF_DIGEST=cd885cc4f1723f693a13a89494fd3d97f6d9849287a2c8418f00ee34e9dc1ec9
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 24.94s
+
+Collecting data...
+Generating '/tmp/nsys-report-88f5.qdstrm'
+[1/1] [0%                          ] base32k.nsys-rep[1/1] [0%                          ] base32k.nsys-rep[1/1] [==18%                       ] base32k.nsys-rep[1/1] [14%                         ] base32k.nsys-rep[1/1] [=15%                        ] base32k.nsys-rep[1/1] [=16%                        ] base32k.nsys-rep[1/1] [13%                         ] base32k.nsys-rep[1/1] [14%                         ] base32k.nsys-rep[1/1] [12%                         ] base32k.nsys-rep[1/1] [===22%                      ] base32k.nsys-rep[1/1] [======33%                   ] base32k.nsys-rep[1/1] [=========44%                ] base32k.nsys-rep[1/1] [============54%             ] base32k.nsys-rep[1/1] [===============65%          ] base32k.nsys-rep[1/1] [==================76%       ] base32k.nsys-rep[1/1] [==================77%       ] base32k.nsys-rep[1/1] [========================100%] base32k.nsys-rep[1/1] [========================100%] base32k.nsys-rep
+Generated:
+	/home/spark/inkling-2-mini-1x-dgx-spark/lab/rexl3-inkling2-loop-prefill3k/prof/base32k.nsys-rep

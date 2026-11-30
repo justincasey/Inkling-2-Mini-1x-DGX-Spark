@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: Apache-2.0
-# autoresearch.sh: the bring-up ladder of Inkling-2-Mini-1x-DGX-Spark. Segment 8: control machine plus recorded node gates.
+# autoresearch.sh: the bring-up ladder of Inkling-2-Mini-1x-DGX-Spark. Segment 10: control machine plus recorded node gates.
 #
 # What it measures
 #   How many rungs of the bring-up ladder stand. A rung is one real command whose own output decides it (a test count, a
@@ -20,6 +20,19 @@
 #   `decode_c4_rolling_tok_s` that `bench rolling` measures: bench.py's span number has a tail artifact) and its measured
 #   baseline (c4-baseline). The remaining node rungs (pin, long context, quality baselines) and the speed score `target_score`
 #   open the next segments (plan Phases 6 and 7).
+#   Segment 9 hardens the evidence and adds the records written after the close; it changes no rung that decides a speed target. The record
+#   checker gained --max-metric and --equal-metric (a failure counter is at most 0, "x of y identical" is all of them) and fails closed on a
+#   NaN. Four rungs whose lines here already stated a rule the code did not enforce now enforce it (oracle-fixtures, oracle-gap, drafted-exact,
+#   api-test): the floors come from each rung's own design (the four prompts, the 1,024-token window, the five solo and four concurrent
+#   pairs, the 17 api checks), not from the numbers the records show. Five rungs cover records at the pinned engine that exist since the close:
+#   engine-gpu-tests, engine-gpu-tests-fixtures, sampled-decode, profile-pin, loop-oracle. The secondary metric decode_c4_rolling_tok_s now
+#   reads the final speed-c4 record (142.3) instead of the first c4-baseline measurement (131.5). The ladder has 60 rungs: bringup_gates of
+#   this segment is not comparable with segment 8's 52 of 55.
+#   Segment 10 ties each speed target to its exactness rung. A stretch rung used to ask only that the newest paired record (spec, exact-prefill)
+#   say `pass` on the same engine commit (--same-engine). With the speed metrics lifted over their thresholds and the paired spec record degraded,
+#   speed-decode-100 and speed-c4-200 still stood beside a failing drafted-exact. Now a stretch rung also needs its exactness rung (drafted-exact,
+#   exact-prefill) to stand on that rung's own conditions. No threshold, no rung and no record changed: still 60 rungs and 57 standing, so this
+#   segment is comparable with segment 9.
 #
 # Usage    ./autoresearch.sh                        the whole ladder
 #          RECIPE_ROOT=<worktree> ENGINE_SRC=<engine worktree> ./autoresearch.sh    a lane's tree, before it is merged
@@ -48,7 +61,7 @@
 #   record-checker       tests/test_records.py: ends `test_records: N passed, 0 failed`, N >= 5 (the rule every node rung relies on)
 #   roofline             record, gate roofline: measured read_gbs_mean3 and bf16_tflops_8192_mean3 (no engine)
 #   engine-build         record, gate engine-build: the integration head built and host-tested on a node, >= 60 tests
-#   oracle-fixtures      record, gate oracle-fixtures: fixtures of the real pack, fixtures >= 4 (no engine)
+#   oracle-fixtures      record, gate oracle-fixtures: fixtures of the real pack, fixtures >= 4 (four prompts: 25, 26, 35 and 1,119 tokens), enforced (no engine)
 #   kernels-moe          record, gate kernels-moe: >= 6 GPU tests pass, on an engine commit in the head
 #   kernels-attn         record, gate kernels-attn: >= 8 GPU tests pass, on an engine commit in the head
 #   kernels-dense        record, gate kernels-dense: >= 10 GPU tests pass, on an engine commit in the head
@@ -59,7 +72,7 @@
 #   kernels-draft        record, gate kernels-draft: >= 6 GPU tests pass (the block drafter's kernels)
 #   kernels-vision       record, gate kernels-vision: >= 6 GPU tests pass (the vision tower)
 #   vision-smoke         record, gate vision-smoke: images served through the engine, >= 8 checks
-#   api-test             record, gate api-test: probe and the 17 api_conformance checks pass, >= 15
+#   api-test             record, gate api-test: probe and the 17 api_conformance checks pass, >= 15 tests, api_checks_passed >= 17, api_checks_failed 0
 #   exact-basic          record, gate exact-basic: concurrent == solo, chunk width, boot to boot, >= 4 checks
 #   needle               record, gate needle: the code found at 10% and 50% depth at the profile's window, >= 2
 #   greedy-oracle        record, gate greedy-oracle: the engine's greedy tokens equal the oracle's on a real-pack fixture, 16 tokens
@@ -69,27 +82,38 @@
 #   exact-graph          record, gate exact-graph: graph replay and every later speed change leave the output bytes of the start engine
 #   speed-graph          record, gate speed-graph: serial decode with CUDA graphs, c=1 at least 45 tok/s (the first boot measured 37.2)
 #   oracle-cacheddiff    record, gate oracle-cacheddiff: the oracle's cached decode equals its full recompute within the fp32 ulp bound
-#   oracle-gap           record, gate oracle-gap: the engine against the real-pack fixtures (planes, argmax, 64 greedy tokens), >= 8 checks
+#   oracle-gap           record, gate oracle-gap: the engine against the real-pack fixtures (planes, argmax, 64 greedy tokens), >= 8 checks; 4 prompts, one past the
+#                        1,024-token window (long_prompt_tokens >= 1025), greedy_tokens_equal == greedy_tokens_total >= 64
 #   row-probe            record, gate row-probe: per-row teacher forcing and the unembed alone explain the 3 argmax differences, >= 4
 #   memory-plan          record, gate memory-plan: the plan predicts MemAvailable at ready within 1 GiB at bootstrap, long, max, >= 4
 #   expert-arena         record, gate expert-arena: experts carved from an arena, no byte moved, about 6 GiB returned, >= 4
 #   speed-prefill        record, gate speed-prefill: cold prefill at 32K, at least 2,120 tok/s (the proposed target)
 #   exact-prefill        record, gate exact-prefill: the prefill change leaves every output byte, >= 8 checks
-#   drafted-exact        record, gate spec: drafted == serial at greedy (gates.py spec, 65 edge cases, taps equal the oracle's), >= 8
+#   drafted-exact        record, gate spec: drafted == serial at greedy (gates.py spec: five prompts solo and four of them at once = 9 pairs, all equal; the serial
+#                        replies drafted 0 tokens and the drafted ones drafted some), >= 8
 #   drafted-images       record, gate spec-images: the same with images and the prefix cache on, >= 8
 #   drafted-cache        record, gate spec-cache: the cache carries the drafter's state, restored == uncached, >= 4
 #   speed-drafted        record, gate spec-final: the shipped drafter default on the merged engine, code at least 1.5x serial
 #   markov-variants      record, gate markov-variants: UNKNOWN-17 decided by measurement (fold kept), >= 4
-#   speed-prefill-3k     record, gate speed-prefill: prefill_32k_tok_s >= 3000 (cold, 32K, shipping defaults) AND the newest
-#                        exact-prefill record passes on the same engine commit (byte-exact A lane)
+#   speed-prefill-3k     record, gate speed-prefill: prefill_32k_tok_s >= 3000 (cold, 32K, shipping defaults) AND the exact-prefill rung stands AND the
+#                        newest exact-prefill record is on the same engine commit (byte-exact A lane)
 #   speed-decode-100     record, gate speed-decode: decode_mean4_tok_s >= 100 (bench.py decode, mean of its four kinds, c=1,
-#                        shipping defaults with the drafter) AND the newest spec record (drafted == serial) passes on the same
-#                        engine commit
+#                        shipping defaults with the drafter) AND the drafted-exact rung stands AND the newest spec record (drafted == serial)
+#                        is on the same engine commit
 #   c4-baseline          record, gate speed-c4-baseline: the sustained c=4 aggregate (drafted and serial) measured on the merged engine,
 #                        with its metric decode_c4_rolling_tok_s (131.5 drafted at the first measurement), >= 20 checks
-#   speed-c4-200         record, gate speed-c4: decode_c4_rolling_tok_s >= 200 (4 workers closed loop, shipping defaults) AND the newest
-#                        spec record passes on the same engine commit (byte-exact A lane); C4Plan: not reachable on the bench's mix
-#                        byte-exactly (byte roofline 196 at today's acceptance), the open rung is the owner's target
+#   speed-c4-200         record, gate speed-c4: decode_c4_rolling_tok_s >= 200 (4 workers closed loop, shipping defaults) AND the drafted-exact
+#                        rung stands AND the newest spec record is on the same engine commit (byte-exact A lane); C4Plan: not reachable on the
+#                        bench's mix byte-exactly (byte roofline 196 at today's acceptance), the open rung is the owner's target
+#   engine-gpu-tests     record, gate engine-gpu-tests: the Mini's nine GPU test binaries ran on an engine commit in the head, binaries >= 9, tests_failed 0
+#   engine-gpu-tests-fixtures
+#                        record, gate engine-gpu-tests-fixtures: the eight tests that print "not run" without their oracle fixtures ran with them, 8 passed, still_not_run 0
+#   sampled-decode       record, gate sampled-decode: drafter on == off at temperature 0 and at 1.0 (32 pairs each: 16 prompts x effort low and high), the sampled raw-text
+#                        pairs equal, the c=4 replies equal their c=1 replies (16 each, drafted and serial)
+#   profile-pin          record, gate profile-pin: bootstrap, long and max boot at the pinned engine with the shipping defaults; 23 checks (boot, bench, smoke, the needle
+#                        at the window, the concurrent needles, stop); guard minimum >= 8,192 MiB (the engine's 8 GiB floor) in each; boot_s of each
+#   loop-oracle          record, gate loop-oracle: the exact-arithmetic oracle teacher-forced over all 19 replies of the loop probe (17 looping, 2 control) in two modes,
+#                        38 tables of 512 positions; the verdict is read from the data, the rung needs the measurement complete
 # Engine host tests build with REXL3_NO_CUDA=1 (the stub build: kernels skip) and need two empty Nemotron fixture
 # placeholders, which this script creates (git-excluded; docs/CLEANUP.md).
 
@@ -345,7 +369,7 @@ r_record() (
 )
 r_roofline() { r_record roofline --metric read_gbs_mean3 --metric bf16_tflops_8192_mean3; }
 r_engine_build() { r_record engine-build --need-engine --min-tests 60; }
-r_oracle_fixtures() { r_record oracle-fixtures --metric fixtures; }
+r_oracle_fixtures() { r_record oracle-fixtures --metric fixtures --min-metric fixtures=4; }
 r_kernels_moe() { r_record kernels-moe --need-engine --min-tests 6; }
 r_kernels_attn() { r_record kernels-attn --need-engine --min-tests 8; }
 r_kernels_dense() { r_record kernels-dense --need-engine --min-tests 10; }
@@ -355,7 +379,7 @@ r_smoke() { r_record smoke --need-engine --min-tests 4; }
 r_kernels_draft() { r_record kernels-draft --need-engine --min-tests 6; }
 r_kernels_vision() { r_record kernels-vision --need-engine --min-tests 6; }
 r_vision_smoke() { r_record vision-smoke --need-engine --min-tests 8; }
-r_api_test() { r_record api-test --need-engine --min-tests 15; }
+r_api_test() { r_record api-test --need-engine --min-tests 15 --min-metric api_checks_passed=17 --max-metric api_checks_failed=0; }
 r_exact_basic() { r_record exact-basic --need-engine --min-tests 4; }
 r_needle() { r_record needle --need-engine --min-tests 2; }
 r_greedy_oracle() { r_record greedy-oracle --need-engine --min-tests 8 --min-metric tokens_equal=16; }
@@ -365,21 +389,49 @@ r_cache_images() { r_record cache-images --need-engine --min-tests 8; }
 r_exact_graph() { r_record exact-graph --need-engine --min-tests 10; }
 r_speed_graph() { r_record speed-graph --need-engine --metric decode_c1_short_tok_s --min-metric decode_c1_short_tok_s=45; }
 r_oracle_cacheddiff() { r_record oracle-cacheddiff --min-tests 2; }
-r_oracle_gap() { r_record oracle-gap --need-engine --min-tests 8; }
+r_oracle_gap() {
+  r_record oracle-gap --need-engine --min-tests 8 --min-metric prompts_compared=4 --min-metric long_prompt_tokens=1025 \
+    --min-metric greedy_tokens_total=64 --equal-metric greedy_tokens_equal=greedy_tokens_total
+}
 r_row_probe() { r_record row-probe --min-tests 4; }
 r_memory_plan() { r_record memory-plan --need-engine --min-tests 4; }
 r_expert_arena() { r_record expert-arena --need-engine --min-tests 4; }
 r_speed_prefill() { r_record speed-prefill --need-engine --metric prefill_32k_tok_s --min-metric prefill_32k_tok_s=2120; }
 r_exact_prefill() { r_record exact-prefill --need-engine --min-tests 8; }
-r_drafted_exact() { r_record spec --need-engine --min-tests 8; }
+r_drafted_exact() {
+  r_record spec --need-engine --min-tests 8 --min-metric spec_pairs=9 --equal-metric spec_pairs_equal=spec_pairs \
+    --max-metric serial_drafted=0 --min-metric drafted_drafted=1
+}
 r_drafted_images() { r_record spec-images --need-engine --min-tests 8; }
 r_drafted_cache() { r_record spec-cache --need-engine --min-tests 4; }
 r_speed_drafted() { r_record spec-final --need-engine --metric speedup_code --min-metric speedup_code=1.5; }
 r_markov_variants() { r_record markov-variants --need-engine --min-tests 4; }
-r_speed_prefill_3k() { r_record speed-prefill --need-engine --min-tests 1 --metric prefill_32k_tok_s --min-metric prefill_32k_tok_s=3000 --same-engine exact-prefill; }
-r_speed_decode_100() { r_record speed-decode --need-engine --min-tests 1 --metric decode_mean4_tok_s --min-metric decode_mean4_tok_s=100 --same-engine spec; }
+# r_with_exactness EXACTNESS_FUNCTION GATE ARGS...: a stretch rung. Its exactness rung must stand on its own conditions (not only `pass` in the paired
+# record), and r_record checks the speed record itself, whose --same-engine ties it to the exactness record's engine commit.
+r_with_exactness() {
+  local exact=$1; shift
+  "$exact" > /dev/null 2>&1 || { echo "its exactness rung does not stand: $(printf '%s' "${exact#r_}" | tr '_' '-')"; return 1; }
+  r_record "$@"
+}
+r_speed_prefill_3k() { r_with_exactness r_exact_prefill speed-prefill --need-engine --min-tests 1 --metric prefill_32k_tok_s --min-metric prefill_32k_tok_s=3000 --same-engine exact-prefill; }
+r_speed_decode_100() { r_with_exactness r_drafted_exact speed-decode --need-engine --min-tests 1 --metric decode_mean4_tok_s --min-metric decode_mean4_tok_s=100 --same-engine spec; }
 r_c4_baseline() { r_record speed-c4-baseline --need-engine --min-tests 20 --metric decode_c4_rolling_tok_s; }
-r_speed_c4_200() { r_record speed-c4 --need-engine --min-tests 1 --metric decode_c4_rolling_tok_s --min-metric decode_c4_rolling_tok_s=200 --same-engine spec; }
+r_speed_c4_200() { r_with_exactness r_drafted_exact speed-c4 --need-engine --min-tests 1 --metric decode_c4_rolling_tok_s --min-metric decode_c4_rolling_tok_s=200 --same-engine spec; }
+r_engine_gpu_tests() { r_record engine-gpu-tests --need-engine --min-tests 1 --min-metric binaries=9 --max-metric tests_failed=0; }
+r_engine_gpu_tests_fixtures() {
+  r_record engine-gpu-tests-fixtures --need-engine --min-tests 8 --min-metric tests_passed=8 --max-metric tests_failed=0 --max-metric still_not_run=0
+}
+r_sampled_decode() {
+  r_record sampled-decode --need-engine --min-tests 1 --min-metric ab_pairs_t0=32 --min-metric ab_pairs_t1=32 \
+    --equal-metric ab_identical_t0=ab_pairs_t0 --equal-metric ab_identical_t1=ab_pairs_t1 \
+    --equal-metric sampled_loop_text_identical_ab=sampled_loop_text_pairs_ab \
+    --min-metric dspark_c4_equals_c1=16 --min-metric serial_c4_equals_c1=16
+}
+r_profile_pin() {
+  r_record profile-pin --need-engine --min-tests 23 --metric bootstrap_boot_s --metric long_boot_s --metric max_boot_s \
+    --min-metric bootstrap_guard_window_min_mib=8192 --min-metric long_guard_window_min_mib=8192 --min-metric max_guard_window_min_mib=8192
+}
+r_loop_oracle() { r_record loop-oracle --need-engine --min-tests 38 --min-metric replies=19 --min-metric tables=38 --min-metric positions_total=19456; }
 
 r_record_checker() (
   cd "$RECIPE" || exit 1
@@ -410,8 +462,9 @@ emit_metrics() {
     v=$(awk -v k="$k" '$1 == k {v = $2} END {print v + 0}' "$OUT/counts.txt")
     printf 'METRIC %s=%s\n' "$k" "$v"
   done
-  # the best numbers on record, for watching the stretch targets move (they are not the rungs: the rungs also need the exactness pairing)
-  for k in "speed-prefill prefill_32k_tok_s" "speed-decode decode_mean4_tok_s" "speed-graph decode_c1_4k_tok_s" "speed-c4-baseline decode_c4_rolling_tok_s"; do
+  # the newest numbers on record, for watching the stretch targets move (they are not the rungs: the rungs also need the exactness pairing);
+  # the c=4 figure is the final run's speed-c4 record, not the first c4-baseline measurement (131.5)
+  for k in "speed-prefill prefill_32k_tok_s" "speed-decode decode_mean4_tok_s" "speed-graph decode_c1_4k_tok_s" "speed-c4 decode_c4_rolling_tok_s"; do
     set -- $k
     v=$(python3 "$RECIPE/scripts/check_record.py" "$1" --root "$RECIPE" --show-metric "$2" 2> /dev/null) && printf 'METRIC %s=%s\n' "$2" "$v"
   done
@@ -490,6 +543,11 @@ run_all() {
   run_rung speed-decode-100 r_speed_decode_100
   run_rung c4-baseline r_c4_baseline
   run_rung speed-c4-200 r_speed_c4_200
+  run_rung engine-gpu-tests r_engine_gpu_tests
+  run_rung engine-gpu-tests-fixtures r_engine_gpu_tests_fixtures
+  run_rung sampled-decode r_sampled_decode
+  run_rung profile-pin r_profile_pin
+  run_rung loop-oracle r_loop_oracle
 
   emit_metrics
   prune_logs

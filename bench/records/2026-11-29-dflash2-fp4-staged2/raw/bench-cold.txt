@@ -1,0 +1,23 @@
+$ nvcc -arch=sm_121 -O3 -std=c++17 --fmad=false -I. cold.cu -o cold && ./cold
+(8 distinct copies of each shape: every pass reads 208 MB from DRAM; each launch timed with events; gb_fp4_linear, i.e. the landed arm)
+
+staged m16n8k16 (4 warps, 128-k block, 3 prefetched):
+n  6912 k  2304:     60.7 us   139.3 GB/s cold
+n  2304 k  6912:     73.3 us   115.4 GB/s cold
+n  4096 k  2304:     36.6 us   137.1 GB/s cold
+n  2304 k  4096:     43.2 us   116.0 GB/s cold
+n  1024 k  2304:     23.3 us    53.9 GB/s cold
+n  2304 k  9216:     91.2 us   123.6 GB/s cold
+landed total one of each:   328.3 us   120.3 GB/s cold (x6 = per proposal 1969.7 us)
+
+scalar fp4_gemm_sk_kernel (the same harness, x_dtype 1):
+n  6912 k  2304:     82.7 us   102.3 GB/s cold
+n  2304 k  6912:     68.2 us   124.0 GB/s cold
+n  4096 k  2304:     52.4 us    95.6 GB/s cold
+n  2304 k  4096:     43.7 us   114.8 GB/s cold
+n  1024 k  2304:     19.2 us    65.1 GB/s cold
+n  2304 k  9216:     84.1 us   134.1 GB/s cold
+scalar total one of each:   350.4 us   112.7 GB/s cold (x6 = per proposal 2102.3 us)
+
+(proposal proxy: 36 launches back to back, distinct buffers, 20 proposals:
+ mma   316.2 us per proposal 124.9 GB/s ; scalar 352.4 us 112.0 GB/s -- the same picture as the per-shape harness)

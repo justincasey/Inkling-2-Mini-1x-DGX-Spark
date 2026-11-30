@@ -1,0 +1,14 @@
+$ nvcc -arch=sm_121 -O3 -std=c++17 --fmad=false -Xcompiler -fPIC -lineinfo -I. -cubin -o landed.cubin <tu> --ptxas-options=-v
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 63 registers, used 1 barriers, 27136 bytes smem
+
+$ cuobjdump -sass landed.cubin   (counts over the one instantiation; the body is unrolled 3 K-blocks x 8 16-k tiles)
+HMMA.16816.F32.BF16: 24
+HMUL2: 48
+LDSM.16.M88.4: 24
+LDSM.16.M88.2: 24
+LDG.E.128: 43
+STS.128: 16
+
+(the mma walks with no accumulator stall of its own: 8 dependent HMMA a K-block, the ldmatrix pair feeding each one from the A tile
+ and the warp's own B tile; the decode is 16 HMUL2 a K-block per lane, the table entry read as one LDS.32)

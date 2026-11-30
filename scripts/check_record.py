@@ -11,11 +11,19 @@ by their names) must have:
   - with --need-engine: `engine.commit` a 40-hex sha of a committed tree (`engine.dirty` false) that is an ancestor of the
     HEAD of the engine worktree (--engine), so a record counts once its lane is merged;
   - `tests`: a list of {bin, filter, passed, failed} with no failure and at least --min-tests passes in all;
-  - `metrics`: every --metric NAME present and numeric, every --min-metric NAME=FLOOR at least FLOOR;
+  - `metrics`: every --metric NAME present and numeric, every --min-metric NAME=FLOOR at least FLOOR, every --max-metric NAME=CEIL at
+    most CEIL (a failure counter that must be 0) and every --equal-metric NAME=OTHER equal to OTHER (all of the pairs identical);
+    a metric that is missing, not a number or NaN fails each of them;
   - with --same-engine GATE (repeatable): the newest record of GATE passes and names the same engine commit, so a speed
     number only counts beside an exactness proof of the very engine that made it.
+Which records exist is decided before any of this, and a meta.json the rule cannot place stops the judgement of EVERY gate (`record: FAIL <dir>/meta.json: ...`,
+exit 1) instead of being skipped. A skipped record drops out silently: a newer failing record that does not parse, is not a JSON object, has a `gate` that
+is not a non-empty string, or names a gate but has no `date` of the form YYYY-MM-DD or YYYY-MM-DDTHH:MM:SSZ (an empty or garbage date can sort first, which
+makes the record the oldest) would let an older passing record of its gate count. A meta.json with no `gate` key names no gate and is not read as a record (a
+node probe is one); one that names another gate belongs to that gate; and the order is by the `date` string, so a backdated record is older.
 Prints one `record <dir>: ...` line and exits 0, or one `record: FAIL <reason>` line and exits 1. No network.
-`--show-metric NAME` instead prints that metric of the newest record of the gate (pass or not) and exits 0, or exits 1.
+`--show-metric NAME` instead prints that metric of the newest record of the gate (pass or not) and exits 0, or exits 1 (also when a record cannot be placed:
+the reason is then on stderr).
 """
 import argparse
 import json
@@ -27,6 +35,7 @@ from pathlib import Path
 HEX40 = re.compile(r"^[0-9a-f]{40}$")
 LAB_ADDRESS = re.compile(r"192\.168\.\d+\.\d+|10\.100\.\d+\.\d+")
 NODE = re.compile(r"^node-[1-4]$")
+DATE = re.compile(r"^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}:\d{2}Z)?$")
 
 
 def commit_time(root, meta):
@@ -47,15 +56,33 @@ def commit_time(root, meta):
         return 0
 
 
-def newest(root, gate):
-    found = []
-    for meta in (root / "bench" / "records").glob("*/meta.json"):
+class RecordsError(Exception):
+    """a meta.json the selection rule cannot place: no gate is judged while one exists (see the module docstring)"""
+
+
+def load(root):
+    """(meta dict, meta.json path) of every record that names a gate, for all gates; RecordsError for a file the selection rule cannot place"""
+    out = []
+    for meta in sorted((root / "bench" / "records").glob("*/meta.json")):
+        name = meta.parent.name
         try:
             d = json.loads(meta.read_text(encoding="utf-8"))
-        except (OSError, ValueError):
-            continue
-        if isinstance(d, dict) and d.get("gate") == gate:
-            found.append((str(d.get("date", "")), commit_time(root, meta), meta.parent.name, d, meta.parent))
+        except (OSError, ValueError) as e:
+            raise RecordsError(f"{name}/meta.json does not parse ({type(e).__name__}): no gate is judged while a record is unreadable")
+        if not isinstance(d, dict):
+            raise RecordsError(f"{name}/meta.json is not a JSON object")
+        if "gate" not in d:
+            continue   # names no gate: not a record of any gate (the node probe is one)
+        if not isinstance(d["gate"], str) or not d["gate"]:
+            raise RecordsError(f"{name}/meta.json: gate is {d['gate']!r}, not a non-empty string")
+        if not isinstance(d.get("date"), str) or not DATE.match(d["date"]):
+            raise RecordsError(f"{name}/meta.json: date is {d.get('date')!r}, not YYYY-MM-DD or YYYY-MM-DDTHH:MM:SSZ (a gate's records are ordered by date)")
+        out.append((d, meta))
+    return out
+
+
+def newest(root, gate):
+    found = [(d["date"], commit_time(root, meta), meta.parent.name, d, meta.parent) for d, meta in load(root) if d["gate"] == gate]
     found.sort(key=lambda r: (r[0], r[1], r[2]))
     if not found:
         return None
@@ -113,14 +140,29 @@ def check(args):
     if passed < args.min_tests:
         return f"{name}: {passed} passing tests recorded (need {args.min_tests})", None
     metrics = d.get("metrics") or {}
+
+    def number(key):
+        v = metrics.get(key)
+        return v if isinstance(v, (int, float)) and not isinstance(v, bool) and v == v else None   # NaN is no number to trust
+
     for m in args.metric:
-        if not isinstance(metrics.get(m), (int, float)) or isinstance(metrics.get(m), bool):
+        if number(m) is None:
             return f"{name}: metric '{m}' is missing or not a number", None
     for spec in args.min_metric:
         key, _, floor = spec.partition("=")
-        v = metrics.get(key)
-        if not isinstance(v, (int, float)) or isinstance(v, bool) or v < float(floor):
-            return f"{name}: metric '{key}' is {v!r}, need at least {floor}", None
+        v = number(key)
+        if v is None or not v >= float(floor):
+            return f"{name}: metric '{key}' is {metrics.get(key)!r}, need at least {floor}", None
+    for spec in args.max_metric:
+        key, _, ceil = spec.partition("=")
+        v = number(key)
+        if v is None or not v <= float(ceil):
+            return f"{name}: metric '{key}' is {metrics.get(key)!r}, need at most {ceil}", None
+    for spec in args.equal_metric:
+        a, _, b = spec.partition("=")
+        va, vb = number(a), number(b)
+        if va is None or vb is None or va != vb:
+            return f"{name}: metric '{a}' is {metrics.get(a)!r} but '{b}' is {metrics.get(b)!r}, need them equal", None
     mine = str((d.get("engine") or {}).get("commit", ""))
     for other in args.same_engine:
         o = newest(root, other)
@@ -133,7 +175,8 @@ def check(args):
         if not HEX40.match(mine) or mine != theirs:
             return f"{name}: engine {mine[:7] or 'n/a'} differs from {oname}'s {theirs[:7] or 'n/a'} ('{other}'): not proven byte-exact on the same engine commit", None
     eng = (d.get("engine") or {}).get("commit", "")
-    return None, f"record {name}: pass, engine {str(eng)[:7] or 'n/a'}, {passed} tests, {len(args.metric)} metrics checked"
+    n_metric = len(args.metric) + len(args.min_metric) + len(args.max_metric) + len(args.equal_metric)
+    return None, f"record {name}: pass, engine {str(eng)[:7] or 'n/a'}, {passed} tests, {n_metric} metrics checked"
 
 
 def main():
@@ -145,17 +188,23 @@ def main():
     ap.add_argument("--min-tests", type=int, default=0)
     ap.add_argument("--metric", action="append", default=[])
     ap.add_argument("--min-metric", action="append", default=[], help="NAME=FLOOR: a numeric metric of at least FLOOR")
+    ap.add_argument("--max-metric", action="append", default=[], help="NAME=CEIL: a numeric metric of at most CEIL (a failure counter that must be 0)")
+    ap.add_argument("--equal-metric", action="append", default=[], help="NAME=OTHER: two numeric metrics that are equal (x of y identical, all of them)")
     ap.add_argument("--same-engine", action="append", default=[], help="GATE: its newest record passes and has this record's engine commit")
     ap.add_argument("--show-metric", default="", help="print this metric of the newest record of the gate and exit")
     args = ap.parse_args()
-    if args.show_metric:
-        rec = newest(Path(args.root), args.gate)
-        v = ((rec[2].get("metrics") or {}).get(args.show_metric)) if rec else None
-        if isinstance(v, (int, float)) and not isinstance(v, bool):
-            print(v)
-            return 0
+    try:
+        if args.show_metric:
+            rec = newest(Path(args.root), args.gate)
+            v = ((rec[2].get("metrics") or {}).get(args.show_metric)) if rec else None
+            if isinstance(v, (int, float)) and not isinstance(v, bool):
+                print(v)
+                return 0
+            return 1
+        err, ok = check(args)
+    except RecordsError as e:
+        print(f"record: FAIL {e}", file=sys.stderr if args.show_metric else sys.stdout)
         return 1
-    err, ok = check(args)
     if err:
         print(f"record: FAIL {err}")
         return 1

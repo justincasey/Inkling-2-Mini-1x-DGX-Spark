@@ -1,0 +1,9 @@
+auto-pick-30  [inkling-2-mini-1x-dgx-spark, unknown unknown, unknown]  mode full, 73 valid requests
+steps from stream (stream events: valid only if the server emits one event per engine step)
+category         n  tok/s                     tok/step                  client step ms*           
+agentic         12  79.4 [70.3, 89.8]         3.369 [2.211, 5.133]      42.41 [31.23, 57.59]      
+code            14  81.4 [73.1, 90.6]         2.646 [2.260, 3.098]      32.51 [30.66, 34.46]      
+longctx          9  78.8 [69.2, 89.9]         2.745 [2.259, 3.335]      34.81 [32.42, 37.37]      
+multilingual     8  56.0 [55.3, 56.7]         1.287 [1.216, 1.364]      22.99 [21.84, 24.19]      
+prose           18  59.1 [57.5, 60.6]         1.519 [1.405, 1.643]      25.72 [24.36, 27.16]      
+structured      12  74.8 [69.8, 80.2]         2.409 [2.168, 2.677]      32.20 [30.68, 33.80]      

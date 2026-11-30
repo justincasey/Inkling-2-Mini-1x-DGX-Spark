@@ -1,0 +1,8 @@
+# two boots that must be refused, run on node-2 with engine a5cd93db (SPEC=dflash2)
+$ EXTRA_ENV="REXL3_DRAFT_HOTVOCAB=/home/spark/hotvocab/does-not-exist.txt" ./inkling2mini.sh start
+error: cannot start the engine: configuration: REXL3_DRAFT_HOTVOCAB=/home/spark/hotvocab/does-not-exist.txt: No such file or directory (os error 2)
+FAIL boot failed after 11s
+
+$ EXTRA_ENV="REXL3_DRAFT_HOTVOCAB=/home/spark/hotvocab/ranges-257.txt" ./inkling2mini.sh start
+error: cannot start the engine: configuration: draft vocabulary needs 1 to 256 ranges covering at least 64 strips of 128 columns, got 257 ranges and 257 strips
+FAIL boot failed after 16s

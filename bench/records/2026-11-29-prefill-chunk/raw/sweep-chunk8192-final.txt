@@ -1,0 +1,7 @@
+PASS prefill-sweep
+METRIC decode_after_8k_tok_s=86.555
+METRIC prefill_8k_tok_s=2620.4
+METRIC prefill_8k_ttft_s=3.1262
+METRIC decode_after_32k_tok_s=96.8
+METRIC prefill_32k_tok_s=2419.2
+METRIC prefill_32k_ttft_s=13.5451

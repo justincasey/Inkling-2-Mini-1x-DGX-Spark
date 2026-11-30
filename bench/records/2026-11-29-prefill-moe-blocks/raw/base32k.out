@@ -1,0 +1,37 @@
+
+running 1 test
+test prefill_curve ... rexl3 event=mem_stage stage=weights_embedding cuda_free_mib=108424 took_mib=0.0 mem_available_mib=118024
+rexl3 event=mem_stage stage=weights_layer_4 cuda_free_mib=108185 took_mib=238.9 mem_available_mib=116880
+rexl3 event=inkling2_loop_load layers=4 gib=2.85 s=2.0
+rexl3 event=mem_stage stage=weights_layer_8 cuda_free_mib=106086 took_mib=2099.4 mem_available_mib=114780
+rexl3 event=inkling2_loop_load layers=8 gib=4.86 s=3.0
+rexl3 event=mem_stage stage=weights_layer_12 cuda_free_mib=103849 took_mib=2236.6 mem_available_mib=112544
+rexl3 event=inkling2_loop_load layers=12 gib=6.98 s=4.0
+rexl3 event=mem_stage stage=weights_layer_16 cuda_free_mib=101651 took_mib=2198.1 mem_available_mib=110324
+rexl3 event=inkling2_loop_load layers=16 gib=9.10 s=5.1
+rexl3 event=mem_stage stage=weights_layer_20 cuda_free_mib=99473 took_mib=2177.6 mem_available_mib=108146
+rexl3 event=inkling2_loop_load layers=20 gib=11.24 s=6.0
+rexl3 event=mem_stage stage=weights_layer_24 cuda_free_mib=97377 took_mib=2096.8 mem_available_mib=106050
+rexl3 event=inkling2_loop_load layers=24 gib=13.23 s=7.0
+rexl3 event=mem_stage stage=rank_start cuda_free_mib=97024 took_mib=352.6 mem_available_mib=105699
+rexl3 event=mem_stage stage=visit_state_kv_pool_rings cuda_free_mib=96312 took_mib=711.8 mem_available_mib=104987
+rexl3 event=mem_stage stage=slot_state_conv_tables cuda_free_mib=96308 took_mib=4.4 mem_available_mib=104983
+rexl3 event=mem_stage stage=lane_scratch cuda_free_mib=96140 took_mib=167.7 mem_available_mib=104815
+rexl3 event=mem_stage stage=step_buffers cuda_free_mib=95563 took_mib=577.0 mem_available_mib=104238
+rexl3 event=mem_stage stage=attention_and_controller_scratch cuda_free_mib=95209 took_mib=354.2 mem_available_mib=103884
+rexl3 event=mem_stage stage=moe_scratch_decode_prefill_owned cuda_free_mib=94513 took_mib=695.7 mem_available_mib=103188
+rexl3 event=mem_stage stage=rank_ready cuda_free_mib=94511 took_mib=1.8 mem_available_mib=103186
+PF_CHUNK rep=0 first=0 rows=4096 ms=1526.06
+PF_CHUNK rep=0 first=4096 rows=4096 ms=1595.21
+PF_CHUNK rep=0 first=8192 rows=4096 ms=1632.24
+PF_CHUNK rep=0 first=12288 rows=4096 ms=1678.57
+PF_CHUNK rep=0 first=16384 rows=4096 ms=1725.59
+PF_CHUNK rep=0 first=20480 rows=4096 ms=1762.79
+PF_CHUNK rep=0 first=24576 rows=4096 ms=1812.37
+PF_CHUNK rep=0 first=28672 rows=4096 ms=1871.64
+PF_TOTAL rep=0 tokens=32768 chunk=4096 s=13.605 tok_s=2408.6
+PF_DIGEST=cd885cc4f1723f693a13a89494fd3d97f6d9849287a2c8418f00ee34e9dc1ec9
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 24.89s
+

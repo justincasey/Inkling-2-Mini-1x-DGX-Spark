@@ -1,0 +1,458 @@
+diff --git a/crates/cuda/csrc/inkling2_attn.cu b/crates/cuda/csrc/inkling2_attn.cu
+index 4c846c51..03630734 100644
+--- a/crates/cuda/csrc/inkling2_attn.cu
++++ b/crates/cuda/csrc/inkling2_attn.cu
+@@ -840,94 +840,58 @@ __global__ void __launch_bounds__(Geo<KV, GR, GLB, RB>::THREADS) attn_kernel(Arg
+     reset_chunk();
+     load_tile(t_first, 0);
+     cp_commit();
+-    for (int it = 0; it < ntiles; ++it) {
+-        const int tt = t_first + it, ts = tt * TILE;
+-        if (it > 0 && (ts % CK) == 0) {  // a chunk boundary: the previous chunk is complete
+-            end_chunk(ts / CK - 1);
+-            reset_chunk();
+-        }
+-        if (it + 1 < ntiles) load_tile(tt + 1, (it + 1) & 1);
+-        cp_commit();
+-        // the bias entries this thread's rows need in this tile, requested before the wait so their latency overlaps it
+-        const bool w_live = w_any && ts <= w_pmax && ts + TILE - 1 >= w_lo_min;
+-        const bool nobias = GLB && ts + TILE - 1 + REL <= w_pmin;  // global: every key of the tile is 1,024 or more back for every row
+-        uint32_t bq[8][2];
+-        if (w_live && !nobias) {
+-#pragma unroll
+-            for (int nt = 0; nt < 8; ++nt) {
+-                const int j = (ts & (REL - 1)) + nt * 8 + 2 * t4;
+-#pragma unroll
+-                for (int i = 0; i < 2; ++i) bq[nt][i] = mval[i] ? __ldg(reinterpret_cast<const uint32_t*>(btab[i] + j)) : 0u;
+-            }
+-        }
+-        cp_wait<1>();
+-        __syncthreads();  // tile it is resident in stage it & 1
+-        uint32_t kb, vb;
+-        if constexpr (GLB) {
++    if constexpr (GLB) {
++        // ---- the pipelined two-phase loop of a global layer --------------------------------------------------------------
++        // Iteration `it` runs two independent mma streams a step at a time — this tile's QK (8 accumulators) and the previous
++        // tile's PV (16 accumulators, from the p values it packed) — and then the softmax of this tile, so the tensor pipe's
++        // dependency bubbles in one stream are the other's issue slots. The p of a tile (its second register set, eight bf16
++        // pairs) is what crosses the iteration: it is what PV consumes, and the scores of the next tile overwrite it.
++        // Nothing of the arithmetic moves: the scores' k order (8 k-steps of 16 dimensions, in order), the tile max (a maximum
++        // over the same 64 values, which no rounding can make order-dependent), exp2(t - m'), the l sum in key order, the o
++        // rescale by a, and the PV k order (4 steps of 16 keys, in order) are the single-phase loop's. The slot tile's V is read
++        // after the next tile's K is dequantised into the tile beside it, which is why the K and V dequantisations are two steps.
++        // The one reordering is the chunk boundary: the chunk that ended with the previous tile is folded before this tile's
++        // softmax touches (m, l, o), which is where the single-phase loop folds it too.
++        float sc[8][4];
++        uint32_t pk[8][2];  // the slot tile's 64 packed p (bf16 x 2), consumed by PV in the next iteration
++        uint32_t qa[4];     // a k-step's Q fragment
++        int ts_slot = 0;    // the key base of the tile in the slots
++        bool have_slot = false, w_slot = false, nobias_slot = false;
++        uint32_t bq[8][2];  // the slot tile's bias pairs (bf16 x 2) for this thread's two rows, by key
++        uint32_t kb = 0;    // the bf16 K tile of the tile being scored
++        const uint32_t vb = smem_u32(smem + G::KB_OFF + TILE_BYTES);  // the bf16 V tile of the slot tile
++        // the stage's int8 K (or V) into its bf16 tile, 16 dimensions a chunk, exact (8 significant bits x 2^e)
++        auto dequant = [&](int ts, int it, bool v, uint8_t* out) {
+             const uint8_t* sb = smem + G::ST_OFF + (it & 1) * STAGE8;
+-            uint8_t* kh = smem + G::KB_OFF;
+             for (int c = tid; c < TILE * 8; c += THREADS) {
+-                const int key = c >> 3, ch = c & 7;  // 16 int8 values: dimensions 16 ch .. 16 ch + 15
++                const int key = c >> 3, ch = c & 7;
+                 const int k = ts + key;
+                 const bool ok = k >= key_lo && k <= key_hi;
+-                uint4 k0 = make_uint4(0u, 0u, 0u, 0u), k1 = k0, v0 = k0, v1 = k0;
++                uint4 b0 = make_uint4(0u, 0u, 0u, 0u), b1 = b0;
+                 if (ok) {
+-                    const uint4 rk = *reinterpret_cast<const uint4*>(sb + key * ROW8 + ch * 16);
+-                    const uint4 rv = *reinterpret_cast<const uint4*>(sb + TILE8 + key * ROW8 + ch * 16);
+-                    const float ek = kv8m::pow2((int)(int8_t)sb[2 * TILE8 + key * NKV + g]);
+-                    const float ev = kv8m::pow2((int)(int8_t)sb[2 * TILE8 + EXP_TILE + key * NKV + g]);
++                    const uint4 r = *reinterpret_cast<const uint4*>(sb + (v ? TILE8 : 0) + key * ROW8 + ch * 16);
++                    const float e = kv8m::pow2((int)(int8_t)sb[2 * TILE8 + (v ? EXP_TILE : 0) + key * NKV + g]);
+                     uint2 x;
+-                    x = dq4(rk.x, ek); k0.x = x.x; k0.y = x.y;
+-                    x = dq4(rk.y, ek); k0.z = x.x; k0.w = x.y;
+-                    x = dq4(rk.z, ek); k1.x = x.x; k1.y = x.y;
+-                    x = dq4(rk.w, ek); k1.z = x.x; k1.w = x.y;
+-                    x = dq4(rv.x, ev); v0.x = x.x; v0.y = x.y;
+-                    x = dq4(rv.y, ev); v0.z = x.x; v0.w = x.y;
+-                    x = dq4(rv.z, ev); v1.x = x.x; v1.y = x.y;
+-                    x = dq4(rv.w, ev); v1.z = x.x; v1.w = x.y;
++                    x = dq4(r.x, e); b0.x = x.x; b0.y = x.y;
++                    x = dq4(r.y, e); b0.z = x.x; b0.w = x.y;
++                    x = dq4(r.z, e); b1.x = x.x; b1.y = x.y;
++                    x = dq4(r.w, e); b1.z = x.x; b1.w = x.y;
+                 }
+-                *reinterpret_cast<uint4*>(kh + swz(key, 2 * ch)) = k0;
+-                *reinterpret_cast<uint4*>(kh + swz(key, 2 * ch + 1)) = k1;
+-                *reinterpret_cast<uint4*>(kh + TILE_BYTES + swz(key, 2 * ch)) = v0;
+-                *reinterpret_cast<uint4*>(kh + TILE_BYTES + swz(key, 2 * ch + 1)) = v1;
++                *reinterpret_cast<uint4*>(out + swz(key, 2 * ch)) = b0;
++                *reinterpret_cast<uint4*>(out + swz(key, 2 * ch + 1)) = b1;
+             }
+-            __syncthreads();  // the bf16 tiles are complete
+-            kb = smem_u32(kh);
+-            vb = kb + TILE_BYTES;
+-        } else {
+-            kb = smem_u32(smem + G::ST_OFF + (it & 1) * 2 * TILE_BYTES);
+-            vb = kb + TILE_BYTES;
+-        }
+-
+-        // warp-uniform: a tile that holds no visible key of any of the warp's rows is an exact no-op for all of them
+-        if (w_live) {
+-            float sc[8][4];
+-#pragma unroll
+-            for (int nt = 0; nt < 8; ++nt) sc[nt][0] = sc[nt][1] = sc[nt][2] = sc[nt][3] = 0.f;
+-#pragma unroll
+-            for (int ks = 0; ks < 8; ++ks) {
+-                uint32_t qa[4];
+-                ldsm_x4(qa, qb + swz((lane & 7) + (((lane >> 3) & 1) << 3), ks * 2 + (lane >> 4)));
+-#pragma unroll
+-                for (int jp = 0; jp < 4; ++jp) {
+-                    const int krow = jp * 16 + (lane & 7) + ((lane >> 4) << 3);
+-                    const int chunk = ks * 2 + ((lane >> 3) & 1);
+-                    uint32_t b[4];
+-                    ldsm_x4(b, kb + swz(krow, chunk));
+-                    mma_bf16(sc[2 * jp], qa, b[0], b[1]);
+-                    mma_bf16(sc[2 * jp + 1], qa, b[2], b[3]);
+-                }
+-            }
+-            // scores in the exp2 domain: t = (s * scale + bias) * log2(e); masked keys -inf (absolute key index)
+-            const bool nomask = ts >= w_lo_max && ts + TILE - 1 <= w_pmin;
+-            float tm[2] = {neg_inf(), neg_inf()};
++        };
++        // one half of the slot tile's scores into the exp2 domain: t = (s scale + bias) log2 e, a masked key -inf, the max into tm
++        auto epi_half = [&](int hl, float (&tm)[2]) {
++            const bool nomask = ts_slot >= w_lo_max && ts_slot + TILE - 1 <= w_pmin;
+ #pragma unroll
+-            for (int nt = 0; nt < 8; ++nt) {
++            for (int q = 0; q < 4; ++q) {
++                const int nt = 4 * hl + q;
+ #pragma unroll
+                 for (int e = 0; e < 4; ++e) {
+-                    const int i = e >> 1, key = ts + nt * 8 + 2 * t4 + (e & 1);
++                    const int i = e >> 1, key = ts_slot + nt * 8 + 2 * t4 + (e & 1);
+                     float bias = 0.f;
+-                    if (!nobias) {
++                    if (!nobias_slot) {
+                         const uint32_t pair = bq[nt][i];
+                         const float b = __uint_as_float((e & 1) ? (pair & 0xffff0000u) : (pair << 16));
+                         bias = (mpos[i] - key < REL) ? b : 0.f;
+@@ -938,6 +902,73 @@ __global__ void __launch_bounds__(Geo<KV, GR, GLB, RB>::THREADS) attn_kernel(Arg
+                     tm[i] = fmaxf(tm[i], sc[nt][e]);
+                 }
+             }
++        };
++        // exp2 of one half into pk in key order, and its l sum
++        auto exp_half = [&](int hl, uint32_t (&pkh)[8][2], float (&ls)[2], const float (&mn)[2]) {
++#pragma unroll
++            for (int q = 0; q < 4; ++q) {
++                const int nt = 4 * hl + q;
++                float pv[4];
++#pragma unroll
++                for (int e = 0; e < 4; ++e) {
++                    const int i = e >> 1;
++                    pv[e] = sc[nt][e] == neg_inf() ? 0.f : ex2(__fsub_rn(sc[nt][e], mn[i]));
++                }
++                ls[0] = __fadd_rn(__fadd_rn(ls[0], pv[0]), pv[1]);
++                ls[1] = __fadd_rn(__fadd_rn(ls[1], pv[2]), pv[3]);
++                pkh[nt][0] = pack_bf2(pv[0], pv[1]);
++                pkh[nt][1] = pack_bf2(pv[2], pv[3]);
++            }
++        };
++        // one k-step of the QK: this lane's Q fragment of 16 dimensions, then one 8-key tile of the K fragment in order
++        auto qk_open = [&](int ks) { ldsm_x4(qa, qb + swz((lane & 7) + (((lane >> 3) & 1) << 3), ks * 2 + (lane >> 4))); };
++        auto qk_step = [&](int ks, int jp) {
++            const int krow = jp * 16 + (lane & 7) + ((lane >> 4) << 3);
++            const int chunk = ks * 2 + ((lane >> 3) & 1);
++            uint32_t b[4];
++            ldsm_x4(b, kb + swz(krow, chunk));
++            mma_bf16(sc[2 * jp], qa, b[0], b[1]);
++            mma_bf16(sc[2 * jp + 1], qa, b[2], b[3]);
++        };
++        // one 16-key step of the PV k order
++        auto pv_step = [&](const uint32_t (&pkh)[8][2], int kc, int dp) {
++            const uint32_t pa[4] = {pkh[2 * kc][0], pkh[2 * kc][1], pkh[2 * kc + 1][0], pkh[2 * kc + 1][1]};
++            const int vrow = kc * 16 + (lane & 7) + (((lane >> 3) & 1) << 3);
++            const int chunk = dp * 2 + (lane >> 4);
++            uint32_t b[4];
++            ldsm_x4_t(b, vb + swz(vrow, chunk));
++            mma_bf16(o[2 * dp], pa, b[0], b[1]);
++            mma_bf16(o[2 * dp + 1], pa, b[2], b[3]);
++        };
++        auto qk_run = [&]() {
++#pragma unroll
++            for (int ks = 0; ks < 8; ++ks) {
++                qk_open(ks);
++#pragma unroll
++                for (int jp = 0; jp < 4; ++jp) qk_step(ks, jp);
++            }
++        };
++        auto pv_run = [&](const uint32_t (&pkh)[8][2]) {
++#pragma unroll
++            for (int kc = 0; kc < 4; ++kc)
++#pragma unroll
++                for (int dp = 0; dp < 8; ++dp) pv_step(pkh, kc, dp);
++        };
++        // both streams a step at a time: the QK of this tile and the previous tile's PV are independent operand sets, and the
++        // tensor pipe's bubbles of one are the other's issue slots
++        auto both_run = [&](const uint32_t (&pkh)[8][2]) {
++#pragma unroll
++            for (int u = 0; u < 32; ++u) {
++                if ((u & 3) == 0) qk_open(u >> 2);
++                qk_step(u >> 2, u & 3);
++                pv_step(pkh, u >> 3, u & 7);
++            }
++        };
++        // the softmax of the tile just scored: epilogue, tile max, a, exp2 into pk, the l sum in key order, the o rescale
++        auto soft = [&](uint32_t (&pkh)[8][2]) {
++            float tm[2] = {neg_inf(), neg_inf()};
++            epi_half(0, tm);
++            epi_half(1, tm);
+ #pragma unroll
+             for (int i = 0; i < 2; ++i) {
+                 tm[i] = fmaxf(tm[i], __shfl_xor_sync(0xffffffffu, tm[i], 1));
+@@ -950,21 +981,9 @@ __global__ void __launch_bounds__(Geo<KV, GR, GLB, RB>::THREADS) attn_kernel(Arg
+                 al[i] = (mn[i] == m[i]) ? 1.f : ex2(__fsub_rn(m[i], mn[i]));
+                 m[i] = mn[i];
+             }
+-            uint32_t pk[8][2];
+             float ls[2] = {0.f, 0.f};
+-#pragma unroll
+-            for (int nt = 0; nt < 8; ++nt) {
+-                float pv[4];
+-#pragma unroll
+-                for (int e = 0; e < 4; ++e) {
+-                    const int i = e >> 1;
+-                    pv[e] = sc[nt][e] == neg_inf() ? 0.f : ex2(__fsub_rn(sc[nt][e], mn[i]));
+-                }
+-                ls[0] = __fadd_rn(__fadd_rn(ls[0], pv[0]), pv[1]);
+-                ls[1] = __fadd_rn(__fadd_rn(ls[1], pv[2]), pv[3]);
+-                pk[nt][0] = pack_bf2(pv[0], pv[1]);
+-                pk[nt][1] = pack_bf2(pv[2], pv[3]);
+-            }
++            exp_half(0, pkh, ls, mn);
++            exp_half(1, pkh, ls, mn);
+ #pragma unroll
+             for (int i = 0; i < 2; ++i) l[i] = __fadd_rn(__fmul_rn(l[i], al[i]), ls[i]);
+ #pragma unroll
+@@ -974,24 +993,208 @@ __global__ void __launch_bounds__(Geo<KV, GR, GLB, RB>::THREADS) attn_kernel(Arg
+                 o[dn][2] = __fmul_rn(o[dn][2], al[1]);
+                 o[dn][3] = __fmul_rn(o[dn][3], al[1]);
+             }
++        };
++        for (int it = 0; it < ntiles; ++it) {
++            const int tt = t_first + it, ts = tt * TILE;
++            const bool w_here = w_any && ts <= w_pmax && ts + TILE - 1 >= w_lo_min;
++            // this tile's int8 stage lands here; the next tile's load overlaps this iteration (its stage held tile it-1's)
++            if (it + 1 < ntiles) load_tile(tt + 1, (it + 1) & 1);
++            cp_commit();
++            cp_wait<1>();
++            __syncthreads();  // this tile's stage is resident
++            dequant(ts, it, false, smem + G::KB_OFF);
++            __syncthreads();  // the K tile is complete (the V tile still holds the slot tile's)
++            kb = smem_u32(smem + G::KB_OFF);
++            const bool pv_here = have_slot && w_slot;
++            if (w_here) {
++#pragma unroll
++                for (int nt = 0; nt < 8; ++nt) sc[nt][0] = sc[nt][1] = sc[nt][2] = sc[nt][3] = 0.f;
++            }
++            if (w_here && pv_here) both_run(pk);
++            else if (w_here) qk_run();
++            else if (pv_here) pv_run(pk);
++            // the chunk that ended with the slot tile, folded on its running state, then cleared
++            if (pv_here && ((ts_slot + TILE) & (CK - 1)) == 0) {
++                end_chunk((ts_slot + TILE) / CK - 1);
++                reset_chunk();
++            }
++            // this tile's softmax, its bias pairs, and the slot tile it becomes for the next iteration
++            if (w_here) {
++                nobias_slot = ts + TILE - 1 + REL <= w_pmin;
++                if (!nobias_slot) {
+ #pragma unroll
+-            for (int kc = 0; kc < 4; ++kc) {
+-                const uint32_t pa[4] = {pk[2 * kc][0], pk[2 * kc][1], pk[2 * kc + 1][0], pk[2 * kc + 1][1]};
+-                const int vrow = kc * 16 + (lane & 7) + (((lane >> 3) & 1) << 3);
++                    for (int nt = 0; nt < 8; ++nt) {
++                        const int j = (ts & (REL - 1)) + nt * 8 + 2 * t4;
+ #pragma unroll
+-                for (int dp = 0; dp < 8; ++dp) {
+-                    const int chunk = dp * 2 + (lane >> 4);
+-                    uint32_t b[4];
+-                    ldsm_x4_t(b, vb + swz(vrow, chunk));
+-                    mma_bf16(o[2 * dp], pa, b[0], b[1]);
+-                    mma_bf16(o[2 * dp + 1], pa, b[2], b[3]);
++                        for (int i = 0; i < 2; ++i) bq[nt][i] = mval[i] ? __ldg(reinterpret_cast<const uint32_t*>(btab[i] + j)) : 0u;
++                    }
++                }
++                ts_slot = ts;
++                soft(pk);
++            }
++            w_slot = w_here;
++            have_slot = true;
++            __syncthreads();  // every warp is done with the V tile before it is overwritten by the next tile's
++            dequant(ts, it, true, smem + G::KB_OFF + TILE_BYTES);
++            __syncthreads();
++        }
++        cp_wait<0>();
++        if (have_slot && w_slot) pv_run(pk);
++        end_chunk(t_last * TILE / CK);
++    } else {
++        for (int it = 0; it < ntiles; ++it) {
++            const int tt = t_first + it, ts = tt * TILE;
++            if (it > 0 && (ts % CK) == 0) {  // a chunk boundary: the previous chunk is complete
++                end_chunk(ts / CK - 1);
++                reset_chunk();
++            }
++            if (it + 1 < ntiles) load_tile(tt + 1, (it + 1) & 1);
++            cp_commit();
++            // the bias entries this thread's rows need in this tile, requested before the wait so their latency overlaps it
++            const bool w_live = w_any && ts <= w_pmax && ts + TILE - 1 >= w_lo_min;
++            const bool nobias = GLB && ts + TILE - 1 + REL <= w_pmin;  // global: every key of the tile is 1,024 or more back for every row
++            uint32_t bq[8][2];
++            if (w_live && !nobias) {
++    #pragma unroll
++                for (int nt = 0; nt < 8; ++nt) {
++                    const int j = (ts & (REL - 1)) + nt * 8 + 2 * t4;
++    #pragma unroll
++                    for (int i = 0; i < 2; ++i) bq[nt][i] = mval[i] ? __ldg(reinterpret_cast<const uint32_t*>(btab[i] + j)) : 0u;
++                }
++            }
++            cp_wait<1>();
++            __syncthreads();  // tile it is resident in stage it & 1
++            uint32_t kb, vb;
++            if constexpr (GLB) {
++                const uint8_t* sb = smem + G::ST_OFF + (it & 1) * STAGE8;
++                uint8_t* kh = smem + G::KB_OFF;
++                for (int c = tid; c < TILE * 8; c += THREADS) {
++                    const int key = c >> 3, ch = c & 7;  // 16 int8 values: dimensions 16 ch .. 16 ch + 15
++                    const int k = ts + key;
++                    const bool ok = k >= key_lo && k <= key_hi;
++                    uint4 k0 = make_uint4(0u, 0u, 0u, 0u), k1 = k0, v0 = k0, v1 = k0;
++                    if (ok) {
++                        const uint4 rk = *reinterpret_cast<const uint4*>(sb + key * ROW8 + ch * 16);
++                        const uint4 rv = *reinterpret_cast<const uint4*>(sb + TILE8 + key * ROW8 + ch * 16);
++                        const float ek = kv8m::pow2((int)(int8_t)sb[2 * TILE8 + key * NKV + g]);
++                        const float ev = kv8m::pow2((int)(int8_t)sb[2 * TILE8 + EXP_TILE + key * NKV + g]);
++                        uint2 x;
++                        x = dq4(rk.x, ek); k0.x = x.x; k0.y = x.y;
++                        x = dq4(rk.y, ek); k0.z = x.x; k0.w = x.y;
++                        x = dq4(rk.z, ek); k1.x = x.x; k1.y = x.y;
++                        x = dq4(rk.w, ek); k1.z = x.x; k1.w = x.y;
++                        x = dq4(rv.x, ev); v0.x = x.x; v0.y = x.y;
++                        x = dq4(rv.y, ev); v0.z = x.x; v0.w = x.y;
++                        x = dq4(rv.z, ev); v1.x = x.x; v1.y = x.y;
++                        x = dq4(rv.w, ev); v1.z = x.x; v1.w = x.y;
++                    }
++                    *reinterpret_cast<uint4*>(kh + swz(key, 2 * ch)) = k0;
++                    *reinterpret_cast<uint4*>(kh + swz(key, 2 * ch + 1)) = k1;
++                    *reinterpret_cast<uint4*>(kh + TILE_BYTES + swz(key, 2 * ch)) = v0;
++                    *reinterpret_cast<uint4*>(kh + TILE_BYTES + swz(key, 2 * ch + 1)) = v1;
++                }
++                __syncthreads();  // the bf16 tiles are complete
++                kb = smem_u32(kh);
++                vb = kb + TILE_BYTES;
++            } else {
++                kb = smem_u32(smem + G::ST_OFF + (it & 1) * 2 * TILE_BYTES);
++                vb = kb + TILE_BYTES;
++            }
++
++            // warp-uniform: a tile that holds no visible key of any of the warp's rows is an exact no-op for all of them
++            if (w_live) {
++                float sc[8][4];
++    #pragma unroll
++                for (int nt = 0; nt < 8; ++nt) sc[nt][0] = sc[nt][1] = sc[nt][2] = sc[nt][3] = 0.f;
++    #pragma unroll
++                for (int ks = 0; ks < 8; ++ks) {
++                    uint32_t qa[4];
++                    ldsm_x4(qa, qb + swz((lane & 7) + (((lane >> 3) & 1) << 3), ks * 2 + (lane >> 4)));
++    #pragma unroll
++                    for (int jp = 0; jp < 4; ++jp) {
++                        const int krow = jp * 16 + (lane & 7) + ((lane >> 4) << 3);
++                        const int chunk = ks * 2 + ((lane >> 3) & 1);
++                        uint32_t b[4];
++                        ldsm_x4(b, kb + swz(krow, chunk));
++                        mma_bf16(sc[2 * jp], qa, b[0], b[1]);
++                        mma_bf16(sc[2 * jp + 1], qa, b[2], b[3]);
++                    }
++                }
++                // scores in the exp2 domain: t = (s * scale + bias) * log2(e); masked keys -inf (absolute key index)
++                const bool nomask = ts >= w_lo_max && ts + TILE - 1 <= w_pmin;
++                float tm[2] = {neg_inf(), neg_inf()};
++    #pragma unroll
++                for (int nt = 0; nt < 8; ++nt) {
++    #pragma unroll
++                    for (int e = 0; e < 4; ++e) {
++                        const int i = e >> 1, key = ts + nt * 8 + 2 * t4 + (e & 1);
++                        float bias = 0.f;
++                        if (!nobias) {
++                            const uint32_t pair = bq[nt][i];
++                            const float b = __uint_as_float((e & 1) ? (pair & 0xffff0000u) : (pair << 16));
++                            bias = (mpos[i] - key < REL) ? b : 0.f;
++                        }
++                        const float t = __fmul_rn(__fadd_rn(__fmul_rn(sc[nt][e], SCALE), bias), LOG2E);
++                        const bool vis = nomask || (key >= vlo[i] && key <= vhi[i]);
++                        sc[nt][e] = vis ? t : neg_inf();
++                        tm[i] = fmaxf(tm[i], sc[nt][e]);
++                    }
++                }
++    #pragma unroll
++                for (int i = 0; i < 2; ++i) {
++                    tm[i] = fmaxf(tm[i], __shfl_xor_sync(0xffffffffu, tm[i], 1));
++                    tm[i] = fmaxf(tm[i], __shfl_xor_sync(0xffffffffu, tm[i], 2));
++                }
++                float al[2], mn[2];
++    #pragma unroll
++                for (int i = 0; i < 2; ++i) {
++                    mn[i] = fmaxf(m[i], tm[i]);
++                    al[i] = (mn[i] == m[i]) ? 1.f : ex2(__fsub_rn(m[i], mn[i]));
++                    m[i] = mn[i];
++                }
++                uint32_t pk[8][2];
++                float ls[2] = {0.f, 0.f};
++    #pragma unroll
++                for (int nt = 0; nt < 8; ++nt) {
++                    float pv[4];
++    #pragma unroll
++                    for (int e = 0; e < 4; ++e) {
++                        const int i = e >> 1;
++                        pv[e] = sc[nt][e] == neg_inf() ? 0.f : ex2(__fsub_rn(sc[nt][e], mn[i]));
++                    }
++                    ls[0] = __fadd_rn(__fadd_rn(ls[0], pv[0]), pv[1]);
++                    ls[1] = __fadd_rn(__fadd_rn(ls[1], pv[2]), pv[3]);
++                    pk[nt][0] = pack_bf2(pv[0], pv[1]);
++                    pk[nt][1] = pack_bf2(pv[2], pv[3]);
++                }
++    #pragma unroll
++                for (int i = 0; i < 2; ++i) l[i] = __fadd_rn(__fmul_rn(l[i], al[i]), ls[i]);
++    #pragma unroll
++                for (int dn = 0; dn < 16; ++dn) {
++                    o[dn][0] = __fmul_rn(o[dn][0], al[0]);
++                    o[dn][1] = __fmul_rn(o[dn][1], al[0]);
++                    o[dn][2] = __fmul_rn(o[dn][2], al[1]);
++                    o[dn][3] = __fmul_rn(o[dn][3], al[1]);
++                }
++    #pragma unroll
++                for (int kc = 0; kc < 4; ++kc) {
++                    const uint32_t pa[4] = {pk[2 * kc][0], pk[2 * kc][1], pk[2 * kc + 1][0], pk[2 * kc + 1][1]};
++                    const int vrow = kc * 16 + (lane & 7) + (((lane >> 3) & 1) << 3);
++    #pragma unroll
++                    for (int dp = 0; dp < 8; ++dp) {
++                        const int chunk = dp * 2 + (lane >> 4);
++                        uint32_t b[4];
++                        ldsm_x4_t(b, vb + swz(vrow, chunk));
++                        mma_bf16(o[2 * dp], pa, b[0], b[1]);
++                        mma_bf16(o[2 * dp + 1], pa, b[2], b[3]);
++                    }
+                 }
+             }
++            __syncthreads();  // every warp is done with this tile's shared memory before the next load or dequantisation overwrites it
+         }
+-        __syncthreads();  // every warp is done with this tile's shared memory before the next load or dequantisation overwrites it
++        cp_wait<0>();
++        end_chunk(t_last * TILE / CK);
+     }
+-    cp_wait<0>();
+-    end_chunk(t_last * TILE / CK);
+     if constexpr (FOLD) {
+         // the epilogue straight from the running state
+ #pragma unroll

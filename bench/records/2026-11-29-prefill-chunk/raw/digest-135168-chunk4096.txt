@@ -1,0 +1,2 @@
+PF_TOTAL rep=0 tokens=135168 chunk=4096 s=75.319 tok_s=1794.6
+PF_DIGEST=043d43c8ee6dcc1e89cd7ddf8902ffdeba1ebdb057674a4d1e19bfe67cd9c9eb

@@ -1,0 +1,5 @@
+  347604 testdata/inkling2/attn_oracle_global.bin
+  347604 testdata/inkling2/attn_oracle_local.bin
+  694740 testdata/inkling2_loop/attn_oracle_global.bin
+  694740 testdata/inkling2_loop/attn_oracle_local.bin
+ 2084688 total

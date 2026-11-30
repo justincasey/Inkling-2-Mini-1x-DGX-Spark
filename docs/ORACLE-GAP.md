@@ -16,8 +16,8 @@ tokens, 16 to 24 generated each), in two numerics. Evidence: `bench/records/2026
    0.198). The 1,119-token prompt crosses the window and its 8 tokens are equal too.
 2. **Whole-forward, the planes drift the way the Small's did, and the same amount as an oracle with other numerics.** The hidden state of the
    long prompt (engine against the engine fixture, relative L2 of the whole plane) is 4e-5 at the embedding (`hidden[0]`), 2.5e-3 after visit 0, 7.8e-3 after visit 1, and
-   grows through the 48 visits to 0.26 at visit 36 (median row 0.097), then comes back to 0.07 at the end. The oracle with the engine's four lossy choices switched on (the *floor*) moves from the exact oracle
-   by 0.27 at the same visit: the engine over the 48 visits is at 0.76 to 1.09 of the floor at every visit (long prompt, `curve`
+   grows through the 48 visits to 0.26 at visit 36 (the row median peaks at 0.097, at visit 37), then comes back to 0.07 at the end. The oracle with the engine's four lossy choices switched on (the *floor*) moves from the exact oracle
+   by 0.27 at the same visit: the engine against the spec fixture is at 0.759 to 1.093 of the floor at every visit (against the engine fixture 0.410 at visit 1 to 1.103 at visit 42; long prompt, `curve`
    below). 27.4 % of the (visit, row) router pairs of the long prompt have another top-8 set than the engine fixture's (27.0 % against the spec
    fixture); the oracle's two numerics differ on 28.5 %. The rows where the engine is worst are the floor's worst rows (long prompt, logits relative L2: row 689 is
    1.04 against the engine fixture and 0.56 for the floor, row 541 is 0.56 against the spec fixture and 0.60 against the engine one; `raw-counting` row 41: 0.17, 0.10, floor 0.19).
@@ -90,7 +90,7 @@ that the oracle with the engine's numerics tracks the engine no better than the 
 0.260 against the spec one) is the sign that what is left is the fp32 summation order, amplified, which the oracle does not reproduce.
 
 Per visit, the engine's plane error over the floor's, the flips that recur when the oracle's numerics change instead, the smallest router margin
-(the closest top-8 call in the fixture) and the largest weight difference on identical sets (routing weights sum to 8):
+(the closest top-8 call in the fixture) and the largest weight difference on identical sets (routing weights sum to 8), the engine against the spec fixture in every column:
 
 | prompt | engine / floor, per visit 1..48 (max at visit; min) | flips that recur in the floor (engine vs spec): share vs the floor's rate | smallest router margin | weights, max abs diff (identical sets) |
 |---|---|---|---|---|
@@ -99,10 +99,10 @@ Per visit, the engine's plane error over the floor's, the flips that recur when 
 | raw-counting | 1.32 (visit 31); 0.58 | 289/463 = 62.4% vs 17.0% | 2.14e-08 | 0.552 |
 | raw-long-window | 1.09 (visit 5); 0.76 | 11371/14589 = 77.9% vs 28.5% | 1.67e-07 | 1.12 |
 On the 40- and 50-row prompts one or two rows decide a visit's plane (the first column reaches 2.19 and 1.58 there), so the per-visit curve is a
-check of the long prompt only (1,126 rows: 0.76 to 1.09, no step at any visit, so no visit is a place where the engine departs from the oracle).
+check of the long prompt only (1,126 rows, engine against the spec fixture: 0.759 to 1.093, no step at any visit, so no visit is a place where the engine departs from the oracle).
 
-**Router.** A flip is a (visit, row) whose top-8 set differs. Flips grow with the visit (1 at visit 0, 6 at 1, 20 at 3, 351 at 19, 674 at 32 of the
-1,126 rows) and with the number of differing inputs: teacher-forced they are zero (first half). Visit 0 reads the embedding only, bitwise equal on all but
+**Router.** A flip is a (visit, row) whose top-8 set differs. Flips against the engine fixture grow with the visit (1 at visit 0, 6 at 1, 20 at 3, 351 at 19, 674 at 32 of the
+1,126 rows; against the spec fixture 9, 9, 22, 388, 614) and with the number of differing inputs: teacher-forced they are zero (first half). Visit 0 reads the embedding only, bitwise equal on all but
 5 rows of the long prompt; its 1 flip against the engine fixture (oracle margin 2.2e-7) and 9 against the spec fixture all sit on rows whose input is
 equal, so the layer-0 ops' own noise (1e-3 relative) flips them, as it flips the floor's 10. Flips are near ties: by the oracle's
 selection margin of the pair (long prompt, engine vs spec fixture):
@@ -113,8 +113,8 @@ selection margin of the pair (long prompt, engine vs spec fixture):
 | flips | 32 (65 %) | 275 (64 %) | 2,340 (56 %) | 8,682 (34 %) | 3,257 (14 %) | 3 (0.6 %) |
 
 The flip rate falls with the margin, and 11,371 of the 14,589 flips (78 %) also flip when only the oracle's numerics change (the floor flips 28.5 % of
-the pairs): the pairs that flip are the same pairs. The largest margin of a flip is 0.135 to 0.157 (long prompt; the floor's 0.157) and 0.02 to 0.06 on the short
-prompts; hidden planes differ by 0.05 to 0.26 there, so the router scores move by much more than 1e-3. The routing weights of identical sets differ by up to 0.27 (capital) to 1.12 (long) of the 8 (floor 0.21 to 1.90).
+the pairs): the pairs that flip are the same pairs. The largest margin of a flip is 0.135 (against the engine fixture) and 0.152 (against the spec one) on the long prompt, the floor's 0.157, and 0.023 to 0.064 on the short
+prompts (against either fixture); hidden planes differ by 0.046 to 0.26 there (either fixture), so the router scores move by much more than 1e-3. The largest difference between the routing weights of identical sets, engine against the spec fixture, is 0.270 (capital), 0.299, 0.552 and 1.125 (long) of the 8 (against the engine fixture 0.941, 0.209, 0.483 and 1.165; floor 0.208 to 1.897).
 
 **The window.** Rows past 1,024 lose the first key from the sliding visits. Nothing happens there. Logits relative L2 against the spec fixture: 0.080 (rows < 1,024), 0.059
 (rows 1,024 to 1,125), edge (rows 1,016 to 1,031) 0.069, tail (the last 16 rows) 0.050. Against the engine fixture (floor in brackets), the hidden plane at visit 36: 0.258, 0.234, 0.209, 0.200
@@ -171,7 +171,7 @@ logits above its tie margin.
 
 For the whole-forward drift of the free-running gate (`oracle/compare.py` `GATES_SPEC` and a new row-level set; none is edited here: `teacher_force.py`'s limits
 are untouched, `compare.py` is not changed). Each limit is the worst value measured over the four prompts, engine against either oracle, times a headroom,
-rounded up; the three the Small already had are kept. With four prompts these are fitted to the measurement: they are not independent evidence, the
+rounded to the precision shown in the permissive direction (one exception: the router-flip fraction's 0.4115 is kept as 0.41, as in `oracle_gap_summary.py` and the record); the three the Small already had are kept. With four prompts these are fitted to the measurement: they are not independent evidence, the
 floor comparisons below are.
 
 | metric (per prompt, per oracle) | worst measured | proposed | arithmetic |
@@ -190,7 +190,7 @@ floor comparisons below are.
 | argmax equal, fraction of rows | 0.9592 (sky) | >= 0.95 | the Small's |
 | argmax difference allowed when the oracle's top-1 logit exceeds the engine's pick by at most | 0.22 (sky row 23, engine fixture) | 0.3 | x 1.35; the Small's 0.1 (spec) and 0.05 (engine) are below the 0.103 to 0.22 measured |
 | top-2 order equal, fraction of rows | 0.898 (sky) | >= 0.85 | 0.898 x 0.95 |
-| router flips, fraction of (visit, row) pairs | 0.2743 (long, engine) | <= 0.41 | x 1.5 |
+| router flips, fraction of (visit, row) pairs | 0.2743 (long, engine) | <= 0.41 | x 1.5 = 0.4115, kept at 0.41 |
 | greedy tokens | all equal | equal, or the first difference at an oracle margin under 0.3 | the same tie margin |
 
 Floor-relative checks, which no fitted number decides (`oracle_gap_summary.py` `LIMITS`): the engine's flips over the floor's, pooled over the four prompts

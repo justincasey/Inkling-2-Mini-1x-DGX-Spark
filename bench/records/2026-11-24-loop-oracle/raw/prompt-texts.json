@@ -1,0 +1,21 @@
+{
+ "prose": "The following is the first chapter of a long literary novel. It is set in a small fishing village on a cold northern coast, and it follows an aging lighthouse keeper named Marta Ilves as the winter storms arrive.\n\nChapter One: The Last Light\n\nBy the time the first snow reached the harbor of Vellmar, Marta had already counted the boats twice. ",
+ "extra19": "# README\n\n## Installation\n\n```bash\npip install fastqueue\n```\n\n## Usage\n\n```python\nfrom fastqueue import Queue\n",
+ "extra17": "Here is a list of ten tips for learning a new language:\n\n1.",
+ "extra08": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Order confirmation</title>\n</head>\n<body>\n  <h1>Thank you for your order</h1>\n  <table>\n",
+ "extra15": "Translate to French:\n\nThe meeting has been moved to Thursday afternoon because the conference room is not available on Wednesday.\n\nFrench:",
+ "extra18": "Chapter 3\n\nThe expedition left base camp at dawn. Snow had fallen overnight, and the porters moved slowly along the ridge,",
+ "extra14": "Q: Why does the moon always show the same face to the Earth?\nA:",
+ "extra11": "{\n  \"name\": \"inventory-service\",\n  \"version\": \"2.4.1\",\n  \"dependencies\": {\n    \"express\": \"^4.18.2\",\n",
+ "extra21": "Dear customer,\n\nWe are writing to inform you of a change to our terms of service, effective 1 June 2026. The main changes are as follows:\n\n1.",
+ "extra00": "Write a short story about a clockmaker who discovers that one of her clocks runs backwards.\n\nOnce upon a time, in a narrow street of old Prague,",
+ "extra05": "async function retry(fn, { attempts = 5, baseDelayMs = 100 } = {}) {\n  let lastError;\n  for (let i = 0; i < attempts; i++) {\n",
+ "extra07": "# Meeting notes: Q3 planning\n\nAttendees: Priya, Tomas, Wen, Imani\n\n## Agenda\n\n1. Roadmap review\n2.",
+ "extra10": "timestamp,host,level,message\n2026-03-14T10:00:01Z,web-01,INFO,request completed in 42ms\n2026-03-14T10:00:02Z,web-02,WARN,slow query: 1.8s\n2026-03-14T10:00:03Z,web-01,",
+ "extra13": "Q: What are the main differences between TCP and UDP?\nA:",
+ "extra22": "class LRUCache:\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self.data = {}\n",
+ "extra23": "# Troubleshooting guide: database replication lag\n\n## Symptoms\n\n- Replicas report seconds_behind_master above 30\n- Read-your-writes failures after deploys\n\n## Checks\n\n1.",
+ "extra24": "Name,Department,Start date,Salary\nAda Lovelace,Research,2021-03-01,98000\nGrace Hopper,Engineering,2019-07-15,112000\nAlan Turing,",
+ "extra28": "In mathematics, a group is a set equipped with an operation that combines any two elements to form a third element. To be a group, the operation must satisfy",
+ "extra29": "Release notes v3.2.0\n\n### Features\n\n- Added streaming exports\n- Added role-based access control\n\n### Fixes\n\n-"
+}

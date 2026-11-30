@@ -1,0 +1,59 @@
+graph launches on the engine thread: 127 kernels 360312 memcpy 13823 memset 893
+rounds analysed: 40
+period       median     20.960  mean     21.873
+win_span     median     19.411  mean     19.535
+win_busy     median     19.228  mean     19.353
+win_n        median   2887.000  mean   2818.125
+launch_lat   median      1.410  mean      1.229
+post_gap     median      0.008  mean      0.009
+mid_span     median      0.237  mean      0.933
+mid_busy     median      0.147  mean      0.677
+mid_n        median     39.000  mean    111.325
+mid_biggap   median      0.019  mean      0.154
+pre_gap      median      1.300  mean      1.396
+win_span 3.3..19.4 ms: n=13 period 19.26 win_busy 17.91 mid_span 0.22 mid_busy 0.14 post_gap 0.007 pre_gap 0.958
+win_span 19.4..19.4 ms: n=13 period 20.83 win_busy 19.22 mid_span 0.24 mid_busy 0.15 post_gap 0.008 pre_gap 1.177
+win_span 19.4..27.9 ms: n=14 period 25.27 win_busy 20.82 mid_span 2.24 mid_busy 1.67 post_gap 0.012 pre_gap 2.006
+WINDOW kernels (per round) total ms/round 37.403
+    12.820 ms  x  245.7  avg     52.2 us  moe_gemv_kernel
+     7.606 ms  x  282.5  avg     26.9 us  linear_kernel
+     3.496 ms  x  122.8  avg     28.5 us  down_combine_kernel
+     2.346 ms  x  122.8  avg     19.1 us  gateup_epilogue_kernel
+     2.272 ms  x  390.0  avg      5.8 us  lin_narrow_kernel
+     1.585 ms  x   46.8  avg     33.9 us  attn_kernel
+     1.324 ms  x   46.8  avg     28.3 us  merge_kernel
+     1.023 ms  x  405.4  avg      2.5 us  rot_in_kernel
+     0.985 ms  x  281.4  avg      3.5 us  rot_out_kernel
+     0.545 ms  x   46.8  avg     11.7 us  select_kernel
+     0.475 ms  x  122.8  avg      3.9 us  own_remap_kernel
+     0.456 ms  x   93.6  avg      4.9 us  conv_kernel
+     0.446 ms  x   70.2  avg      6.4 us  mix_raw_kernel
+     0.332 ms  x   46.8  avg      7.1 us  mix_kernel
+BETWEEN-WINDOWS kernels (drafter, commit; per round) total ms/round 1.203
+     0.317 ms  x    6.3  avg     50.4 us  moe_gemv_kernel
+     0.271 ms  x   13.2  avg     20.5 us  linear_kernel
+     0.094 ms  x    3.1  avg     29.7 us  down_combine_kernel
+     0.077 ms  x    3.1  avg     24.5 us  gateup_epilogue_kernel
+     0.072 ms  x   10.0  avg      7.2 us  lin_narrow_kernel
+     0.047 ms  x   16.4  avg      2.8 us  rot_in_kernel
+     0.043 ms  x    1.2  avg     35.8 us  attn_kernel
+     0.037 ms  x    1.2  avg     30.4 us  merge_kernel
+     0.033 ms  x   13.2  avg      2.5 us  rot_out_kernel
+     0.030 ms  x    2.0  avg     15.0 us  mix_norm_kernel
+     0.024 ms  x    3.0  avg      8.1 us  ctx_kv_kernel
+     0.016 ms  x    1.2  avg     13.4 us  select_kernel
+     0.016 ms  x    2.4  avg      6.5 us  conv_kernel
+     0.015 ms  x    3.1  avg      4.9 us  own_remap_kernel
+engine-thread CUDA API ms per round (windows [we-3ms, next ws+0.2ms]):
+     0.932  cudaGraphLaunch_v10000
+     0.357  cudaLaunchKernelExC_v11060
+     0.289  cudaStreamSynchronize_v3020
+     0.229  cudaGraphInstantiate_v12000
+     0.031  cudaGraphDestroy_v10000
+     0.028  cudaMemcpyAsync_v3020
+     0.021  cudaMemcpy_v3020
+     0.006  cudaStreamWaitEvent_v3020
+     0.006  cudaEventRecord_v3020
+     0.005  cudaLaunchKernel_v7000
+     0.001  cudaStreamEndCapture_v10000
+     0.001  cudaMemGetInfo_v3020

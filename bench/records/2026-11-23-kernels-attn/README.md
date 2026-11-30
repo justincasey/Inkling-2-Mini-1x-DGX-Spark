@@ -81,10 +81,3 @@ already the Mini kernels'**; no knob changed, `oracle/tests/test_emulation.py` p
 
 `raw/*.txt` the four final runs and the node status; `real/attn_real.bin` + `real/README.txt` the real-tensor fixture; `tools/real_dump.py`
 its generator (needs the pack by HTTP range reads or a local copy; `--stage capture` then `--stage emit`, `--check FILE`).
-
-
-## Public copy
-
-`real/attn_real.bin` (6,392,859 bytes, sha256
-`23ee74d4cfb826acfc57b940839b4346e84a495bb7da943cc3f8987b30b677e5`) holds real weight tensors of the pack and values computed on them. It is not in this
-public repository (no model weights or derivatives are published). `real/README.txt` documents its layout; `tools/real_dump.py` regenerates it from the public pack.

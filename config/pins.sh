@@ -14,10 +14,7 @@ MANIFEST_SHA256=ebaac398d3e25a2c6756304ce42cfaea3d5222fa46a383f581f633447b2f0875
 REXL3_UPSTREAM=https://github.com/REXL3/REXL3.git
 REXL3_UPSTREAM_BASE=02ef8cba920e1a86b911c6e20c248c43724ddd66
 REXL3_FORK=https://github.com/justincasey/REXL3.git
-# PUBLIC PIN (this copy of the repository): the head of the clean 46-topic, 185-commit series on the fork, branch `inkling2-mini`.
-# Every record in bench/records/ was measured at the private development head 59d08a9c5e9f9d3ce96ed9d2353c68b70169cc1a, whose tree
-# equals this commit's except for 25 weight-derived test files that cannot be redistributed (README, "The engine pin in this copy").
-REXL3_COMMIT=fb5e3a7bbe590db3dc7ac039dd44fe751b92e3fc
+REXL3_COMMIT=59d08a9c5e9f9d3ce96ed9d2353c68b70169cc1a
 RUST_TOOLCHAIN=1.89.0
 
 # The GPU SM clock cap, MHz. Hardware protection, non-negotiable (owner, 2026-11-23): in place whenever any work runs on a node. The controller

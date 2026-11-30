@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-O=/tmp/fuse/fin2; mkdir -p $O; cd $HOME/projects/inkling2-mini-k-fuse
+O=/tmp/fuse/fin2; mkdir -p $O; cd /Users/justin/projects/inkling2-mini-k-fuse
 ./inkling2mini.sh start > $O/start.log 2>&1 || { tail -5 $O/start.log; exit 1; }
 python3 bench/tools/gates.py spec $O/gates-spec.json > $O/gates-spec.out 2>&1
 python3 bench/tools/gates.py cache $O/gates-cache.json > $O/gates-cache.out 2>&1

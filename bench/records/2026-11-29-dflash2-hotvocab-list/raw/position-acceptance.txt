@@ -1,0 +1,5 @@
+# per-position draft acceptance from /metrics deltas over the same 73-prompt run (mode=greedy)
+arm            p1      p2      p3    p1 verifies
+list 144K   0.6858  0.4487  0.2979      7790
+off (full)  0.6959  0.4588  0.3100      7688
+delta        -0.0101 -0.0101 -0.0121     +102

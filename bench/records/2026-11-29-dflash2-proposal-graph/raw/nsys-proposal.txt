@@ -1,0 +1,21 @@
+
+ ** CUDA API Summary (cuda_api_sum):
+
+ Time (%)  Total Time (ns)  Num Calls   Avg (ns)     Med (ns)    Min (ns)    Max (ns)   StdDev (ns)              Name             
+ --------  ---------------  ---------  -----------  -----------  ---------  ----------  -----------  -----------------------------
+     85.7    3,634,033,104        690  5,266,714.6        600.0        304  34,787,536  9,724,964.7  cudaStreamSynchronize        
+      5.8      245,486,016        131  1,873,939.1  1,540,000.0  1,347,696   4,684,448    611,143.2  cudaGraphLaunch_v10000       
+      2.7      114,120,528     28,636      3,985.2      2,384.0        656  21,683,568    139,481.3  cudaLaunchKernelExC_v11060   
+      2.1       87,255,392     18,676      4,672.1      2,848.0        816  10,349,712     91,424.1  cudaLaunchKernel             
+      1.7       73,600,048      1,482     49,662.7      6,816.0      3,152  24,552,928    640,659.9  cudaMemcpy                   
+
+--- kernel totals for the kernels the proposal launches (Draft::propose_batch: 35 fp4 GEMVs, 10 norms, 1 head, topk, selector walk)
+      5.6      328,984,002     54,400      6,047.5      5,632.0      2,752    146,688      3,134.2  void <unnamed>::lin_narrow_kernel<(int)1>(const __nv_bfloat16 *, int, const __nv_bfloat16 *, int, i…
+      0.1        5,704,960      4,775      1,194.8      1,152.0        960     20,064        716.2  <unnamed>::f16_to_bf16_k(const unsigned short *, unsigned short *, int)                             
+      0.1        5,073,600         94     53,974.5     54,144.0     45,280     94,624      6,567.5  void <unnamed>::topk_stage1_k<(int)16>(const unsigned short *, unsigned long *, int, int, int, int) 
+      0.1        4,128,160      1,535      2,689.4      2,496.0      2,336     25,472      1,042.3  void <unnamed>::rmsnorm_k<(bool)0>(const unsigned short *, const unsigned short *, const float *, u…
+      0.0          589,376         94      6,270.0      6,176.0      6,112     14,528        863.4  void <unnamed>::topk_stage2_k<(int)16>(const unsigned long *, int *, float *, int, int)             
+
+--- window graphs already in use:
+      5.8      245,486,016        131  1,873,939.1  1,540,000.0  1,347,696   4,684,448    611,143.2  cudaGraphLaunch_v10000       
+      0.9       39,244,624          4  9,811,156.0  9,933,936.0  8,268,320  11,108,432  1,330,234.4  cudaGraphInstantiate_v12000  

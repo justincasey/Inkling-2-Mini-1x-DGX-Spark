@@ -1,0 +1,81 @@
+{
+ "name": "extharness-foldread",
+ "date": "2026-11-29",
+ "gate": "extharness-foldread",
+ "result": "fail",
+ "node": "node-1",
+ "recipe": {
+  "commit": "748bbc4d6399db2d515de5eab2ab4888ddf1aca5",
+  "dirty_files": [
+   "tests/test_recipe.sh",
+   "bench/records/2026-11-29-qkv-baseline/",
+   "bench/tools/conc_fill.py",
+   "config/profiles/wide16.env",
+   "config/profiles/wide32.env",
+   "config/profiles/wide8.env",
+   "docs/RECON-2026-11-28.md"
+  ]
+ },
+ "pack": {
+  "repo": "vcruz305/Inkling-2-Mini-SAGE-REXL3-4.23bpw",
+  "revision": "44c78c9d229b43dd45e41506071b9f5f939bed44",
+  "dir": "/home/spark/models/Inkling-2-Mini-SAGE-REXL3-4.23bpw"
+ },
+ "engine": {
+  "commit": "9f4fcbea46ee7687f72297bf073210e8491d9640",
+  "sha256": "259bce8c16362b15f2bddabb9171731c746c8283b6501836d3f0d56f12fe9cdb",
+  "pinned_commit": "59d08a9c5e9f9d3ce96ed9d2353c68b70169cc1a",
+  "lab_build": true,
+  "dirty": false,
+  "upstream_base": "02ef8cba920e1a86b911c6e20c248c43724ddd66"
+ },
+ "gate_fail_reason": "the premise does not hold: the proposal s 1,508.7 us launch is linear_kernel<K2=12 (6 bits), ...> grid 1571, i.e. a 6-bit 201,088-wide EXL3 read of 347.5 MB at 230 GB/s (the node ceiling is 240); the bf16 fold (103.0 MB) is read by slim_pick/slim_scan at ~270 GB/s. No kernel change can beat the floor, so the item is closed with no engine change",
+ "baseline": {
+  "harness": "/tmp/extharness (Main run)",
+  "all_geomean": 70.89,
+  "median": 68.28,
+  "step_ms": 31.96,
+  "tokens_per_step": 2.179,
+  "ttft_ms": 137,
+  "categories": {
+   "agentic": 79.7,
+   "code": 81.9,
+   "longctx": 78.1,
+   "multilingual": 56.1,
+   "prose": 59.3,
+   "structured": 75.7
+  },
+  "reference": {
+   "the benchmark author_all": 73.7,
+   "the benchmark author_step_ms": 39.85,
+   "the benchmark author_tokens_per_step": 2.94,
+   "frankengine_exact": 76.8
+  }
+ },
+ "tests": [
+  {
+   "bin": "none (no engine change)",
+   "filter": "the tree is byte-identical to the baseline run",
+   "passed": 0,
+   "failed": 0
+  }
+ ],
+ "metrics": {
+  "all_geomean": 70.89,
+  "step_ms": 31.96,
+  "proposal_us": 3249.5,
+  "big_launch_us": 1508.7,
+  "big_launch_k2": 12,
+  "big_launch_bytes": 347500000.0,
+  "big_launch_gb_s": 230.0,
+  "node_ceiling_gb_s": 240.0,
+  "fold_mb": 103.0,
+  "fold_read_gb_s": 270.0
+ },
+ "results": [
+  {
+   "what": "the proposal graph s kernels with their template widths",
+   "file": "raw/proposal-kernels.txt"
+  }
+ ]
+}

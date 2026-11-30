@@ -1,0 +1,11 @@
+PROBE tool-call reply: 72 token ids
+PROBE plain reply    24 ids: ok  400  503    0  other   0  (of 400, 8 threads)
+PROBE plain reply    44 ids: ok  400  503    0  other   0  (of 400, 8 threads)
+PROBE plain reply    60 ids: ok  400  503    0  other   0  (of 400, 8 threads)
+PROBE plain reply    64 ids: ok  382  503   18  other   0  (of 400, 8 threads)
+PROBE plain reply    65 ids: ok  385  503   15  other   0  (of 400, 8 threads)
+PROBE plain reply    74 ids: ok  366  503   34  other   0  (of 400, 8 threads)
+PROBE plain reply   104 ids: ok  323  503   77  other   0  (of 400, 8 threads)
+PROBE plain reply   304 ids: ok  194  503  206  other   0  (of 400, 8 threads)
+PROBE plain reply  1004 ids: ok  190  503  210  other   0  (of 400, 8 threads)
+PROBE tool-call reply    72 ids: ok  378  503   22  other   0  (of 400, 8 threads)

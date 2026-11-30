@@ -81,7 +81,7 @@ PASS the word SAGE appears only in pack ids or in the one allowed sentence
     SAGE hit commit b7c1367a: 1 (pack ids 1, allowed sentence 0)
     SAGE hit commit 9c19df90: 1 (pack ids 1, allowed sentence 0)
     SAGE hit commit f210f569: 1 (pack ids 1, allowed sentence 0)
-PASS no internal project or lab name (internal project names, lab host names, personal e-mail) in added lines and messages
+PASS no internal project or lab name (CYBERFROST, RED-SNOW, mentatd, glm53-flash-*, dgx-head, dgx-worker, recipes/, spark host names, personal e-mail) in added lines and messages
 PASS licence: no added line says code was copied or ported from vLLM, transformers or another source (239 citing lines in 71 places, listed in .export/licence-scan.txt)
 PASS the series adds 55 changelog fragments, all well formed (name, headings, not empty)
 PASS every topic with a FEAT or FIX commit adds or updates a changelog fragment

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # session.sh TAG: shipping-defaults server session: start, exactness record, bench decode (warm-up + measured), specbench, stop
-TAG=$1; O=/tmp/fuse/$TAG; mkdir -p $O; cd $HOME/projects/inkling2-mini-k-fuse
+TAG=$1; O=/tmp/fuse/$TAG; mkdir -p $O; cd /Users/justin/projects/inkling2-mini-k-fuse
 ./inkling2mini.sh start > $O/start.log 2>&1 || { tail -5 $O/start.log; exit 1; }
 python3 bench/tools/exactness.py record $O/exactness.json --max-tokens 128 --label "$TAG" > $O/exactness.out 2>&1
 ./inkling2mini.sh bench decode > $O/bench-decode-warm.log 2>&1

@@ -1,0 +1,199 @@
+{
+ "name": "moe-occupancy",
+ "date": "2026-11-29",
+ "gate": "moe-occupancy",
+ "result": "pass",
+ "node": "node-1",
+ "recipe": {
+  "commit": "748bbc4d6399db2d515de5eab2ab4888ddf1aca5",
+  "dirty_files": [
+   "tests/test_recipe.sh",
+   "bench/records/2026-11-29-qkv-baseline/",
+   "bench/tools/conc_fill.py",
+   "config/profiles/wide16.env",
+   "config/profiles/wide32.env",
+   "config/profiles/wide8.env",
+   "docs/RECON-2026-11-28.md"
+  ]
+ },
+ "pack": {
+  "repo": "vcruz305/Inkling-2-Mini-SAGE-REXL3-4.23bpw",
+  "revision": "44c78c9d229b43dd45e41506071b9f5f939bed44",
+  "dir": "/home/spark/models/Inkling-2-Mini-SAGE-REXL3-4.23bpw"
+ },
+ "engine": {
+  "commit": "169fbfe46d5a25b552112a57f6d05e009f888630",
+  "sha256": "277dba9e69a16f73acd8ce2b7e2cace9da5d6fd1d9e014a426d9dd983e678b22",
+  "pinned_commit": "59d08a9c5e9f9d3ce96ed9d2353c68b70169cc1a",
+  "lab_build": true,
+  "dirty": false,
+  "upstream_base": "02ef8cba920e1a86b911c6e20c248c43724ddd66",
+  "version": {
+   "version": "0.1.1",
+   "commit": "169fbfe46d5a25b552112a57f6d05e009f888630",
+   "system_fingerprint": "fp_169fbfe46d5a_86c56b82_cb1311",
+   "nvcc": "13.0.88",
+   "cuda_arch": "sm_121",
+   "kernel_hash": "86c56b822a04bcc0",
+   "cudart": "13.0",
+   "cuda_driver": "13.0",
+   "cublas": "13.1.1"
+  }
+ },
+ "gpu_clock_sm_max": "2190 MHz, 3003 MHz",
+ "config": {
+  "PROFILE": "bootstrap",
+  "PROFILE_MEASURED": "1",
+  "SERVED_NAME": "inkling-2-mini-1x-dgx-spark",
+  "PORT": "8000",
+  "MAX_MODEL_LEN": "262144",
+  "SLOTS": "4",
+  "KV_TOKENS": "1048576",
+  "PREFILL_CHUNK": "4096",
+  "SPEC": "dspark",
+  "PREFIX_CACHE": "on",
+  "VISION": "on",
+  "MEMORY_FLOOR_GIB": "",
+  "EXTRA_FLAGS": "",
+  "EXTRA_ENV": "REXL3_INKLING2_LOOP_GLUE=gainforget",
+  "GPU_CLOCKS": "2200",
+  "GUARD_START_MIB": "2048",
+  "GUARD_MIB": "1024",
+  "GUARD_SWAP_MAX_MIB": "64",
+  "GUARD_SWAP_AVAIL_MIB": "8192",
+  "DROP_CACHES_EVERY_S": "0"
+ },
+ "serve": {
+  "ssh_user": "spark",
+  "command": "exec env -i HOME=/home/spark USER=spark LOGNAME=spark PATH=/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin RUST_BACKTRACE=1 REXL3_INKLING2_LOOP_GLUE=gainforget /home/spark/inkling-2-mini-1x-dgx-spark/bin/rexl3-serve --model /home/spark/models/Inkling-2-Mini-SAGE-REXL3-4.23bpw --max-model-len 262144 --slots 4 --kv-tokens 1048576 --prefill-chunk 4096 --kv-dtype int8 --spec dspark --prefix-cache on --allow-unvalidated-pack --served-model-name inkling-2-mini-1x-dgx-spark --host 0.0.0.0 --port 8000"
+ },
+ "tests": [
+  {
+   "bin": "./inkling2mini.sh engine-test host",
+   "filter": "gb-model families::inkling2+inkling2_loop, gb-cuda inkling2, gb-server formats::inkling2, inkling2_format",
+   "passed": 190,
+   "failed": 0
+  },
+  {
+   "bin": "./inkling2mini.sh engine-test goldens",
+   "filter": "golden attn, golden ops, golden moe, golden vision",
+   "passed": 5,
+   "failed": 0
+  },
+  {
+   "bin": "cargo test -p gb-cuda --test inkling2_moe",
+   "filter": "the MoE suite at the 64-column default (mul1_prefill_equals_decode_at_k4_and_k5, prefill_equals_decode_and_rows_are_invariant, partial_equals_the_float64_reference, graph_replay_equals_eager, prefill_with_tight_class_grids_equals_decode, four_rank_banks_sum_to_the_tp4_result, golden_inkling2_moe_hashes)",
+   "passed": 8,
+   "failed": 0
+  },
+  {
+   "bin": "cargo test -p gb-cuda --test inkling2_moe",
+   "filter": "the same suite with REXL3_MOE_GEMV_COLS=128",
+   "passed": 8,
+   "failed": 0
+  },
+  {
+   "bin": "./inkling2mini.sh bench spec",
+   "filter": "spec (drafted == serial, concurrent == solo)",
+   "passed": 1,
+   "failed": 0
+  },
+  {
+   "bin": "./inkling2mini.sh bench decode",
+   "filter": "pin (2048 tokens == bench/reference.json)",
+   "passed": 1,
+   "failed": 0
+  }
+ ],
+ "metrics": {
+  "step_us_r1_before": 19087.0,
+  "step_us_r1_after": 18959.0,
+  "step_us_r1_delta": -128.0,
+  "step_us_r8_before": 32762.7,
+  "step_us_r8_after": 32594.0,
+  "step_us_r8_delta": -169.0,
+  "moe_gemv_us_per_window_r1_before": 12019.0,
+  "moe_gemv_us_per_window_r1_after": 11130.0,
+  "moe_gemv_us_per_window_r8_before": 24942.0,
+  "moe_gemv_us_per_window_r8_after": 23580.0,
+  "moe_gateup4_median_us_before": 67.25,
+  "moe_gateup4_median_us_after": 59.58,
+  "moe_down4_median_us_before": 49.79,
+  "moe_down4_median_us_after": 47.04,
+  "moe_5bit_share_of_gemv_us_r1": 0.36,
+  "decode_c1_tok_s": 90.783,
+  "decode_mean4_tok_s": 90.783,
+  "decode_c1_tok_s_before": 91.604,
+  "decode_c4_tok_s": 114.952,
+  "decode_c8_tok_s": 142.649
+ },
+ "results": [
+  {
+   "what": "step at 1 and 8 rows, 100 replayed windows, 3 boots a side",
+   "engine": "169fbfe46d5a",
+   "r1_before_us": [
+    19093,
+    19068,
+    19100
+   ],
+   "r1_after_us": [
+    18953,
+    18958,
+    18966
+   ],
+   "r8_before_us": [
+    32780,
+    32674,
+    32834
+   ],
+   "r8_after_us": [
+    32546,
+    32649,
+    32587
+   ],
+   "table": "raw/step-ab-final.txt"
+  },
+  {
+   "what": "the wider sweep on the lab binary (switch=64 vs off, and 32)",
+   "files": [
+    "raw/step-ab-cols64.txt",
+    "raw/step-ab-cols32.txt"
+   ]
+  },
+  {
+   "what": "per-launch MoE GEMV, 1 and 8 rows, both widths",
+   "files": [
+    "raw/moe-kernels-r1-128.txt",
+    "raw/moe-kernels-r1-default.txt",
+    "raw/moe-kernels-r8-128.txt",
+    "raw/moe-kernels-r8-default.txt"
+   ]
+  },
+  {
+   "what": "per-launch MoE GEMV at 1, 2, 4, 8 rows before the change",
+   "files": [
+    "raw/moe-gemv-r1.txt",
+    "raw/moe-gemv-r2.txt",
+    "raw/moe-gemv-r4.txt",
+    "raw/moe-gemv-r8.txt"
+   ]
+  },
+  {
+   "what": "bench decode c=1, one boot a side",
+   "files": [
+    "raw/off128-decode",
+    "raw/on-decode"
+   ]
+  },
+  {
+   "what": "reply ids of the one-request prompt",
+   "sha256": "0f82aca66af91493b1ff401de5f1f7e3e24e14560df3f6f7e465dbc915b9947d",
+   "file": "raw/one-request-on.json"
+  },
+  {
+   "what": "rejected: 32-column blocks",
+   "r1_delta_us": -53,
+   "r8_delta_us": 420
+  }
+ ]
+}

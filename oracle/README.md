@@ -7,9 +7,11 @@ The oracle is an independent, deterministic CPU reference forward of the Inkling
 engine family. It was adapted from the Inkling-2-Small oracle (our own Apache-2.0 code) to the looped architecture, mixed-K
 EXL3 and TP1.
 
-Status (plan step 3.3, wave 1): the code, the synthetic tests and the EXL3 decode on **real tensors of this pack** are done.
-No fixture from the real pack exists yet: that is wave 2 ("Fixtures on the real pack" below). Nothing here ever needed the
-whole 14 GiB pack.
+Status: the code, the synthetic tests, the EXL3 decode on **real tensors of this pack**, the fixtures on the real pack
+("Fixtures on the real pack" below; record `bench/records/2026-11-23-oracle-fixtures/`) and the whole-forward comparison with the
+engine (`docs/ORACLE-GAP.md`) are done, and `scripts/loop_oracle.py` uses the oracle for the loop-rate study
+(`bench/records/2026-11-24-loop-oracle/`). Wave 1 never needed the whole 14 GiB pack (real tensors were fetched by range); the
+fixture job of wave 2 reads the staged pack by positional reads.
 
 ## Sources (pinned)
 
@@ -53,7 +55,7 @@ reading both: the message bank, the controllers, the per-pass state, the taps ov
 |---|---|
 | `inkling2_ref.py` | the model: `Inkling2LoopConfig`, `Visit`, rounding, ops, `Cache`, `Inkling2LoopRef.forward/layer/blend`, `generate`, `greedy`, `Emulation` |
 | `exl3.py` | EXL3 decode in numpy: codebooks (`3inst`, `mcg`, `mul1`), K read from the trellis (`bits_from_trellis`), trellis unpack, Hadamard rotations, dense decode, column slabs (`decode_cols`), layer forward |
-| `exl3dq/` | Rust CLI over REXL3's CPU decoder `gb-exl3` (path dependency on `../../../REXL3/crates/exl3` (a clone of the engine repository, `https://github.com/justincasey/REXL3`, checked out at `REXL3_COMMIT`, next to this recipe; read-only; AGPL-3.0-only, see `NOTICE`)): `table`, `groups`, `wq`, `dense`, `strip`, `forward`; used for cross-checks only |
+| `exl3dq/` | Rust CLI over REXL3's CPU decoder `gb-exl3` (path dependency on `/Users/justin/projects/rexl3-inkling2-loop/crates/exl3`, read-only): `table`, `groups`, `wq`, `dense`, `strip`, `forward`; used for cross-checks only |
 | `pack.py` | pack folder as weight and expert sources: index-driven positional reads, EXL3-dense weights decoded on read (`PackWeights`, optional LRU `cache_bytes`), `PackIndex(files=…)` for the drafter shard, `PackExperts` with an optional worker pool |
 | `st.py` | minimal safetensors reader and writer |
 | `gen_fixtures.py` | target fixture generator over a pack folder |
@@ -79,7 +81,7 @@ The suite needs `cargo` (toolchain 1.89, pinned in `exl3dq/rust-toolchain.toml`)
 run builds `exl3dq`. `.venv`, `.cache` and `exl3dq/target` are git-ignored. Every test is deterministic (fixed seeds), uses
 no network and no pack, and none is skipped.
 
-Last full run for this document: `168 passed in 17.47s` (Mac, Python 3.12.11, torch 2.14.1).
+Last full run for this document: `242 passed in 33.11s` (Mac, Python 3.12.11, torch 2.14.1, numpy 2.5.5).
 
 What the tests cover (file: point):
 
@@ -111,6 +113,18 @@ What the tests cover (file: point):
 - **`test_emulation.py`, `test_teacher_force.py`**
   - The engine-emulation options; teacher forcing per pass on synthetic dumps (a clean dump passes, each altered plane fails in
     its own pass only; `blocks_for`, `bank_for`); `compare.py`; `gen_fixtures.py --verify-recompute` on a tiny pack.
+- **`test_dense_fp16.py`, `test_expert_skip.py`**
+  - `Emulation.dense_fp16`: the rotated input of every dense EXL3 linear (attention q, r, gate, k, v, `wo`, the unembed) rounded to fp16 before the W_q product, as the engine's dense kernels do; the unembed probe is exact against an engine.
+  - The B lane's expert skipping option: off is bit-identical to the oracle without it, the dropped set equals the rule on crafted weights, renormalisation keeps the row sum, the top pick is never dropped, and the experts are asked for exactly the kept picks.
+- **`test_engine_gap.py`, `test_oracle_gap_summary.py`**
+  - `engine_gap.py` on small synthetic planes: exact statistics of a known perturbation, argmax and top-2 bookkeeping, router flips with their margins, the groups of a prompt past the window, and the assembly of a server's dump directory.
+  - `oracle_gap_summary.py`: an engine as close to the oracle as the oracle's two numerics are to each other passes every check; an argmax difference at a wide margin, router flips far above the floor, a hidden plane past the limit and a greedy divergence each fail their own check and no other.
+- **`test_verify_recompute.py`**
+  - `gen_fixtures.py --verify-recompute` and `--verify-exact`: cached == recompute compares the planes the right way (identical runs pass; a one-ulp logit flip passes the tolerant check and fails the exact one; the bound is two ulps; an argmax flip, a changed route or a differing bf16 plane fails).
+- **`test_skip_study.py`**
+  - `skip_study.py`'s statistics on hand-made planes: the pass-to-layer map, the pick, mass and byte arithmetic of the rule, the union rule of a window, KL, flips and the route-flip count.
+- **`test_finalize_fixtures_record.py`**
+  - `finalize_fixtures_record.py` on a synthetic copy of the node's fixtures tree: every verification passes on a good tree and each one fails by name when its condition is broken; node addresses are scrubbed; the record passes the ladder's record checker.
 
 ## Rounding points
 
@@ -128,9 +142,10 @@ lane's `PORT-SPEC.md` and `NUMERICS.md` are the prose for the same points. The r
 | expert down output, weighted sum over experts | float64 then one bf16 store (no all-reduce at TP1) |
 
 HF computes the experts' down outputs and the attention probabilities in bf16; the oracle (like the Small oracle) keeps them
-in float64 until the engine's own storage point. `Emulation` reproduces the engine's three lossy kernel choices (int8 KV on the
-global passes, bf16 P, fp16 expert GEMM inputs); its tile and chunk sizes are the Small kernels' (`inkling2_attn.cu`) and must
-be re-checked against the Mini kernels when they exist.
+in float64 until the engine's own storage point. `Emulation` reproduces the engine's four lossy kernel choices (int8 KV on the
+global passes, bf16 P, fp16 expert GEMM inputs, fp16 rotated inputs of the dense EXL3 linears); its tile and chunk sizes are the
+engine kernel's (`TILE = 64`, `CK` = 512 on global and 256 on local layers in `inkling2_attn.cu` at the pin, whose header says the
+Mini keeps the Small's sizes).
 
 ## EXL3 decode and the real-tensor check
 
@@ -155,10 +170,10 @@ Measured on the Mac with real groups (one process, no cache): reading and unpack
 0.07 s, an expert FFN on 1 or 16 rows well under 0.01 s afterwards, the effective weight of a K=6 2304 x 3072 attention
 linear 0.40 s.
 
-## Fixtures on the real pack (wave 2: running; the first fixtures and the timings are in `bench/records/`)
+## Fixtures on the real pack (wave 2: done; the fixtures' record and timings are in `bench/records/2026-11-23-oracle-fixtures/`)
 
-The pack is not downloaded in wave 1. In wave 2 it is staged once on one node (plan step 2.4) and the oracle runs there on the
-CPU only, niced, in a node window under the protocol of the execution plan (the Small TP4 group is production; nothing here
+The pack was not downloaded in wave 1. In wave 2 it was staged once on one node (plan step 2.4) and the oracle ran there on the
+CPU only, niced, in a node window under the protocol of the execution plan (the Small TP4 group was production then; nothing here
 may start on a node outside a window). Memory: the pack's tensors are read by positional reads, nothing is mmapped; one
 expert and one dense layer are resident at a time, plus whatever `--weight-cache-gib` holds.
 
@@ -182,9 +197,9 @@ tokenizer, past the 1,024 window).
 
 | Stage | Command (above) | Output | Cost |
 |---|---|---|---|
-| `spec` | `gen_fixtures.py --verify-recompute` | `fixtures/spec/` + `manifest.json` | measured on node-1: `chat-sky-effort0.9` 964 s + 620 s verification, `raw-counting` 581 s + 315 s, `raw-long-window` 922 s + 718 s; `chat-capital-effort0` 765 s generation (node-2, first run) |
-| `engine` | `gen_fixtures.py --emulate engine` (numerics_version 2: includes `dense_fp16`) | `fixtures/engine/` | measured on node-2 with the emulation of version 1 (no `dense_fp16`): `chat-capital-effort0` 834 s, `chat-sky-effort0.9` 1,035 s, about 9 to 10% above spec; the version-2 emulation and the other two prompts are not measured yet |
-| `dspark` | `gen_dspark_fixtures.py` (one case per spec fixture, 8 anchors each, plus the synthetic `long`) | `fixtures/dspark/` | not measured on the Mini; `--weight-cache-gib 10` keeps the 3.7 GB float64 unembed, which every proposal streams |
+| `spec` | `gen_fixtures.py --verify-recompute` | `fixtures/spec/` + `manifest.json` | measured on node-1: `chat-sky-effort0.9` 964 s + 620 s verification, `raw-counting` 582 s + 315 s, `raw-long-window` 922 s + 718 s; `chat-capital-effort0` 765 s generation (node-2, first run); 4,886 s for the stage (record `oracle-fixtures`) |
+| `engine` | `gen_fixtures.py --emulate engine` (numerics_version 2: includes `dense_fp16`) | `fixtures/engine/` | measured on node-1 (record `oracle-fixtures`): `chat-capital-effort0` 778 s, `chat-sky-effort0.9` 984 s, `raw-counting` 629 s, `raw-long-window` 929 s; 3,322 s for the stage |
+| `dspark` | `gen_dspark_fixtures.py` (one case per spec fixture, 8 anchors each, plus the synthetic `long`) | `fixtures/dspark/` | 45 s for the five cases on node-1 (record `oracle-fixtures`); `--weight-cache-gib 10` keeps the 3.7 GB float64 unembed, which every proposal streams |
 
 `--workers 3 --threads 4` is the setting measured on node-1 (three expert workers used about 5.5 to 6 cores each on its 20
 cores, `ps` during the diagnostic run of `bench/records/2026-11-23-oracle-cacheddiff/`); other settings were not compared.
@@ -260,8 +275,8 @@ logits. `tests/test_verify_recompute.py` pins the comparison rules.
 
 ## Tolerances
 
-`compare.py` and `teacher_force.py` carry the Small oracle's limits, marked in the code as **"Small oracle limits, to be
-re-measured on the Mini fixtures"**; the Mini's 48 passes (three times
+`compare.py` and `teacher_force.py` carry the Small oracle's limits, unchanged and marked in the code as **"Small oracle limits,
+kept"**; the Mini's 48 passes (three times
 the Small's routing depth per core layer) amplify differences about as much as the Small's did. The whole-forward comparison is written up in `docs/ORACLE-GAP.md` (plan step 6.3, record `2026-11-23-oracle-gap`): the limits above are
 not edited; the document proposes row-level limits for the free-running planes from the measurement and reports what the existing sets say
 (`GATES_ENGINE` fails as it did on the Small, `GATES_SPEC` misses its tie margin 0.1 by 0.003 to 0.007 on three rows).
@@ -277,9 +292,7 @@ not edited; the document proposes row-level limits for the free-running planes f
 
 ## Open items
 
-- Fixtures on the real pack (above) and the first engine comparison.
 - The vision tower is out of scope: the oracle refuses image placeholder ids.
-- `Emulation` parameters (attention tile and chunk sizes) are the Small kernels'.
 - HF's experts use a fused, interleaved `gate_up_proj`; the pack stores `gate_proj` / `up_proj` / `down_proj` as separate EXL3
   groups and the oracle reads those (the same arithmetic, so the layouts do not meet).
 

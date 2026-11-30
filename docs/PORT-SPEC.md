@@ -28,10 +28,10 @@ brackets, then a locator in backticks, for example [HFL] `modeling:1308-1449` is
 | PR181 | Open PR #69181 "[Perf][Model] Inkling 2: back only readable sconv-state blocks on SM12x": states that a step reads only the 3 conv positions before its first token; no model-semantics change | `vllm-project/vllm` pull 69181, head | `b8596d0dd78d441b1841c5557bffeb2d75da5dda` |
 | PR096 | Open PR #69096 "[Bugfix][Model] Avoid reshape_and_cache_flash in Inkling2 DSpark KV write": the drafter's KV write only; layout, slot mapping and scaling unchanged | `vllm-project/vllm` pull 69096, head | `6fab538568eb1c303fe5b4050cde423144f0517f` |
 | PACK | The pack under port: `config.json`, `generation_config.json`, `processor_config.json`, `tokenizer_config.json`, `chat_template.jinja`, `README.md` (the card), `intake/census.json` (10,075 modules of the two trunk shards) and the `mtp.safetensors` header (HTTP range read) | `vcruz305/Inkling-2-Mini-SAGE-REXL3-4.23bpw` (in this repo as `intake/`) | `44c78c9d229b43dd45e41506071b9f5f939bed44` |
-| BASE | The base model the pack quantizes. Its `config.json` equals the pack's except `quantization_config` (modelopt NVFP4 vs exl3) | `thinkingmachines/Inkling-2-Mini` | `6e7c8248f75265bdd4fbab5273304243b5d8c2cb` |
-| SMALL | The Small port spec, numerics and oracle (our own files, Apache-2.0): `docs/PORT-SPEC.md`, `docs/NUMERICS.md`, `oracle/inkling2_ref.py`, `oracle/dspark_ref.py`, `oracle/exl3.py` | `~/recipes/Inkling-2-Small-EXL3-4bpw-4x-DGX-Spark` (git, local) | `12337a2afc4fcf831a3feec08b75ea679ff7bd83` |
-| ENG | The engine tree the family is built in: branch `inkling2-loop` (upstream main `02ef8cb` plus the Small family). Reuse inventory (section 8) | `~/projects/rexl3-inkling2-loop` (git, local) | `82bbda060e0987794af263228c25f461ce44399f` |
-| RCP | This recipe at the commit the spec lane branched from: `docs/FIT.md`, `docs/ROOFLINE.md`, the execution plan | `~/recipes/Inkling-2-Mini-1x-DGX-Spark` (git, local) | `61382c75873a099bae9734cde9361cff50898210` |
+| BASE | The base model the pack quantizes, at the revision compared (the pack card names `6e7c8248f75265bdd4fbab5273304243b5d8c2cb`, which the Hub does not serve: `docs/DECISIONS.md`). Its `config.json` equals the pack's except `quantization_config` (modelopt NVFP4 vs exl3) and a top-level `dtype: bfloat16` that only the base declares (compared on 2026-11-24 at `b85c3cfa` and at `7a67ae23`: the same two differences) | `thinkingmachines/Inkling-2-Mini` `main` at `b85c3cfa` (committed 2026-11-21T22:23:18Z, the commit `docs/DECISIONS.md` compares; `main` was `7a67ae23` on 2026-11-24) | `b85c3cfa615fc413cc9af3379f491b963f3b586a` |
+| SMALL | The Small port spec, numerics and oracle (our own files, Apache-2.0): `docs/PORT-SPEC.md`, `docs/NUMERICS.md`, `oracle/inkling2_ref.py`, `oracle/dspark_ref.py`, `oracle/exl3.py` | `/Users/justin/recipes/Inkling-2-Small-EXL3-4bpw-4x-DGX-Spark` (git, local) | `12337a2afc4fcf831a3feec08b75ea679ff7bd83` |
+| ENG | The engine tree the family is built in: branch `inkling2-loop` (upstream main `02ef8cb` plus the Small family). Reuse inventory (section 8) | `/Users/justin/projects/rexl3-inkling2-loop` (git, local) | `82bbda060e0987794af263228c25f461ce44399f` |
+| RCP | This recipe at the commit the spec lane branched from: `docs/FIT.md`, `docs/ROOFLINE.md`, the execution plan | `/Users/justin/recipes/Inkling-2-Mini-1x-DGX-Spark` (git, local) | `61382c75873a099bae9734cde9361cff50898210` |
 
 Provenance rule (plan, Constraints): the engine's kernels are REXL3-original. HFL, VLM and the Small recipe's own files
 are read for what the model computes, never copied or paraphrased into kernel code. The HF files are Apache-2.0, the
@@ -590,7 +590,7 @@ step-by-step table; it applies with these changes:
 
 | Step | Mini detail | Tensors (census A.10) |
 |---|---|---|
-| Preprocess | Decode to RGB, composite alpha on an 8-px checkerboard (204 / 153), **no resize**, pad to a multiple of 40 px with raw value -1, one 40 x 40 cell = one LM token (grid rows x cols = ceil(H/40) x ceil(W/40)); `processor_config.json`: size 40 x 40, mean/std 0.5 ([HFS] `image_processing_inkling2.py:36-110`) | `processor_config.json` |
+| Preprocess | Decode to RGB, composite alpha on an 8-px checkerboard (204 / 153), **no resize**, pad to a multiple of 40 px with raw value -1, one 40 x 40 cell = one LM token (grid rows x cols = ceil(H/40) x ceil(W/40)); `processor_config.json`: size 40 x 40, mean/std 0.5 ([HFS] `image_processing_inkling2.py:34-98`) | `processor_config.json` |
 | Pixel norm | VLM: `bf16((v/255 - clip_mean)/clip_std')` then `2 (. * clip_std + clip_mean) - 1`; HF: `(v - 127.5)/127.5` in fp32 (UNKNOWN-7). The engine's host code already implements VLM's form ([ENG] `crates/vision/src/inkling2.rs:12-14, 52-55`) | |
 | Patch embed | `bf16(patch Wp^T)` `[1200 -> 1024]`, no bias. **BF16, not EXL3** (K = 1200 is not a multiple of 128; the engine pads it to 1216) | `backbone.embeddings.patch_embedding.weight` BF16 `[1024, 1200]` |
 | Pos embed | bilinear (align_corners = false) from the 32 x 32 grid to the image's native-patch grid; `hidden = bf16(bf16(patch) + bf16(interp))`; the CLS row is `class_embedding + cls_position_embedding` | `position_embedding` BF16 `[1024, 1024]`, `class_embedding`, `cls_position_embedding` BF16 `[1024]` |
@@ -701,8 +701,8 @@ Surveyed read-only on the engine tree [ENG] (branch `inkling2-loop`, nothing bui
 
 Each item says what is unclear and which source disagrees or is silent. `docs/NUMERICS.md` carries one resolution line for every id.
 
-- UNKNOWN-1: **Which reference is canonical when HFL and VLM differ.** HFL (eager, bf16 modules with fp32 islands) and VLM (fused kernels that "follow the reference
-  implementation") agree at every module boundary on storage dtype but differ inside ops (UNKNOWN-2 to 6). The Small spec took VLM as primary; this spec takes HFL as primary
+- UNKNOWN-1: **Which reference is canonical when HFL and VLM differ.** HFL (eager, bf16 modules with fp32 islands) and VLM (fused kernels; its DSpark module says its numerics "follow the reference
+  implementation's draft", [VLM] `n/dspark.py` docstring) agree at every module boundary on storage dtype but differ inside ops (UNKNOWN-2 to 6). The Small spec took VLM as primary; this spec takes HFL as primary
   and VLM for rounding where HFL is silent. Neither is bit-exact with EXL3 weights.
 - UNKNOWN-2: **Where the routing weight is applied.** HFL multiplies the `down` output by `w_j` and accumulates in fp32 ([HFL] `modeling:787-805`); VLM folds `w_j` into the activation
   and rounds `a * w` to bf16 before `down` ([VLM] `n/ops/activation.py:63-79`). The engine's combine already applies the weight after `down`.
@@ -748,7 +748,7 @@ Each item says what is unclear and which source disagrees or is silent. `docs/NU
 
 ## Appendix: commands
 
-Every command was run from the recipe root (`~/projects/inkling2-mini-spec`; the files `intake/files/config.json`, `intake/files/processor_config.json`, `intake/files/tokenizer_config.json` and `intake/census.json` are pinned to the pack revision) on 2026-11-22; the output below is what each command printed. A.7, A.11 and A.15 read the `mtp.safetensors` header with an HTTP range request at the pinned revision (nothing is downloaded beyond the header). The commands need `jq` and Python 3 with the standard library only.
+Every command was run from the recipe root (`/Users/justin/projects/inkling2-mini-spec`; the files `intake/files/config.json`, `intake/files/processor_config.json`, `intake/files/tokenizer_config.json` and `intake/census.json` are pinned to the pack revision) on 2026-11-22; the output below is what each command printed. A.7, A.11 and A.15 read the `mtp.safetensors` header with an HTTP range request at the pinned revision (nothing is downloaded beyond the header). The commands need `jq` and Python 3 with the standard library only.
 
 ### A.1 Text-config dimensions (one line, from `intake/files/config.json`)
 

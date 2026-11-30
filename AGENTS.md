@@ -24,9 +24,12 @@ This is a serving-recipe repository. A change is correct only when the pinned st
 
 ```bash
 bash tests/test_recipe.sh                            # static tests; the last line is `test_recipe: N passed, 0 failed`
-python3 -m py_compile scripts/*.py
+python3 tests/test_records.py                        # the record checker every node rung relies on
+python3 tests/test_bench.py && python3 tests/test_gates.py     # the bench tools and the gate rules
+python3 tests/test_loop_oracle.py && python3 tests/test_c4_model.py   # the loop oracle; the c=4 decode model
+python3 -m py_compile bench/*.py scripts/*.py tests/*.py
 python3 scripts/roofline.py | grep -F '**14.000**'   # resident total equals the card's 14.00 GiB
+python3 scripts/check_spec.py                        # the port spec's source table and unknowns (the ladder's `spec` rung); the last line is `check_spec: PASS ...`
 ```
 
-List only commands that exist in the tree. The bench-tool tests (`test_gates.py`, `test_bench.py`) join this block when plan
-step 5.5 writes the tools.
+List only commands that exist in the tree: each of these runs from a fresh clone.

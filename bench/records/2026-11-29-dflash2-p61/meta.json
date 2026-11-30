@@ -1,0 +1,61 @@
+{
+ "name": "dflash2-p61",
+ "date": "2026-11-29",
+ "gate": "dflash2-p61",
+ "result": "fail",
+ "node": "node-1",
+ "recipe": {
+  "commit": "748bbc4d6399db2d515de5eab2ab4888ddf1aca5",
+  "dirty_files": [
+   "tests/test_recipe.sh",
+   "bench/records/2026-11-29-qkv-baseline/",
+   "bench/tools/conc_fill.py",
+   "config/profiles/wide16.env",
+   "config/profiles/wide32.env",
+   "config/profiles/wide8.env",
+   "docs/RECON-2026-11-28.md"
+  ]
+ },
+ "pack": {
+  "repo": "vcruz305/Inkling-2-Mini-SAGE-REXL3-4.23bpw",
+  "revision": "44c78c9d229b43dd45e41506071b9f5f939bed44",
+  "dir": "/home/spark/models/Inkling-2-Mini-SAGE-REXL3-4.23bpw"
+ },
+ "engine": {
+  "commit": "9f4fcbea46ee7687f72297bf073210e8491d9640",
+  "sha256": "259bce8c16362b15f2bddabb9171731c746c8283b6501836d3f0d56f12fe9cdb",
+  "pinned_commit": "59d08a9c5e9f9d3ce96ed9d2353c68b70169cc1a",
+  "lab_build": true,
+  "dirty": false,
+  "upstream_base": "02ef8cba920e1a86b911c6e20c248c43724ddd66"
+ },
+ "gate_fail_reason": "stopped inside Phase A: the loader inventory and the reference semantics are in place, the forward (device mapping, the dynamic conv, the 5-layer stack, the 16-candidate selector) is not written; no acceptance was measured and none is estimated",
+ "phase": "A (not completed)",
+ "tests": [
+  {
+   "bin": "cargo test -p gb-model --test dflash2_p6",
+   "filter": "dflash2_checkpoint_inventory (the loader inventory: 81 tensors, every shape vs the config)",
+   "passed": 1,
+   "failed": 0
+  }
+ ],
+ "metrics": {
+  "tensors": 81,
+  "checkpoint_mb": 990.0,
+  "streamed_per_proposal_mb": 784.1,
+  "bf16_proposal_floor_us": 3257.0,
+  "acceptance_prose_measured": null,
+  "acceptance_code_measured": null,
+  "phase_reached": 1
+ },
+ "results": [
+  {
+   "what": "the dump the Phase A drive loop reads (planes and shapes)",
+   "file": "raw/dump-layout.txt"
+  },
+  {
+   "what": "the checkpoint inventory and the proposal floor",
+   "record": "2026-11-29-dflash2-p6"
+  }
+ ]
+}

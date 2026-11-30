@@ -1,0 +1,13 @@
+pick-800  [inkling-2-mini-1x-dgx-spark, unknown unknown, unknown]  mode full, 73 valid requests
+steps from stream (stream events: valid only if the server emits one event per engine step)
+category         n  tok/s                     tok/step                  client step ms*           
+agentic         12  79.7 [70.8, 89.9]         3.934 [2.599, 5.956]      49.33 [36.38, 66.89]      
+code            14  78.0 [72.1, 84.4]         2.906 [2.647, 3.190]      37.25 [36.24, 38.29]      
+longctx          9  78.0 [68.4, 89.1]         2.806 [2.353, 3.345]      35.95 [34.16, 37.84]      
+multilingual     8  57.1 [54.9, 59.3]         1.601 [1.382, 1.856]      28.07 [24.79, 31.77]      
+prose           18  66.5 [64.2, 68.7]         2.364 [2.237, 2.498]      35.58 [34.66, 36.51]      
+structured      12  75.6 [70.8, 80.8]         2.738 [2.490, 3.012]      36.21 [34.90, 37.57]      
+
+picks: dflash2=56 dspark=56
+prompt set harness-v1 (07dc37be5a53), mode full, max_tokens 256, T=0.0, effort low, conc 1, prime True, token boundary assumed
+

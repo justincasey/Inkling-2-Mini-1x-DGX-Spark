@@ -1,0 +1,15 @@
+# held-out coverage of a list built on the build halves (1.20-1.37M tokens a language); selection never sees the held half.
+# The free-form row is the ceiling a strip-aligned list is held to: the top-64K TYPES occupy 1,538 strips, so they are not
+# expressible through vocab_strips (which keeps whole 128-column strips), and no alignment is the list's own choice.
+size    cols   ranges  held en  held de  held pl  held zh   out en  out de  out pl  out zh   build en  build de  build pl  build zh
+  32K  32768      89  0.8162  0.7118  0.6975  0.7612   0.1838  0.2882  0.3025  0.2388   0.8156  0.7213  0.6995  0.7623
+  64K  65536     164  0.8974  0.8141  0.8127  0.8839   0.1026  0.1859  0.1873  0.1161   0.8977  0.8245  0.8151  0.8841
+  96K  98304     179  0.9473  0.8830  0.8919  0.9399   0.0527  0.1170  0.1081  0.0601   0.9475  0.8929  0.8939  0.9407
+ 128K 131072     168  0.9789  0.9370  0.9471  0.9719   0.0211  0.0630  0.0529  0.0281   0.9783  0.9439  0.9495  0.9726
+ 144K 147456     166  0.9868  0.9579  0.9686  0.9828   0.0132  0.0421  0.0314  0.0172   0.9860  0.9634  0.9707  0.9836
+
+free-form top-N types (no strip alignment):
+  32K en 0.9390  de 0.9598  pl 0.9759  zh 0.9847
+  64K en 0.9893  de 0.9941  pl 0.9960  zh 0.9960
+  96K en 0.9926  de 0.9948  pl 0.9964  zh 0.9975
+ 128K en 0.9926  de 0.9948  pl 0.9964  zh 0.9975

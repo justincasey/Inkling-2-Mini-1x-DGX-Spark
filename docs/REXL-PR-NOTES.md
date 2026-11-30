@@ -1,13 +1,13 @@
 # Notes for a later submission into REXL
 
-Status (2026-11-24): the owner asked for the issue to be opened. The series head is the branch `inkling2-mini` of the owner's fork `justincasey/REXL3` and is offered to REXL as a `[finding]` issue (its URL is in the README); no pull request, no tag. The notes below are the analysis written before
+Status (2026-11-24): the owner asked for the issue to be opened: it is #196 (https://github.com/REXL3/REXL3/issues/196). The series head is the branch `inkling2-mini` of the owner's fork `justincasey/REXL3`; no pull request, and no tag for this series (the fork's older branches and tags are other work). The notes below are the analysis written before
 filing (2026-11-23, at the owner's request: "capture any notes we can use later for opening a PR into REXL"), kept as written except for these corrections, which came from reading the guide and the maintainers' replies at filing time:
 
 - the whole text diff is 3,001,584 bytes, 46 times GitHub's 65,536-character body limit (section 3 counted lines); #189 linked a gist and #141 a fork compare link; the issue uses the compare link and inlines the shared hunks;
 - upstream `main` is now `e496c51b`, 5 commits past the base; the overlap (18 files) and the 5 conflicted files are the same as at `aa63b03d`;
 - topics 1 to 17 of the series are #189's family (code-equal to `a73ff7a` apart from comments and release-note fragments); the Mini is topics 18 to 46;
 - the maintainers' replies on #95 and #141 show they use a patch as a reference and write their own implementation, crediting the author, and that they ask for small separable diffs first and shared-kernel changes last: the issue's reading order follows that;
-- no fork tag was pushed (the guide's Never list is not scoped to a repository); 8 of the 185 commit subjects do not satisfy `tools/check_pr_rules.py`'s title rule and were left as they are.
+- no fork tag was pushed for this series (the guide's Never list is not scoped to a repository); 8 of the 185 commit subjects do not satisfy `tools/check_pr_rules.py`'s title rule and were left as they are.
 
 Series mechanics live in `docs/ENGINE_EXPORT.md`; the numbers live in `bench/records/` and are indexed in section 4.
 
@@ -80,8 +80,8 @@ Sources: `CONTRIBUTING.md`, `AGENTS.md` and `.github/ISSUE_TEMPLATE/tester-fix-o
   the spec (`spec/`), with a `PROVENANCE:` line per commit; the export doc says whether `THIRD_PARTY_NOTICES.md` needs a line.
 - **Pin and filing are two commits of one tree.** The pin and every record name the dev head H (`inkling2-loop`, after the lane merges and one scrub
   commit of comments, docs and fragments). What would be filed is the series head (`engine/inkling2-export-work`: stacked `engine/<topic>` branches,
-  history rewritten to the rules). They differ by test data only: 25 files (10.8 MB) of goldens that are slices of real expert tensors or values
-  computed on them, which CONTRIBUTING section 8 says not to add. `.export/check.sh` proves the relation and `docs/ENGINE_EXPORT.md` has the
+  history rewritten to the rules). They differ by test data only: 25 files (10.8 MB) of goldens: 21 are values computed on real tensors of the pack (CONTRIBUTING section 8 says not to add "anything derived from" the weights) and 4 (2.1 MB) are attention-oracle outputs on synthetic inputs, withheld with them as large binary goldens.
+  `.export/check.sh` proves the relation and `docs/ENGINE_EXPORT.md` has the
   one-liner that shows it. **Never push the dev branch publicly** (it holds those 25 files); push only the series.
 - **Shared behaviour changes** (file these separately; `docs/ENGINE_EXPORT.md`, "What shared changes can alter other families"): the stop-string fix in
   `http.rs` (it changes `usage.completion_tokens` and the returned ids for every family); `return_token_ids` accepted on non-streamed completions
@@ -123,6 +123,7 @@ this file is typed by hand.
 | `kernels-draft` | `2026-11-23-kernels-draft` | node-1 | `ca8af5148858` | pass | 128 passed, 0 failed | commit_8_rows_ms = 0.18<br>f_rnn_bit_equal_to_oracle = True<br>fold_device_bytes = 103359232<br>int8_vs_bf16_plane_free_drafts_agree = 35/35 |
 | `kernels-moe` | `2026-11-22-kernels-moe` | node-1 | `b6a965455ebe` | pass | 50 passed, 0 failed | estimate.decode_token_moe_us_graph_rows1 = 8814.1<br>estimate.decode_token_moe_us_if_every_layer_were_layer0 = 7123.2<br>real_layer_0.rows1.eager_median_us = 172.9<br>real_layer_0.rows1.eager_min_us = 161.6 |
 | `kernels-vision` | `2026-11-23-kernels-vision` | node-2 | `41814cc4e724` | pass | 49 passed, 0 failed | batch_of_four_equals_each_alone_bitwise = True<br>bias_values_not_exact_in_fp16 = 3<br>bias_values_total = 211968<br>encode_ms_la_150x1000 = 17 |
+| `loop-oracle` | `2026-11-24-loop-oracle` | node-4 | `59d08a9c5e9f` | pass | 38 passed, 0 failed | controls_engine_match = 1010<br>controls_engine_positions = 1024<br>controls_none_match = 1005<br>controls_none_positions = 1024 |
 | `loop-probe` | `2026-11-23-final-loop-probe` | node-1 | `59d08a9c5e9f` | pass | 86 passed, 0 failed | greedy_identical_to_earlier_record = 34<br>greedy_prompts_compared = 34<br>loop_agentic_destructive_calls = 0<br>loop_agentic_prompts = 6 |
 | `markov-variants` | `2026-11-23-markov-variants` | node-2 | `761b14388d12` | pass | 7 passed, 0 failed | accepted_code_a = 1266<br>accepted_code_c = 1266<br>accepted_reasoning_a = 1074<br>accepted_reasoning_c = 1074 |
 | `memory` | `2026-11-23-final-memory` | node-1 | `59d08a9c5e9f` | pass | 8 passed, 0 failed | avail_ready_mib = 69301<br>bench_all_mem_min_gib = 67.6<br>floor_mib = 8192<br>free_after_gib = 101.27 |
@@ -135,6 +136,7 @@ this file is typed by hand.
 | `oracle-gap` | `2026-11-23-oracle-gap` | node-1 | `7da8c6134484` | pass | 138 passed, 0 failed | argmax_equal_fraction = 0.9976284584980237<br>greedy_tokens_equal = 64<br>greedy_tokens_total = 64<br>hidden_rel_l2 = 0.259781 |
 | `pin` | `2026-11-23-final-pin` | node-1 | `59d08a9c5e9f` | pass | 11 passed, 0 failed | pin_replies = 7<br>pin_replies_reproduced_at_pin = 0<br>reference_replies = 7<br>reference_vision_replies = 7 |
 | `process-tests` | `2026-11-23-process-tests-linux` | node-4 | `59d08a9c5e9f` | pass | 14 passed, 0 failed | cap_proof_lines = 2<br>process_tests_failed = 0<br>process_tests_passed = 14 |
+| `profile-pin` | `2026-11-24-profile-pin` | node-3 | `59d08a9c5e9f` | pass | 23 passed, 0 failed | bootstrap_decode_c1_tok_s = 90.939<br>bootstrap_decode_c4_tok_s = 113.42<br>bootstrap_decode_c8_tok_s = 132.234<br>bootstrap_decode_code_tok_s = 126.142 |
 | `quality-tools` | `2026-11-23-final-quality-tools` | node-1 | `59d08a9c5e9f` | fail | 148 passed, 3 failed | loop_agentic_destructive_calls = 0<br>loop_agentic_prompts = 6<br>loop_reasoning_loops = 0<br>loop_reasoning_prompts = 12 |
 | `review-fixes-a` | `2026-11-23-review-fixes-a` | node-1 | `87c39494e8ad` | pass | 182 passed, 0 failed | bootstrap_defaults_measured_ready_mib = 71557<br>bootstrap_defaults_process_mib = 46663<br>max_cacheauto_guard_min_mib = 12271<br>max_cacheauto_measured_ready_mib = 12452 |
 | `review-fixes-b` | `2026-11-23-review-fixes-b` | node-2 | `2e684eb7109f` | pass | 547 passed, 0 failed | drafter_million_positions_commit_seconds = 5.0<br>drafter_million_positions_partials = 257<br>drafts_accepted_on_chat_prompt_16_rounds = 24<br>quiet_window_median_ms = 24.1 |
@@ -175,18 +177,19 @@ this file is typed by hand.
   (`bench/records/2026-11-23-skip-study`). Do not describe any of these as achieved.
 - The tool-call gate of the final run is a recorded **fail** (`bench/records/2026-11-23-final-quality-tools/`): the 60 exact-answer questions are right, 25 of 28 tool schema cases pass (the three
   misses call `run_sql` before `create_order`; no invalid call and no unrequested destructive call), and in raw greedy text continuation 17 of 34 probe prompts loop (in reasoning mode none of 12).
+  An exact-arithmetic oracle teacher-forced over those 17 looping replies picks the engine's token at 8,665 of 8,704 positions (record `2026-11-24-loop-oracle`), so the loops do not come from the engine's kernels or arithmetic (an error that the engine and the oracle share would not show here); model against quantization is not separated.
   Sampled and reasoning chat decode is recorded once (`bench/records/2026-11-24-sampled-decode/`: drafted equals serial in 64 of 64 pairs, drafted 81 to 92 against about 53 tok/s serial on 16 prompts, four requests a cell); the all-chat c=4 mix is not re-measured.
 - The chat template needed a server change (the Jinja `generation` tag, `crates/server/src/template.rs`): a generic server change, tested
   against Hugging Face's environment (`docs/` and the chat tests), not against the other families' templates beyond their existing tests.
-- Open items in the plan's risk table: the fixed-cache memory prediction is optimistic by 1.35 GiB at the largest window with the drafter and
-  the tower; a pack without the vision tower is refused; `SPEC=auto` is untested; the vision block's bias values are not exactly
+- Open items in the plan's risk table: at `max` the plan predicted 12.28 GiB at ready and the process left 11.72 GiB (record `profile-pin`, the pin, shipping defaults), a guard minimum of 9.12 GiB, 1.12 GiB over the engine's floor; a pack
+  without the vision tower is refused; `SPEC=auto` is untested; the vision block's bias values are not exactly
   representable in fp16 for 3 of 211,968 values (worst absolute error 2.98e-8).
 - Host-build facts: on a host stub build `minicpmv4_7_boot` does not link (`posix_fadvise` does not exist on macOS; identical at the base `02ef8cb`,
   not ours). `pdl_order`, added by the series, did not link either and now carries `#![cfg(not(gb_no_cuda))]`. gb-server's `process` test
   `the_server_caps_its_malloc_arenas_...` failed at `crates/server/tests/process.rs:425` on macOS because it reads `/proc/<pid>/environ` (the host is
   Darwin); the Linux run of the whole `process` test binary (node-4, at the pin) is the record `process-tests-linux` in section 4.
-- The Mini's own GPU tests and goldens ran at the pin on one node (`engine-gpu-tests-pin`: nine test binaries, no failure); eight of those tests print "not run" for want of oracle fixtures that exist only in the lanes'
-  labs, and the final run's `engine-test goldens` are the Small's golden files, so the Mini's kernels have no fixture-complete run at the pin.
+- The Mini's own GPU tests and goldens ran at the pin on one node (`engine-gpu-tests-pin`: nine test binaries, no failure); eight of those tests printed "not run" for want of oracle fixtures, and a follow-up ran them at the pin with their real fixtures (`engine-gpu-tests-fixtures`: the six real-weight
+  oracle tests pass, two MoE benchmarks informational). The final run's `engine-test goldens` is still the Small's golden files only; extending it to the Mini's goldens is open.
 - The GPU SM clock cap of 2,200 MHz (hardware protection, see `AGENTS.md`) has been enforced by the tools since `5c34e19`, and every record of the final run carries its proof line (`raw/cap-proof.txt`). Older
   records do not all: `python3 scripts/records_index.py --cap-audit` classifies every GPU-node record (at close: the proof line in 25, only a clock sample taken when the record was written in 51, neither in 22;
   no sample is above 2,200 MHz). Records without the proof line rest on that sample or on the lane's own report, not on a lock proof; a few early lab runs of some lanes had no proof either and were discarded,
@@ -198,10 +201,10 @@ this file is typed by hand.
    pack is vcruz305's and CODEOWNERS are am423 and vcruz305: ask them first whether they want the series, in what form, and who files.
 2. **Delivery of a large patch** (section 3): fork-branch link, attached patch set, or one finding per topic.
 3. **Publishing.** Fork branches (`justincasey/REXL3`) are public once pushed; the CYBERFROST precedent pushed a head branch and a tag to the
-   fork, this series has not (no push, no tag). Decide whether, when and what; the dev branch never.
+   fork, this series pushed its head branch (`inkling2-mini`, 2026-11-24) and no tag. Decide whether and what more; the dev branch never.
 4. **Rebase onto v0.1.3** (section 2) and the full gate rerun that follows.
-5. **Goldens.** As built, none of the 25 weight-derived files joins the filed series; the alternative (`EXPORT_INCLUDE_GOLDENS=1`) puts 9.2 MB
-   compressed into it, against CONTRIBUTING section 8. The other test data (hash goldens, fixtures) joins; the snapshot is a sealed,
+5. **Goldens.** As built, none of the 25 withheld files joins the filed series (21 are values computed on real tensors, 4 are synthetic attention-oracle outputs, 2.1 MB); the alternative (`EXPORT_INCLUDE_GOLDENS=1`) puts 9.2 MB
+   compressed into it, against CONTRIBUTING section 8 for the 21. The 4 synthetic files could join alone as one more topic (they would make `inkling2_attn_oracle` pass on a host build). The other test data (hash goldens, fixtures) joins; the snapshot is a sealed,
    maintainer-synced tree, so the maintainers decide what they take.
 6. **Scope.** The family as a whole, or the separable fixes first as their own findings (the stop-string fix and `return_token_ids`, one purpose
    each; the kernel block-order changes together with the Inkling kernel topics, asking that the Small's golden hashes be rerun in their chain).

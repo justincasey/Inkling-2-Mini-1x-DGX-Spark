@@ -1,0 +1,25 @@
+19:52:23 bench profile against http://node-3:8000 (inkling-2-mini-1x-dgx-spark, window 1048576); results in bench/runs/20261124T015223Z-profile
+19:52:23 gate profile: bench_profile
+PASS profile
+METRIC lanes_at_max_context=4
+METRIC kv_tokens=4194304
+METRIC kv_gib=72.58
+METRIC free_after_gib=101.27
+METRIC prefix_gib=11.84
+METRIC decode_acceptance=0.5801
+METRIC decode_c1_tok_s=91.957
+METRIC decode_c4_tok_s=112.781
+METRIC decode_c8_tok_s=136.393
+METRIC decode_code_tok_s=128.278
+METRIC decode_json_tok_s=100.398
+METRIC decode_prose_tok_s=50.887
+METRIC decode_structured_tok_s=88.266
+METRIC decode_tokens=2048
+METRIC decode_tokens_per_round=2.3622
+METRIC sampled_gpu_peak_mib=107256
+METRIC sampled_avail_min_mib=9340
+METRIC mem_min_gib=9.12
+METRIC mem_loading_min_gib=11.33
+METRIC mem_ready_min_gib=9.12
+bench profile: pass run=bench/runs/20261124T015223Z-profile
+profile rc=0

@@ -1,0 +1,11 @@
+PF_CHUNK rep=0 first=0 rows=4096 ms=1520.07
+PF_CHUNK rep=0 first=4096 rows=4096 ms=1589.52
+PF_CHUNK rep=0 first=8192 rows=4096 ms=1632.82
+PF_CHUNK rep=0 first=12288 rows=4096 ms=1673.61
+PF_CHUNK rep=0 first=16384 rows=4096 ms=1727.35
+PF_CHUNK rep=0 first=20480 rows=4096 ms=1762.52
+PF_CHUNK rep=0 first=24576 rows=4096 ms=1809.83
+PF_CHUNK rep=0 first=28672 rows=4096 ms=1859.59
+PF_TOTAL rep=0 tokens=32768 chunk=4096 s=13.576 tok_s=2413.7
+PF_DIGEST=cd885cc4f1723f693a13a89494fd3d97f6d9849287a2c8418f00ee34e9dc1ec9
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 24.82s

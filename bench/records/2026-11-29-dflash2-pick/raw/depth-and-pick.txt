@@ -1,0 +1,17 @@
+dflash2, budget-driven depth (Plan)
+agentic       12   74.18 tok/s  3.040 tok/step  39.60 step ms
+code          14   73.44 tok/s  2.716 tok/step  37.63 step ms
+longctx        9   69.87 tok/s  2.833 tok/step  39.85 step ms
+multilingual   8   57.13 tok/s  1.520 tok/step  28.23 step ms
+prose         18   68.82 tok/s  2.464 tok/step  35.85 step ms
+structured    12   74.88 tok/s  2.917 tok/step  38.45 step ms
+ALL           73   69.87 tok/s  2.602 tok/step  37.35 step ms
+
+SPEC=auto DRAFT_PICK=auto (both drafters, per-stream)
+agentic       12   77.37 tok/s  2.724 tok/step  34.58 step ms
+code          14   87.05 tok/s  2.893 tok/step  33.43 step ms
+longctx        9   78.79 tok/s  2.898 tok/step  35.33 step ms
+multilingual   8   56.32 tok/s  1.266 tok/step  22.31 step ms
+prose         18   59.13 tok/s  1.530 tok/step  25.83 step ms
+structured    12   72.77 tok/s  2.319 tok/step  32.46 step ms
+ALL           73   68.74 tok/s  2.179 tok/step  31.50 step ms

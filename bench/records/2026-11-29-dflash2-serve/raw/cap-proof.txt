@@ -1,0 +1,3 @@
+# the controller's GPU cap line, printed by ./inkling2mini.sh build/start on node-1 for every run in this record
+GPU clocks set to "(gpuClkMin 2200, gpuClkMax 2200)" for GPU 0000000F:01:00.0
+# sampled after the last server stopped: 2184 MHz, 3003 MHz (max), i.e. inside the 2,200 MHz cap

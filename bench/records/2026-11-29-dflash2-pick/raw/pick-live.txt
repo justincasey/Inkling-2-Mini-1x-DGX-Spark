@@ -1,0 +1,15 @@
+pick-live  [inkling-2-mini-1x-dgx-spark, unknown unknown, unknown]  mode full, 73 valid requests
+steps from stream (stream events: valid only if the server emits one event per engine step)
+category         n  tok/s                     tok/step                  client step ms*           
+agentic         12  79.9 [70.5, 90.7]         3.958 [2.618, 5.982]      49.52 [36.85, 66.54]      
+code            14  77.9 [72.0, 84.4]         2.918 [2.658, 3.204]      37.44 [36.49, 38.42]      
+longctx          9  75.6 [65.9, 86.7]         2.986 [2.525, 3.531]      39.49 [37.93, 41.12]      
+multilingual     8  56.7 [54.3, 59.1]         1.603 [1.387, 1.852]      28.29 [25.16, 31.80]      
+prose           18  66.5 [64.3, 68.7]         2.379 [2.266, 2.498]      35.80 [35.07, 36.54]      
+structured      12  75.2 [70.6, 80.1]         2.727 [2.496, 2.980]      36.27 [35.01, 37.59]      
+
+66
+66
+rexl3 event=inkling2_loop_pick slot=0 pick=Dflash2 generated=27 total=27
+rexl3 event=inkling2_loop_pick slot=0 pick=Dspark generated=50 total=77
+rexl3 event=inkling2_loop_pick slot=0 pick=Dflash2 generated=54 total=81

@@ -1,0 +1,194 @@
+{
+ "name": "prefill-chunk",
+ "date": "2026-11-29T05:20:00Z",
+ "recipe": {
+  "commit": "748bbc4d6399db2d515de5eab2ab4888ddf1aca5",
+  "dirty_files": [
+   "docs/FIT.md",
+   "tests/test_recipe.sh",
+   "bench/records/2026-11-29-cert-head/",
+   "bench/records/2026-11-29-dflash2-p6/",
+   "bench/records/2026-11-29-dflash2-p61/",
+   "bench/records/2026-11-29-glue-fusion/",
+   "bench/records/2026-11-29-moe-occupancy/",
+   "bench/records/2026-11-29-prefill-ownk/",
+   "bench/records/2026-11-29-qkv-baseline/",
+   "bench/records/2026-11-29-wide-slots-16/",
+   "bench/records/2026-11-29-wide-slots-32/",
+   "bench/records/2026-11-29-wide-slots-8/",
+   "bench/tools/conc_fill.py",
+   "config/profiles/wide16.env",
+   "config/profiles/wide32.env",
+   "config/profiles/wide8.env",
+   "docs/RECON-2026-11-28.md"
+  ]
+ },
+ "pack": {
+  "repo": "vcruz305/Inkling-2-Mini-SAGE-REXL3-4.23bpw",
+  "revision": "44c78c9d229b43dd45e41506071b9f5f939bed44",
+  "dir": "/home/spark/models/Inkling-2-Mini-SAGE-REXL3-4.23bpw"
+ },
+ "engine": {
+  "commit": "9f361157c2a2df5440ca631ddcfb127a34b7f3e2",
+  "sha256": "cfb61f2d547f36ecc52b5349d2951975f61cd10989ffa5aee4a4404c0624bdad",
+  "pinned_commit": "59d08a9c5e9f9d3ce96ed9d2353c68b70169cc1a",
+  "lab_build": true,
+  "upstream_base": "02ef8cba920e1a86b911c6e20c248c43724ddd66",
+  "version": {
+   "version": "0.1.1",
+   "commit": "9f361157c2a2df5440ca631ddcfb127a34b7f3e2",
+   "system_fingerprint": "fp_9f361157c2a2_5e52050f_cb1311",
+   "nvcc": "13.0.88",
+   "cuda_arch": "sm_121",
+   "kernel_hash": "5e52050f8c133faa",
+   "cudart": "13.0",
+   "cuda_driver": "13.0",
+   "cublas": "13.1.1"
+  },
+  "dirty": false
+ },
+ "gpu_clock_sm_max": "2190 MHz, 3003 MHz",
+ "config": {
+  "PROFILE": "bootstrap",
+  "PROFILE_MEASURED": "1",
+  "SERVED_NAME": "inkling-2-mini-1x-dgx-spark",
+  "PORT": "8000",
+  "MAX_MODEL_LEN": "262144",
+  "SLOTS": "4",
+  "KV_TOKENS": "1048576",
+  "SPEC": "dspark",
+  "PREFIX_CACHE": "on",
+  "VISION": "on",
+  "MEMORY_FLOOR_GIB": "",
+  "EXTRA_FLAGS": "",
+  "GPU_CLOCKS": "2200",
+  "GUARD_START_MIB": "2048",
+  "GUARD_MIB": "1024",
+  "GUARD_SWAP_MAX_MIB": "64",
+  "GUARD_SWAP_AVAIL_MIB": "8192",
+  "DROP_CACHES_EVERY_S": "0",
+  "PREFILL_CHUNK": "8192"
+ },
+ "serve": {
+  "ssh_user": "spark",
+  "command": "exec env -i HOME=/home/spark USER=spark LOGNAME=spark PATH=/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin RUST_BACKTRACE=1 /home/spark/inkling-2-mini-1x-dgx-spark/bin/rexl3-serve --model /home/spark/models/Inkling-2-Mini-SAGE-REXL3-4.23bpw --max-model-len 262144 --slots 4 --kv-tokens 1048576 --prefill-chunk 8192 --kv-dtype int8 --spec dspark --prefix-cache on --allow-unvalidated-pack --served-model-name inkling-2-mini-1x-dgx-spark --host 0.0.0.0 --port 8000"
+ },
+ "results": [
+  {
+   "what": "cold prefill sweep, PREFILL_CHUNK=4096 (before), medians of 3 after a discarded pass",
+   "file": "raw/sweep-chunk4096.txt",
+   "tok_s_8k": 2580.8,
+   "ttft_8k_s": 3.1742,
+   "tok_s_32k": 2380.9,
+   "ttft_32k_s": 13.7631
+  },
+  {
+   "what": "cold prefill sweep, PREFILL_CHUNK=8192 + the cap, first boot",
+   "file": "raw/sweep-chunk8192.txt",
+   "tok_s_8k": 2618.6,
+   "ttft_8k_s": 3.1284,
+   "tok_s_32k": 2421.5,
+   "ttft_32k_s": 13.5321
+  },
+  {
+   "what": "cold prefill sweep, the recipe's default (8192) on the final commit",
+   "file": "raw/sweep-chunk8192-final.txt",
+   "tok_s_8k": 2620.4,
+   "ttft_8k_s": 3.1262,
+   "tok_s_32k": 2419.2,
+   "ttft_32k_s": 13.5451
+  },
+  {
+   "what": "135,168-token prefill, the last row's digest at both chunk widths",
+   "file": "raw/digest-135168-lastrow.txt",
+   "digest": "9cab713e14f17f1208628d1b84d374c54b2b362faa6b0a607a6a93dd8aae0eb9",
+   "equal": true,
+   "tok_s_4096": 1794.4,
+   "tok_s_8192": 1831.6
+  },
+  {
+   "what": "fixed prompt set, solo replies (ids, finish reason, prompt_logprobs) 4096 vs 8192",
+   "file": "raw/exact-chunk4096.json, raw/exact-chunk8192.json, raw/exact-chunk8192-final.json",
+   "equal": true
+  },
+  {
+   "what": "a stream's longest gap behind a 32K prefill",
+   "file": "raw/stall-chunk4096.txt, raw/stall-chunk8192-final.txt",
+   "gap_4096_s": 1.928,
+   "gap_8192_s": 1.94,
+   "first_token_4096_s": 2.265,
+   "first_token_8192_s": 3.845
+  },
+  {
+   "what": "capacity line at the boot",
+   "file": "raw/capacity-chunk8192.txt",
+   "reserve_gib": 6.47,
+   "spare_gib": 67.68
+  }
+ ],
+ "gate": "prefill-chunk",
+ "result": "pass",
+ "node": "node-2",
+ "tests": [
+  {
+   "bin": "cargo test --release -p gb-engine (all 22 test binaries)",
+   "filter": "prefill_burst, prefill_batch, long_prefill_policy, deadline, score, rows, exactness, prefix_cache, tree_*",
+   "passed": 190,
+   "failed": 0
+  },
+  {
+   "bin": "./inkling2mini.sh engine-test host",
+   "filter": "gb-model families::inkling2 + inkling2_loop, gb-cuda inkling2, gb-server formats::inkling2, inkling2_format",
+   "passed": 190,
+   "failed": 0
+  },
+  {
+   "bin": "cargo test -p gb-cuda --test inkling2_moe_mixed",
+   "filter": "mul1_bands_decode_equals_prefill_mini_shape, band_split_equals_single_band_mini_shape",
+   "passed": 2,
+   "failed": 0
+  },
+  {
+   "bin": "./inkling2mini.sh bench exactness",
+   "filter": "exact-record, exact-concurrent",
+   "passed": 2,
+   "failed": 0
+  },
+  {
+   "bin": "./inkling2mini.sh bench spec",
+   "filter": "spec (drafted == serial, concurrent == solo)",
+   "passed": 1,
+   "failed": 0
+  },
+  {
+   "bin": "./inkling2mini.sh bench decode",
+   "filter": "pin (2048 tokens == bench/reference.json)",
+   "passed": 1,
+   "failed": 0
+  }
+ ],
+ "metrics": {
+  "prefill_8k_tok_s": 2620.4,
+  "prefill_32k_tok_s": 2419.2,
+  "prefill_32k_tok_s_before": 2380.9,
+  "prefill_32k_tok_s_second_boot": 2421.5,
+  "prefill_8k_tok_s_before": 2580.8,
+  "prefill_32k_ttft_s": 13.5451,
+  "prefill_32k_ttft_s_before": 13.7631,
+  "prefill_135168_tok_s": 1831.6,
+  "prefill_135168_tok_s_before": 1794.4,
+  "decode_after_32k_tok_s": 96.8,
+  "decode_after_32k_tok_s_before": 96.27,
+  "stall_gap_s": 1.94,
+  "stall_gap_s_before": 1.928,
+  "stall_first_token_s": 3.845,
+  "stall_first_token_s_before": 2.265,
+  "reserve_gib": 6.47,
+  "reserve_gib_before": 4.74,
+  "spare_gib": 67.68,
+  "prefill_32k_gain_pct": 1.61,
+  "prefill_8k_gain_pct": 1.53,
+  "prefill_135168_gain_pct": 2.07,
+  "digest_135168_equal": true
+ }
+}

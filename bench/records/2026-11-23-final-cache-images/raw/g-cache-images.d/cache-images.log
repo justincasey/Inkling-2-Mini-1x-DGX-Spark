@@ -9,4 +9,4 @@ METRIC cache_images_hits_total=11.0
 METRIC cache_images_tokens_saved_total=40689.0
 METRIC cache_images_inserts_total=4.0
 METRIC cache_images_evictions_total=0.0
-cache_images: pass -> ~/projects/inkling2-mini-k-real/bench/runs/20261123T223605Z-cache-images/cache-images.json
+cache_images: pass -> /Users/justin/projects/inkling2-mini-k-real/bench/runs/20261123T223605Z-cache-images/cache-images.json

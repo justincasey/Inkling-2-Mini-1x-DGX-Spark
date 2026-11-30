@@ -1,0 +1,16 @@
+rexl3 event=round_trace gap_us=0 streams=1 rows=4 plan0=2 proposed=14034 planned=14038 w_prepared=14074 w_launched=28412 w_synced=50390 verified=50433 accepted=50450 end=50451
+rexl3 event=round_trace gap_us=64 streams=1 rows=4 plan0=2 c_fed=576 c_committed=619 proposed=7663 planned=7666 w_prepared=7685 w_launched=21041 w_synced=50178 verified=50236 accepted=50244 end=50244
+rexl3 event=round_trace gap_us=46 streams=1 rows=4 plan0=1 c_fed=92 c_committed=139 proposed=7669 planned=7673 w_prepared=7693 w_launched=7709 w_synced=39350 verified=39372 accepted=39375 end=39375
+rexl3 event=round_trace gap_us=21 streams=1 rows=4 plan0=0 c_fed=58 c_committed=81 proposed=6937 planned=6938 w_prepared=6949 w_launched=6954 w_synced=38102 verified=38121 accepted=38123 end=38123
+rexl3 event=round_trace gap_us=18 streams=1 rows=4 plan0=0 c_fed=62 c_committed=77 proposed=6936 planned=6937 w_prepared=6948 w_launched=6951 w_synced=38023 verified=38040 accepted=38041 end=38042
+rexl3 event=round_trace gap_us=13 streams=1 rows=4 plan0=0 c_fed=60 c_committed=75 proposed=6947 planned=6947 w_prepared=6960 w_launched=6963 w_synced=37977 verified=37992 accepted=37993 end=37993
+rexl3 event=round_trace gap_us=12 streams=1 rows=4 plan0=0 c_fed=59 c_committed=72 proposed=6939 planned=6940 w_prepared=6950 w_launched=6953 w_synced=37067 verified=37087 accepted=37088 end=37088
+rexl3 event=round_trace gap_us=15 streams=1 rows=4 plan0=0 c_fed=47 c_committed=58 proposed=6958 planned=6959 w_prepared=6970 w_launched=6974 w_synced=39163 verified=39181 accepted=39182 end=39182
+rexl3 event=round_trace gap_us=12 streams=1 rows=4 plan0=0 c_fed=55 c_committed=70 proposed=6957 planned=6958 w_prepared=6970 w_launched=6974 w_synced=39755 verified=39774 accepted=39776 end=39776
+rexl3 event=round_trace gap_us=16 streams=1 rows=4 plan0=0 c_fed=62 c_committed=76 proposed=6977 planned=6978 w_prepared=6991 w_launched=6994 w_synced=36470 verified=36486 accepted=36487 end=36488
+rexl3 event=round_trace gap_us=13 streams=1 rows=4 plan0=0 c_fed=58 c_committed=73 proposed=6943 planned=6943 w_prepared=6954 w_launched=6957 w_synced=34861 verified=34877 accepted=34878 end=34878
+rexl3 event=round_trace gap_us=11 streams=1 rows=4 plan0=0 c_fed=53 c_committed=67 proposed=6897 planned=6898 w_prepared=6908 w_launched=6911 w_synced=38410 verified=38426 accepted=38427 end=38427
+rexl3 event=round_trace gap_us=12 streams=1 rows=4 plan0=0 c_fed=54 c_committed=64 proposed=8245 planned=8280 w_prepared=8304 w_launched=8307 w_synced=40275 verified=40296 accepted=40297 end=40298
+rexl3 event=round_trace gap_us=24 streams=1 rows=4 plan0=0 c_fed=54 c_committed=67 proposed=7323 planned=7325 w_prepared=7335 w_launched=7338 w_synced=39374 verified=39390 accepted=39392 end=39392
+rexl3 event=round_trace gap_us=21 streams=1 rows=4 plan0=0 c_fed=57 c_committed=71 proposed=6973 planned=6974 w_prepared=6986 w_launched=6989 w_synced=39223 verified=39240 accepted=39241 end=39241
+rexl3 event=round_trace gap_us=14 streams=1 rows=3 plan0=0 c_fed=54 c_committed=66 proposed=6933 planned=6934 w_prepared=6945 w_launched=18794 w_synced=37072 verified=37103 accepted=37111 end=37111

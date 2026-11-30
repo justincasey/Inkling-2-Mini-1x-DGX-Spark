@@ -1,0 +1,90 @@
+--- zz_probe_backlog.rs
++++ zz_probe_backlog.rs
+@@ -1,3 +1,4 @@
++// throwaway probe (untracked, deleted after use): the same server stack as inkling2_format.rs, replies of controlled length
+ 
+ mod common;
+ 
+@@ -426,6 +427,9 @@
+ 
+ impl ScriptBackend {
+     fn scripted(&mut self, fallback: RowOutput) -> RowOutput {
++        if let Some(us) = std::env::var("PROBE_SLEEP_US").ok().and_then(|s| s.parse::<u64>().ok()) {
++            std::thread::sleep(std::time::Duration::from_micros(us));
++        }
+         if self.at < self.script.len() {
+             let t = self.script[self.at];
+             self.at += 1;
+@@ -648,3 +652,72 @@
+     let (st, b) = http(s.port, "POST", "/v1/chat/completions", Some(&body(false, json!({"max_reasoning_tokens": 16}))));
+     assert_eq!(st, 400, "no reasoning budget: {b}");
+ }
++
++fn plain_reply(text: &str) -> Vec<Piece<'_>> {
++    vec![Piece::S("<|message_model|>"), Piece::S("<|content_text|>"), Piece::T(text), Piece::S("<|end_message|>"), Piece::S("<|content_model_end_sampling|>")]
++}
++
++fn tool_reply() -> Vec<Piece<'static>> {
++    vec![
++        Piece::S("<|message_model|>"),
++        Piece::S("<|content_thinking|>"),
++        Piece::T("Look it up."),
++        Piece::S("<|end_message|>"),
++        Piece::S("<|message_model|>"),
++        Piece::T("get_weather"),
++        Piece::S("<|content_invoke_tool_json|>"),
++        Piece::T(r#"{"name":"get_weather","args":{"city":"SF"}}"#),
++        Piece::S("<|end_message|>"),
++        Piece::S("<|content_model_end_sampling|>"),
++    ]
++}
++
++/// (ok, overloaded, other) over `reps` non-streaming requests on `threads` threads, one fresh server per request.
++fn tally(pieces: &[Piece], reps: usize, threads: usize) -> (usize, usize, usize) {
++    let counts = std::sync::Mutex::new((0usize, 0usize, 0usize));
++    std::thread::scope(|sc| {
++        for _ in 0..threads {
++            sc.spawn(|| {
++                for _ in 0..reps / threads {
++                    let (s, _) = server_emitting(pieces);
++                    let (st, _) = http(s.port, "POST", "/v1/chat/completions", Some(&body(false, json!({}))));
++                    let mut c = counts.lock().unwrap();
++                    match st {
++                        200 => c.0 += 1,
++                        503 => c.1 += 1,
++                        _ => c.2 += 1,
++                    }
++                }
++            });
++        }
++    });
++    counts.into_inner().unwrap()
++}
++
++#[test]
++fn probe_backlog_by_reply_length() {
++    let tok = Tok::from_dir(&inkling_mock_dir()).unwrap();
++    let real = tool_reply();
++    let real_ids = script(&tok, &real).len();
++    println!("PROBE tool-call reply: {real_ids} token ids");
++    let reps: usize = std::env::var("PROBE_REPS").ok().and_then(|s| s.parse().ok()).unwrap_or(400);
++    let threads: usize = std::env::var("PROBE_THREADS").ok().and_then(|s| s.parse().ok()).unwrap_or(8);
++    for n in [20usize, 40, 56, 60, 61, 70, 100, 300, 1000] {
++        let text = "x".repeat(n);
++        let r = plain_reply(&text);
++        let total = script(&tok, &r).len();
++        let (ok, over, other) = tally(&r, reps, threads);
++        println!("PROBE plain reply {total:5} ids: ok {ok:4}  503 {over:4}  other {other:3}  (of {reps}, {threads} threads)");
++    }
++    let (ok, over, other) = tally(&real, reps, threads);
++    println!("PROBE tool-call reply {real_ids:5} ids: ok {ok:4}  503 {over:4}  other {other:3}  (of {reps}, {threads} threads)");
++}
++
++#[test]
++fn probe_paced_tool_reply() {
++    let real = tool_reply();
++    let reps: usize = std::env::var("PROBE_REPS").ok().and_then(|s| s.parse().ok()).unwrap_or(400);
++    let threads: usize = std::env::var("PROBE_THREADS").ok().and_then(|s| s.parse().ok()).unwrap_or(8);
++    let (ok, over, other) = tally(&real, reps, threads);
++    println!("PROBE paced tool-call reply: ok {ok:4}  503 {over:4}  other {other:3}  (of {reps}, {threads} threads, PROBE_SLEEP_US={:?})", std::env::var("PROBE_SLEEP_US").ok());
++}

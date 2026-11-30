@@ -1,0 +1,979 @@
+{
+  "name": "series-host-tests",
+  "date": "2026-11-24",
+  "scope": "the test targets that the engine series adds, run on the host (no GPU, no pack, no node) at the series head, and what they showed; not an engine-pin record",
+  "series": {
+    "head": "fb5e3a7bbe590db3dc7ac039dd44fe751b92e3fc",
+    "base": "02ef8cba920e1a86b911c6e20c248c43724ddd66",
+    "dev_head_the_four_goldens_came_from": "59d08a9c5e9f9d3ce96ed9d2353c68b70169cc1a"
+  },
+  "host": {
+    "rustc": "rustc 1.89.0 (29483883e 2025-08-04)",
+    "cargo": "cargo 1.89.0 (c24e10642 2025-06-23)",
+    "os_arch": "Darwin arm64",
+    "env": "REXL3_NO_CUDA=1, cargo test --locked"
+  },
+  "started_utc": "2026-11-24T08:12:44Z",
+  "finished_utc": "2026-11-24T08:27:29Z",
+  "commands": [
+    "sh run.sh SERIES_WORKTREE DEV_HEAD [BINARY_RUNS] [CARGO_RUNS]",
+    "python3 derive_meta.py"
+  ],
+  "targets": {
+    "count": 29,
+    "failing_targets": [
+      "gb-cuda/inkling2_attn_oracle"
+    ],
+    "passes": 101,
+    "early_returns": 38,
+    "early_return_classes": {
+      "an input the test needs is not there": 5,
+      "no CUDA device": 33
+    },
+    "early_return_tests": {
+      "gb-cuda/inkling2_attn_oracle": [
+        "real::real_tensors_global_layer_11_and_local_layer_0_per_op"
+      ],
+      "gb-cuda/nccl_oneshot_quad": [
+        "nccl_oneshot_quad_latency"
+      ],
+      "gb-cuda/roce_latency_pair": [
+        "roce_latency_against_nccl"
+      ],
+      "gb-model/inkling2_loop_graphs": [
+        "a_capture_refused_inside_the_two_launch_wrappers_runs_eager",
+        "a_capture_that_fails_after_the_fork_leaves_the_lanes_usable",
+        "a_graph_captured_early_replays_late_at_a_small_context",
+        "a_slow_lane_is_waited_for_and_a_dropped_join_is_seen",
+        "capture_refusal_runs_eager_and_counts",
+        "changing_the_overlap_forgets_the_captured_graphs",
+        "commits_that_cannot_be_applied_are_a_fatal_error",
+        "graph_replay_equals_eager"
+      ],
+      "gb-model/inkling2_loop_prefill_perf": [
+        "prefill_curve"
+      ],
+      "gb-model/inkling2_loop_prefix": [
+        "prefix_exact_at_cuts",
+        "prefix_images_another_image_changes_the_reply",
+        "prefix_images_exact",
+        "prefix_logits_planes_equal",
+        "prefix_long_prompt",
+        "prefix_restore_after_eviction",
+        "prefix_restore_beside_decoding_streams"
+      ],
+      "gb-model/inkling2_loop_rank": [
+        "forward_oracle_gate",
+        "long_context_gate"
+      ],
+      "gb-model/inkling2_loop_routelog": [
+        "route_log"
+      ],
+      "gb-model/inkling2_loop_spec": [
+        "a_cached_decode_equals_the_uncached_one_through_windows",
+        "a_snapshot_restores_the_drafters_proposals",
+        "draft_equals_the_forced_replay",
+        "drafts_are_accepted_on_a_chat_prompt",
+        "flush_releases_the_drafters_staging_when_nothing_proposes",
+        "graph_replay_equals_eager_with_taps_on",
+        "no_drafter_means_no_tap_work_and_the_same_bits",
+        "taps_equal_the_oracle_dump_planes",
+        "the_drafter_follows_prefill_and_commits"
+      ],
+      "gb-model/inkling2_loop_spec_timing": [
+        "round_cost_table"
+      ],
+      "gb-model/inkling2_loop_stall": [
+        "decode_windows_keep_their_latency_during_an_image_encode"
+      ],
+      "gb-model/inkling2_loop_vision": [
+        "mini_vision_batches_and_bias_modes_on_the_real_pack",
+        "mini_vision_encoder_matches_the_reference_on_the_real_pack"
+      ],
+      "gb-model/inkling2_vision": [
+        "a_batch_encodes_to_the_bits_of_each_image_alone",
+        "golden_inkling2_vision_hashes",
+        "the_tower_matches_hf_transformers_on_the_real_pack"
+      ]
+    },
+    "other_hits": {},
+    "rows": [
+      {
+        "package": "gb-cuda",
+        "target": "inkling2_attn",
+        "passed": 0,
+        "failed": 0,
+        "ignored": 0,
+        "failing": [],
+        "early_returns": 0
+      },
+      {
+        "package": "gb-cuda",
+        "target": "inkling2_attn_oracle",
+        "passed": 1,
+        "failed": 2,
+        "ignored": 0,
+        "failing": [
+          "small::cpu_reference_matches_the_python_oracle",
+          "mini::cpu_reference_matches_the_python_oracle"
+        ],
+        "early_returns": 1
+      },
+      {
+        "package": "gb-cuda",
+        "target": "inkling2_dense_pipe",
+        "passed": 0,
+        "failed": 0,
+        "ignored": 0,
+        "failing": [],
+        "early_returns": 0
+      },
+      {
+        "package": "gb-cuda",
+        "target": "inkling2_dspark",
+        "passed": 0,
+        "failed": 0,
+        "ignored": 0,
+        "failing": [],
+        "early_returns": 0
+      },
+      {
+        "package": "gb-cuda",
+        "target": "inkling2_loop_vision",
+        "passed": 0,
+        "failed": 0,
+        "ignored": 0,
+        "failing": [],
+        "early_returns": 0
+      },
+      {
+        "package": "gb-cuda",
+        "target": "inkling2_moe",
+        "passed": 0,
+        "failed": 0,
+        "ignored": 0,
+        "failing": [],
+        "early_returns": 0
+      },
+      {
+        "package": "gb-cuda",
+        "target": "inkling2_moe_mixed",
+        "passed": 0,
+        "failed": 0,
+        "ignored": 0,
+        "failing": [],
+        "early_returns": 0
+      },
+      {
+        "package": "gb-cuda",
+        "target": "inkling2_ops",
+        "passed": 0,
+        "failed": 0,
+        "ignored": 0,
+        "failing": [],
+        "early_returns": 0
+      },
+      {
+        "package": "gb-cuda",
+        "target": "nccl_oneshot_quad",
+        "passed": 1,
+        "failed": 0,
+        "ignored": 0,
+        "failing": [],
+        "early_returns": 1
+      },
+      {
+        "package": "gb-cuda",
+        "target": "pdl_order",
+        "passed": 0,
+        "failed": 0,
+        "ignored": 0,
+        "failing": [],
+        "early_returns": 0
+      },
+      {
+        "package": "gb-cuda",
+        "target": "roce_latency_pair",
+        "passed": 1,
+        "failed": 0,
+        "ignored": 0,
+        "failing": [],
+        "early_returns": 1
+      },
+      {
+        "package": "gb-engine",
+        "target": "chained_round",
+        "passed": 2,
+        "failed": 0,
+        "ignored": 0,
+        "failing": [],
+        "early_returns": 0
+      },
+      {
+        "package": "gb-engine",
+        "target": "class_prior",
+        "passed": 1,
+        "failed": 0,
+        "ignored": 0,
+        "failing": [],
+        "early_returns": 0
+      },
+      {
+        "package": "gb-engine",
+        "target": "copy_hybrid",
+        "passed": 6,
+        "failed": 0,
+        "ignored": 0,
+        "failing": [],
+        "early_returns": 0
+      },
+      {
+        "package": "gb-model",
+        "target": "inkling2_loop_graphs",
+        "passed": 9,
+        "failed": 0,
+        "ignored": 0,
+        "failing": [],
+        "early_returns": 8
+      },
+      {
+        "package": "gb-model",
+        "target": "inkling2_loop_prefill_perf",
+        "passed": 1,
+        "failed": 0,
+        "ignored": 0,
+        "failing": [],
+        "early_returns": 1
+      },
+      {
+        "package": "gb-model",
+        "target": "inkling2_loop_prefix",
+        "passed": 7,
+        "failed": 0,
+        "ignored": 0,
+        "failing": [],
+        "early_returns": 7
+      },
+      {
+        "package": "gb-model",
+        "target": "inkling2_loop_rank",
+        "passed": 2,
+        "failed": 0,
+        "ignored": 0,
+        "failing": [],
+        "early_returns": 2
+      },
+      {
+        "package": "gb-model",
+        "target": "inkling2_loop_routelog",
+        "passed": 6,
+        "failed": 0,
+        "ignored": 0,
+        "failing": [],
+        "early_returns": 1
+      },
+      {
+        "package": "gb-model",
+        "target": "inkling2_loop_spec",
+        "passed": 9,
+        "failed": 0,
+        "ignored": 0,
+        "failing": [],
+        "early_returns": 9
+      },
+      {
+        "package": "gb-model",
+        "target": "inkling2_loop_spec_timing",
+        "passed": 1,
+        "failed": 0,
+        "ignored": 0,
+        "failing": [],
+        "early_returns": 1
+      },
+      {
+        "package": "gb-model",
+        "target": "inkling2_loop_stall",
+        "passed": 1,
+        "failed": 0,
+        "ignored": 0,
+        "failing": [],
+        "early_returns": 1
+      },
+      {
+        "package": "gb-model",
+        "target": "inkling2_loop_vision",
+        "passed": 2,
+        "failed": 0,
+        "ignored": 0,
+        "failing": [],
+        "early_returns": 2
+      },
+      {
+        "package": "gb-model",
+        "target": "inkling2_vision",
+        "passed": 3,
+        "failed": 0,
+        "ignored": 1,
+        "failing": [],
+        "early_returns": 3
+      },
+      {
+        "package": "gb-server",
+        "target": "inkling2_format",
+        "passed": 18,
+        "failed": 0,
+        "ignored": 0,
+        "failing": [],
+        "early_returns": 0
+      },
+      {
+        "package": "gb-server",
+        "target": "inkling2_loop_chat",
+        "passed": 19,
+        "failed": 0,
+        "ignored": 0,
+        "failing": [],
+        "early_returns": 0
+      },
+      {
+        "package": "gb-server",
+        "target": "stop_in_batch",
+        "passed": 6,
+        "failed": 0,
+        "ignored": 0,
+        "failing": [],
+        "early_returns": 0
+      },
+      {
+        "package": "gb-vision",
+        "target": "inkling2_loop_preprocess",
+        "passed": 3,
+        "failed": 0,
+        "ignored": 0,
+        "failing": [],
+        "early_returns": 0
+      },
+      {
+        "package": "gb-vision",
+        "target": "inkling2_preprocess",
+        "passed": 2,
+        "failed": 0,
+        "ignored": 0,
+        "failing": [],
+        "early_returns": 0
+      }
+    ]
+  },
+  "attn_oracle": {
+    "without_goldens": {
+      "passed": 1,
+      "failed": 2,
+      "seconds": 0.31,
+      "failing": [
+        "small::cpu_reference_matches_the_python_oracle",
+        "mini::cpu_reference_matches_the_python_oracle"
+      ],
+      "ok_tests": [
+        "real::real_tensors_global_layer_11_and_local_layer_0_per_op"
+      ],
+      "no_such_file_lines": 2
+    },
+    "with_goldens": {
+      "passed": 3,
+      "failed": 0,
+      "seconds": 19.67,
+      "failing": [],
+      "ok_tests": [
+        "real::real_tensors_global_layer_11_and_local_layer_0_per_op",
+        "small::cpu_reference_matches_the_python_oracle",
+        "mini::cpu_reference_matches_the_python_oracle"
+      ],
+      "no_such_file_lines": 0,
+      "early_returns": [
+        "real::real_tensors_global_layer_11_and_local_layer_0_per_op"
+      ]
+    },
+    "golden_files": 4,
+    "golden_bytes": 2084688
+  },
+  "flake": {
+    "test": "inkling2_format::a_framed_tool_call_comes_back_as_a_tool_call",
+    "cargo_loop": {
+      "runs": 200,
+      "failures": 0,
+      "failing_tests": {}
+    },
+    "binary_default": {
+      "runs": 1000,
+      "failures": 1,
+      "failing_tests": {
+        "a_framed_tool_call_comes_back_as_a_tool_call": 1
+      }
+    },
+    "binary_single_thread": {
+      "runs": 1000,
+      "failures": 0,
+      "failing_tests": {}
+    }
+  },
+  "probe": {
+    "reply_ids_of_the_test": 72,
+    "channel_capacity_messages": 64,
+    "max_tokens": 256,
+    "usage": [
+      {
+        "ids": 24,
+        "status": 200,
+        "completion_tokens": 24,
+        "finish_reason": "stop"
+      },
+      {
+        "ids": 64,
+        "status": 200,
+        "completion_tokens": 64,
+        "finish_reason": "stop"
+      },
+      {
+        "ids": 104,
+        "status": 200,
+        "completion_tokens": 104,
+        "finish_reason": "stop"
+      },
+      {
+        "ids": 254,
+        "status": 200,
+        "completion_tokens": 254,
+        "finish_reason": "stop"
+      },
+      {
+        "ids": 304,
+        "status": 200,
+        "completion_tokens": 256,
+        "finish_reason": "length"
+      },
+      {
+        "ids": 1004,
+        "status": 200,
+        "completion_tokens": 256,
+        "finish_reason": "length"
+      }
+    ],
+    "plain": [
+      {
+        "ids": 24,
+        "ok": 400,
+        "overloaded": 0,
+        "other": 0,
+        "requests": 400,
+        "threads": 8
+      },
+      {
+        "ids": 44,
+        "ok": 400,
+        "overloaded": 0,
+        "other": 0,
+        "requests": 400,
+        "threads": 8
+      },
+      {
+        "ids": 60,
+        "ok": 400,
+        "overloaded": 0,
+        "other": 0,
+        "requests": 400,
+        "threads": 8
+      },
+      {
+        "ids": 64,
+        "ok": 382,
+        "overloaded": 18,
+        "other": 0,
+        "requests": 400,
+        "threads": 8
+      },
+      {
+        "ids": 65,
+        "ok": 385,
+        "overloaded": 15,
+        "other": 0,
+        "requests": 400,
+        "threads": 8
+      },
+      {
+        "ids": 74,
+        "ok": 366,
+        "overloaded": 34,
+        "other": 0,
+        "requests": 400,
+        "threads": 8
+      },
+      {
+        "ids": 104,
+        "ok": 323,
+        "overloaded": 77,
+        "other": 0,
+        "requests": 400,
+        "threads": 8
+      },
+      {
+        "ids": 304,
+        "ok": 194,
+        "overloaded": 206,
+        "other": 0,
+        "requests": 400,
+        "threads": 8
+      },
+      {
+        "ids": 1004,
+        "ok": 190,
+        "overloaded": 210,
+        "other": 0,
+        "requests": 400,
+        "threads": 8
+      }
+    ],
+    "tool_call": {
+      "ids": 72,
+      "ok": 378,
+      "overloaded": 22,
+      "other": 0,
+      "requests": 400,
+      "threads": 8
+    },
+    "paced": [
+      {
+        "pause_us": 0,
+        "ok": 361,
+        "overloaded": 39,
+        "other": 0,
+        "requests": 400,
+        "threads": 8
+      },
+      {
+        "pause_us": 200,
+        "ok": 400,
+        "overloaded": 0,
+        "other": 0,
+        "requests": 400,
+        "threads": 8
+      },
+      {
+        "pause_us": 1000,
+        "ok": 400,
+        "overloaded": 0,
+        "other": 0,
+        "requests": 400,
+        "threads": 8
+      }
+    ]
+  },
+  "shared_lib": {
+    "crates": {
+      "gb-sched": {
+        "passed": 98,
+        "failed": 0,
+        "ignored": 0
+      },
+      "gb-spec": {
+        "passed": 77,
+        "failed": 0,
+        "ignored": 0
+      },
+      "gb-vision": {
+        "passed": 114,
+        "failed": 0,
+        "ignored": 0
+      },
+      "gb-engine": {
+        "passed": 2,
+        "failed": 0,
+        "ignored": 0
+      },
+      "gb-server": {
+        "passed": 116,
+        "failed": 0,
+        "ignored": 0
+      },
+      "gb-cuda": {
+        "passed": 171,
+        "failed": 0,
+        "ignored": 3
+      },
+      "gb-model": {
+        "passed": 1531,
+        "failed": 8,
+        "ignored": 17
+      }
+    },
+    "gb_model_failing": [
+      {
+        "test": "families::bailing_moe_v3::load::tests::gathered_rows_are_the_tables_rows_and_a_bad_id_is_a_zero_row",
+        "cause": "a CUDA allocation that a stub build refuses"
+      },
+      {
+        "test": "families::bailing_moe_v3::load::tests::the_table_read_in_place_is_the_bytes_the_device_copy_uploads",
+        "cause": "a CUDA allocation that a stub build refuses"
+      },
+      {
+        "test": "families::nemotron_h_omni::weights::tests::the_ssm_fixture_header_reads_and_agrees_with_the_mamba_plan",
+        "cause": "a file that the public tree does not carry"
+      },
+      {
+        "test": "intervention::files_tests::a_corrupt_direction_file_is_refused_by_hash",
+        "cause": "a file that the public tree does not carry"
+      },
+      {
+        "test": "intervention::files_tests::a_mock_forward_proves_the_apply_and_the_off_case",
+        "cause": "a file that the public tree does not carry"
+      },
+      {
+        "test": "intervention::files_tests::a_weight_mutation_manifest_is_refused",
+        "cause": "a file that the public tree does not carry"
+      },
+      {
+        "test": "intervention::files_tests::an_out_of_range_layer_is_refused_naming_both_sides",
+        "cause": "a file that the public tree does not carry"
+      },
+      {
+        "test": "intervention::files_tests::the_real_blackfrost_manifest_loads_and_expands",
+        "cause": "a file that the public tree does not carry"
+      }
+    ],
+    "gb_model_on_the_base": {
+      "passed": 1383,
+      "failed": 8,
+      "ignored": 17,
+      "failing": [
+        {
+          "test": "families::bailing_moe_v3::load::tests::gathered_rows_are_the_tables_rows_and_a_bad_id_is_a_zero_row",
+          "cause": "a CUDA allocation that a stub build refuses"
+        },
+        {
+          "test": "families::bailing_moe_v3::load::tests::the_table_read_in_place_is_the_bytes_the_device_copy_uploads",
+          "cause": "a CUDA allocation that a stub build refuses"
+        },
+        {
+          "test": "families::nemotron_h_omni::weights::tests::the_ssm_fixture_header_reads_and_agrees_with_the_mamba_plan",
+          "cause": "a file that the public tree does not carry"
+        },
+        {
+          "test": "intervention::files_tests::a_corrupt_direction_file_is_refused_by_hash",
+          "cause": "a file that the public tree does not carry"
+        },
+        {
+          "test": "intervention::files_tests::a_mock_forward_proves_the_apply_and_the_off_case",
+          "cause": "a file that the public tree does not carry"
+        },
+        {
+          "test": "intervention::files_tests::a_weight_mutation_manifest_is_refused",
+          "cause": "a file that the public tree does not carry"
+        },
+        {
+          "test": "intervention::files_tests::an_out_of_range_layer_is_refused_naming_both_sides",
+          "cause": "a file that the public tree does not carry"
+        },
+        {
+          "test": "intervention::files_tests::the_real_blackfrost_manifest_loads_and_expands",
+          "cause": "a file that the public tree does not carry"
+        }
+      ]
+    },
+    "failing_same_as_the_base": true,
+    "moe_plan_cpu": {
+      "passed": 7,
+      "failed": 0,
+      "ignored": 0,
+      "tests": {
+        "parallel_plan_is_bit_identical_to_legacy_on_hot_routes": "ok",
+        "parallel_plan_is_deterministic": "ok",
+        "the_plan_tiles_within_capacity_and_refuses_under_capacity": "ok",
+        "parallel_plan_is_invariant_to_chunk_boundary_alignment": "ok",
+        "a_slot_ordering_mutation_is_caught": "ok",
+        "parallel_plan_is_bit_identical_to_legacy_on_dispersed_routes": "ok",
+        "the_class_grids_hold_every_class_of_every_route": "ok"
+      },
+      "legacy_identity_tests": [
+        "parallel_plan_is_bit_identical_to_legacy_on_dispersed_routes",
+        "parallel_plan_is_bit_identical_to_legacy_on_hot_routes"
+      ]
+    },
+    "early_returns": {
+      "classes": {
+        "gb-sched": {},
+        "gb-spec": {},
+        "gb-vision": {},
+        "gb-engine": {},
+        "gb-server": {},
+        "gb-cuda": {
+          "another reason": 1,
+          "no CUDA device": 22
+        },
+        "gb-model": {
+          "an input the test needs is not there": 47,
+          "another reason": 3,
+          "no CUDA device": 8,
+          "the build has no CUDA kernels": 48
+        }
+      },
+      "glm_chunk_test_is_one": true,
+      "tests": {
+        "gb-sched": [],
+        "gb-spec": [],
+        "gb-vision": [],
+        "gb-engine": [],
+        "gb-server": [],
+        "gb-cuda": [
+          "dflash2::tests::gpu_tests::attn_bidirectional_block_matches_the_reference_and_is_batch_invariant",
+          "dflash2::tests::gpu_tests::attn_block16_levels_1_to_7_equal_block8",
+          "dflash2::tests::gpu_tests::attn_block16_matches_the_reference",
+          "dflash2::tests::gpu_tests::attn_matches_cpu_window_ring_and_multi_seq",
+          "dflash2::tests::gpu_tests::attn_single_sequence_edge_positions",
+          "dflash2::tests::gpu_tests::ctx_kv_matches_cpu_including_ring_wrap_and_long_positions",
+          "dflash2::tests::gpu_tests::dynconv_bit_exact_vs_f32_mirror",
+          "dflash2::tests::gpu_tests::dynconv_in_place_residual",
+          "dflash2::tests::gpu_tests::edges_reproduce_the_greedy_walk_bit_for_bit",
+          "dflash2::tests::gpu_tests::keyed_walk_matches_the_target_sampler",
+          "dflash2::tests::gpu_tests::ragged_walk_is_a_prefix_of_the_uniform_walk",
+          "dflash2::tests::gpu_tests::remap_ids_follows_the_ranges",
+          "dflash2::tests::gpu_tests::the_walk_margin_is_the_lead_over_the_runner_up",
+          "dflash2::tests::gpu_tests::walk_matches_cpu_on_random_data",
+          "dflash2::tests::gpu_tests::walk_reproduces_ex_path_with_real_codebooks",
+          "dflash2::tests::real_pack::fast_exl3_cpu_matches_gb_exl3_forward",
+          "nccl::tests::the_sum_kernel_adds_left_to_right_without_flushing_subnormals",
+          "qfn_verify::tests::gather_never_touches_rows_past_the_logical_count",
+          "qfn_verify::tests::kernel_matches_the_host_mirror_on_the_topk_layout",
+          "qfn_verify::tests::kernel_takes_column_zero_of_unsorted_ids_literally_like_the_mirror",
+          "roce::tests::the_records_match_the_c_layout",
+          "roce_mesh::tests::the_records_match_the_c_layout",
+          "state_digest::tests::the_device_digest_equals_the_host_twin_and_sees_a_stale_copy"
+        ],
+        "gb-model": [
+          "families::bailing_moe_v3::engine::tests::the_stand_in_is_the_real_profile",
+          "families::bailing_moe_v3::memory::tests::scratch_and_record_bytes_equal_the_runtime_allocation",
+          "families::bailing_moe_v3::tests::the_stub_pack_scans_and_maps_with_zero_problems",
+          "families::deepseek_v41::bind::tests::a_config_that_cannot_tile_an_fp8_projection_is_refused",
+          "families::deepseek_v41::bind::tests::a_missing_engram_is_named",
+          "families::deepseek_v41::bind::tests::a_missing_tensor_is_named_with_its_role",
+          "families::deepseek_v41::bind::tests::a_tensor_no_slot_takes_is_named",
+          "families::deepseek_v41::bind::tests::a_wrong_dtype_is_named_with_both",
+          "families::deepseek_v41::bind::tests::a_wrong_expert_count_is_named_by_layer",
+          "families::deepseek_v41::bind::tests::a_wrong_expert_trellis_is_named_with_its_k_and_n",
+          "families::deepseek_v41::bind::tests::a_wrong_layer_count_is_named_before_any_tensor_is_claimed",
+          "families::deepseek_v41::bind::tests::a_wrong_shape_is_named_with_both",
+          "families::deepseek_v41::bind::tests::the_first_mismatch_is_the_one_reported",
+          "families::deepseek_v41::bind::tests::the_real_pack_binds_exactly",
+          "families::deepseek_v41::engine::tests::a_context_past_the_models_positions_is_refused",
+          "families::deepseek_v41::engine::tests::an_oversized_slab_is_refused_by_name_with_the_largest_that_fits",
+          "families::deepseek_v41::engine::tests::build_refuses_a_pack_whose_resident_set_does_not_fit_and_names_the_term",
+          "families::deepseek_v41::engine::tests::the_admission_table_at_the_serving_floor",
+          "families::deepseek_v41::engine::tests::the_pack_is_admitted_at_121_gib_with_the_measured_split",
+          "families::deepseek_v41::inventory::tests::the_real_pack_inventory_maps_completely",
+          "families::deepseek_v41::load::tests::a_full_slab_keeps_every_expert_and_streams_nothing",
+          "families::deepseek_v41::load::tests::a_plan_and_a_layout_that_disagree_are_refused_naming_the_tensor",
+          "families::deepseek_v41::load::tests::a_plan_with_no_tail_has_no_window_region",
+          "families::deepseek_v41::load::tests::a_smaller_slab_recomputes_the_expert_set_consistently",
+          "families::deepseek_v41::load::tests::an_experts_parts_are_laid_out_in_the_order_the_kernel_reads_them",
+          "families::deepseek_v41::load::tests::every_view_is_aligned_disjoint_and_padded_under_a_percent",
+          "families::deepseek_v41::load::tests::the_layout_partitions_the_plan_to_the_byte",
+          "families::deepseek_v41::load::tests::the_measured_split_is_the_one_the_task_specifies",
+          "families::deepseek_v41::load::tests::the_streaming_window_is_allocated_once",
+          "families::deepseek_v41::load::tests::the_streaming_window_is_the_budget_and_never_the_tail",
+          "families::deepseek_v41::load::tests::the_twelve_parts_of_an_expert_are_aligned_ordered_and_disjoint",
+          "families::deepseek_v41::load::tests::the_two_phases_agree_on_every_region_that_is_not_the_slab",
+          "families::deepseek_v41::plan::tests::a_32k_context_is_admitted_with_zero_experts_cached",
+          "families::deepseek_v41::plan::tests::a_context_past_the_models_positions_is_refused",
+          "families::deepseek_v41::plan::tests::a_device_that_holds_every_expert_charges_no_window_and_streams_nothing",
+          "families::deepseek_v41::plan::tests::a_million_token_context_overflows_by_name_and_is_not_silently_shrunk",
+          "families::deepseek_v41::plan::tests::admission_at_121_gib_and_32k_prices_every_term",
+          "families::deepseek_v41::plan::tests::admission_prices_only_what_is_allocated",
+          "families::deepseek_v41::plan::tests::an_expert_budget_buys_whole_experts_and_reports_what_streams",
+          "families::deepseek_v41::plan::tests::the_gb10_boot_charges_the_window_and_never_the_tail",
+          "families::deepseek_v41::plan::tests::the_largest_context_trades_against_the_expert_slab",
+          "families::deepseek_v41::plan::tests::the_plan_sums_to_the_measured_pack",
+          "families::deepseek_v41::plan::tests::the_priced_table_of_this_pack",
+          "families::deepseek_v41::plan::tests::the_reuploaded_pack_inventories_binds_and_prices_as_exl3",
+          "families::deepseek_v41::plan::tests::the_reuploads_admission_table",
+          "families::glm::alloc::tests::bad_settings_are_refused",
+          "families::glm::alloc::tests::scratch_grows_with_rows_and_the_big_items_are_the_ones_expected",
+          "families::glm::alloc::tests::the_chunk_scratch_is_priced_by_name_and_a_window_sized_chunk_adds_nothing",
+          "families::glm::alloc::tests::the_nextn_drafter_adds_a_twelfth_attention_layer_a_tap_store_and_its_scratch",
+          "families::glm::alloc::tests::the_state_and_page_numbers_by_hand",
+          "families::glm::engine::tests::a_refusal_names_the_figures_and_what_would_fit_and_does_not_blame_the_page_cache",
+          "families::glm::engine::tests::the_default_slot_count_shrinks_to_what_the_box_holds_and_an_explicit_one_never_does",
+          "families::glm::engine::tests::the_granted_slots_do_not_depend_on_what_the_box_did_before_the_boot",
+          "families::glm::engine::tests::what_the_engine_allocates_at_every_granted_slot_count_fits_the_plan_that_granted_it",
+          "families::glm::memory::tests::kv_per_token_by_hand",
+          "families::glm::memory::tests::mtp_speculation_needs_an_mtp_layer",
+          "families::glm::memory::tests::scratch_is_the_sum_of_what_the_backend_allocates",
+          "families::glm::memory::tests::state_and_records_by_hand",
+          "families::glm::memory::tests::text_only_serving_reserves_nothing_for_vision",
+          "families::glm::memory::tests::the_chunk_is_priced_and_the_server_default_means_the_family_default",
+          "families::glm::memory::tests::the_config_has_head_dim_zero_and_still_prices_every_token",
+          "families::glm::memory::tests::the_nextn_drafter_is_charged_to_admission_per_token_per_slot_and_in_the_scratch",
+          "families::glm::memory::tests::the_opt_in_reserve_is_the_modelled_buffers_plus_the_margin",
+          "families::glm::memory::tests::the_plan_and_the_profile_agree_on_every_total",
+          "families::glm::memory::tests::the_processors_image_cap_bounds_the_vision_reserve",
+          "families::glm::memory::tests::the_reserve_is_the_blanket_with_room_to_spare",
+          "families::glm::memory::tests::vision_reserve_has_two_distinct_terms",
+          "families::glm::tests::a_glm_pack_that_does_not_map_is_refused_by_name",
+          "families::glm::tests::head_dim_zero_cannot_reach_admission_end_to_end",
+          "families::glm::tests::mtp_is_not_charged_for_a_pack_without_an_mtp_layer",
+          "families::glm::tests::the_plan_fails_closed_when_the_pack_leaves_no_room",
+          "families::glm::tests::the_plan_on_the_target_box",
+          "families::inkling2_loop::engine::tests::the_real_packs_headers_price_to_the_loaders_total",
+          "families::nemotron_h_omni::attn_ref::tests::the_gpu_kernels_match_this_oracle_within_fp16_terms",
+          "families::nemotron_h_omni::bridge::tests::gpu_a_layer_with_a_bf16_expert_pair_is_built_as_the_plan_says",
+          "families::nemotron_h_omni::bridge::tests::gpu_the_first_eight_layers_and_the_globals_move_and_match_the_pack",
+          "families::nemotron_h_omni::tp_comm::tests::a_count_mismatch_between_loopback_ranks_fails_both_instead_of_hanging",
+          "families::nemotron_h_omni::tp_comm::tests::an_abort_releases_the_peer_that_waits_in_a_collective",
+          "families::nemotron_h_omni::tp_comm::tests::nccl_tp_pair_rendezvous_capture_replay_and_abort",
+          "families::nemotron_h_omni::tp_comm::tests::r_loopback_threads_sum_disjoint_buffers_exactly_at_3_4_and_8_ranks",
+          "families::nemotron_h_omni::tp_comm::tests::the_one_shot_form_is_exact_at_two_ranks_and_under_every_policy",
+          "families::nemotron_h_omni::tp_comm::tests::the_sum_kernel_gives_the_owners_element_in_every_operand_order",
+          "families::nemotron_h_omni::tp_comm::tests::two_loopback_threads_sum_disjoint_buffers_exactly",
+          "families::qwen_flash_next::dflash::tests::the_local_4bpw_draft_passes_the_structural_check_and_is_the_listed_pair",
+          "families::qwen_flash_next::model::tests::real_pack_deferred_commit_replay_equals_eager_mtp_rounds",
+          "families::qwen_flash_next::model::tests::real_pack_graph_replay_equals_eager_across_qsa_threshold",
+          "family::tests::a_glm_pack_that_does_not_map_cannot_build",
+          "plan::nemotron_tests::a_plan_never_asks_for_more_than_it_was_given",
+          "plan::nemotron_tests::a_prompt_past_the_pool_is_refused_at_once_for_both_families_where_the_old_rule_admitted_it",
+          "plan::nemotron_tests::a_solo_request_of_the_pools_own_size_runs_whatever_the_slot_count",
+          "plan::nemotron_tests::each_holdback_comes_out_of_the_allocatable_bytes_exactly_once",
+          "plan::nemotron_tests::requests_that_fit_the_pool_never_run_out_of_pages_and_the_old_rule_did",
+          "plan::nemotron_tests::the_admission_a_plan_builds_limits_a_request_to_the_pool_or_the_window_whichever_is_smaller",
+          "plan::tests::a_glm_box_without_room_fails_closed",
+          "plan::tests::a_plan_never_asks_for_more_than_it_was_given",
+          "plan::tests::a_prompt_past_the_pool_is_refused_at_once_for_both_families_where_the_old_rule_admitted_it",
+          "plan::tests::a_solo_request_of_the_pools_own_size_runs_whatever_the_slot_count",
+          "plan::tests::a_whole_gib_swing_of_the_free_memory_reading_does_not_turn_the_cache_off_or_shrink_the_target",
+          "plan::tests::an_explicit_pin_is_the_same_cache_at_either_free_memory_reading",
+          "plan::tests::each_holdback_comes_out_of_the_allocatable_bytes_exactly_once",
+          "plan::tests::head_dim_zero_cannot_reach_the_planner_or_admission_for_either_family",
+          "plan::tests::requests_that_fit_the_pool_never_run_out_of_pages_and_the_old_rule_did",
+          "plan::tests::the_admission_a_plan_builds_limits_a_request_to_the_pool_or_the_window_whichever_is_smaller",
+          "plan::tests::the_glm_plan_by_hand_on_the_target_box",
+          "plan::tests::the_page_and_snapshot_sizes_behind_the_pins_are_pinned",
+          "shard::tests::on_a_device_every_shape_keeps_its_bits_exactly_where_the_proof_says_and_loses_them_where_it_says_so"
+        ]
+      },
+      "other_hits": {
+        "gb-sched": [],
+        "gb-spec": [],
+        "gb-vision": [],
+        "gb-engine": [],
+        "gb-server": [],
+        "gb-cuda": [],
+        "gb-model": [
+          {
+            "test": "families::bailing_moe_v3::counters::tests::a_skip_is_counted_and_the_first_and_every_sixteenth_are_logged",
+            "line": "rexl3 level=warn event=ling31_snapshot_skipped reason=mem_available_below_guard cuts=1 avail_gib=1.50 needed_gib=1.70 total=1"
+          },
+          {
+            "test": "families::glm::tp::tests::two_ranks_with_different_prefix_caches_are_refused_by_name",
+            "line": "rexl3 event=build_identity exe_sha256=unavailable hash_s=0.00"
+          },
+          {
+            "test": "families::glm::tp_backend::tests::a_slow_glm_follower_restore_falls_back_cold_and_keeps_the_group",
+            "line": "rexl3 level=warn event=tp_cache_call_unanswered call=45 name=restore_prefix ranks=1 waited_ms=300 (the call fails; the group stays up unless the answer is still missing after the stall deadline)"
+          },
+          {
+            "test": "families::glm::tp_backend::tests::a_stuck_glm_follower_restore_is_an_explicit_group_loss",
+            "line": "rexl3 level=warn event=tp_cache_call_unanswered call=18 name=restore_prefix ranks=1 waited_ms=200 (the call fails; the group stays up unless the answer is still missing after the stall deadline)"
+          },
+          {
+            "test": "families::glm::tp_boot::tests::a_follower_that_cannot_plan_is_refused_by_name_on_rank_zero",
+            "line": "rexl3 event=tp_nccl_default NCCL_MAX_NCHANNELS=4 (it was not set: NCCL's own tuning is 3 to 10 times slower on this fabric)"
+          },
+          {
+            "test": "families::nemotron_h_omni::tp_comm::tests::a_follower_that_cannot_reach_the_leader_gives_up_with_a_message",
+            "line": "tp: rank 1 of 2 joining via 127.0.0.1:1; libnccl (no CUDA in this build); env: NCCL_MAX_NCHANNELS=4"
+          },
+          {
+            "test": "families::nemotron_h_omni::tp_runtime::tests::a_link_that_does_not_drain_delays_only_its_own_rank_and_then_loses_the_group_by_name",
+            "line": "rexl3 level=error event=tp_group_lost reason=\"sending window_candidates (call 2) to rank 2 failed: Resource temporarily unavailable (os error 35)\""
+          },
+          {
+            "test": "families::nemotron_h_omni::tp_runtime::tests::a_two_rank_inline_write_that_does_not_drain_fails_naming_rank_1_and_the_call",
+            "line": "rexl3 level=error event=tp_group_lost reason=\"sending window_candidates (call 2) to rank 1 failed: Resource temporarily unavailable (os error 35)\""
+          },
+          {
+            "test": "family::nemotron_tests::a_family_that_builds_while_components_are_missing_is_refused_by_preflight_and_start",
+            "line": "rexl3 level=warn event=prefix_cache_unavailable family=leaky (the prefix cache is off for this family)"
+          },
+          {
+            "test": "family::nemotron_tests::a_family_that_does_not_say_so_is_started_with_the_cache_off_whatever_was_asked",
+            "line": "rexl3 level=warn event=prefix_cache_unavailable family=nocache (the prefix cache is off for this family)"
+          },
+          {
+            "test": "family::nemotron_tests::a_family_that_does_not_size_its_window_refuses_an_explicit_window_rows_by_name",
+            "line": "rexl3 level=warn event=prefix_cache_unavailable family=toy (the prefix cache is off for this family)"
+          },
+          {
+            "test": "family::tests::a_family_that_builds_while_components_are_missing_is_refused_by_preflight_and_start",
+            "line": "rexl3 level=warn event=prefix_cache_unavailable family=leaky (the prefix cache is off for this family)"
+          },
+          {
+            "test": "family::tests::a_family_that_does_not_say_so_is_started_with_the_cache_off_whatever_was_asked",
+            "line": "rexl3 level=warn event=prefix_cache_unavailable family=nocache (the prefix cache is off for this family)"
+          },
+          {
+            "test": "family::tests::a_family_that_does_not_size_its_window_refuses_an_explicit_window_rows_by_name",
+            "line": "rexl3 level=warn event=prefix_cache_unavailable family=toy (the prefix cache is off for this family)"
+          },
+          {
+            "test": "lockstep::tests::a_follower_that_never_answers_a_cache_call_is_lost_at_the_stall_deadline",
+            "line": "rexl3 level=warn event=tp_cache_call_unanswered call=1 name=cache ranks=1 waited_ms=100 (the call fails; the group stays up unless the answer is still missing after the stall deadline)"
+          },
+          {
+            "test": "lockstep::tests::a_late_cache_answer_is_silent_then_consumed_and_the_group_stays_up",
+            "line": "rexl3 level=warn event=tp_cache_call_unanswered call=1 name=cache ranks=1 waited_ms=100 (the call fails; the group stays up unless the answer is still missing after the stall deadline)"
+          }
+        ]
+      }
+    },
+    "glm_chunk_bounds": {
+      "base": {
+        "moe_prefill_max_rows": 4096,
+        "p2_max_prefill_chunk": 4096,
+        "max_prefill_chunk": 2048,
+        "p2_equals_max_rows": true,
+        "scratch_items_chunked": {
+          "127": "Err: a prefill chunk takes 128..=4096 rows, not 127",
+          "128": "Err: CUDA error 100 (cudaErrorNoDevice)",
+          "4096": "Err: CUDA error 100 (cudaErrorNoDevice)",
+          "4097": "Err: a prefill chunk takes 128..=4096 rows, not 4097",
+          "8192": "Err: a prefill chunk takes 128..=4096 rows, not 8192",
+          "8193": "Err: a prefill chunk takes 128..=4096 rows, not 8193"
+        },
+        "prefill_chunk_for_contract": {
+          "9000/P2": 4096,
+          "4096/P2": 4096,
+          "8192/P2": 4096,
+          "3000/P1": 2048,
+          "9000/P1": 2048
+        }
+      },
+      "series": {
+        "moe_prefill_max_rows": 8192,
+        "p2_max_prefill_chunk": 4096,
+        "max_prefill_chunk": 2048,
+        "p2_equals_max_rows": false,
+        "scratch_items_chunked": {
+          "127": "Err: a prefill chunk takes 128..=8192 rows, not 127",
+          "128": "Ok (21 items)",
+          "4096": "Ok (24 items)",
+          "4097": "Ok (24 items)",
+          "8192": "Ok (24 items)",
+          "8193": "Err: a prefill chunk takes 128..=8192 rows, not 8193"
+        },
+        "prefill_chunk_for_contract": {
+          "9000/P2": 4096,
+          "4096/P2": 4096,
+          "8192/P2": 4096,
+          "3000/P1": 2048,
+          "9000/P1": 2048
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+gb-model --lib inkling2	test result: ok. 146 passed; 0 failed; 0 ignored; 0 measured; 1410 filtered out; finished in 3.47s
+gb-model --lib families::inkling2::	test result: ok. 31 passed; 0 failed; 0 ignored; 0 measured; 1525 filtered out; finished in 3.43s
+gb-model --lib families::inkling2_loop::	test result: ok. 115 passed; 0 failed; 0 ignored; 0 measured; 1441 filtered out; finished in 0.08s
+cargo check -p gb-model -p gb-cuda --lib	exit 0

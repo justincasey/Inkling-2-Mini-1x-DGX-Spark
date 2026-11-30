@@ -1,0 +1,14 @@
+## build.log
+18:55:53 GPU SM clock capped at 2200 MHz on node-3: GPU clocks set to "(gpuClkMin 2200, gpuClkMax 2200)" for GPU 0000000F:01:00.0
+## bootstrap/cap-proof.txt
+GPU SM clock capped at 2200 MHz on node-3
+## bootstrap/start.out
+18:58:42 GPU SM clock capped at 2200 MHz on node-3: GPU clocks set to "(gpuClkMin 2200, gpuClkMax 2200)" for GPU 0000000F:01:00.0
+## long/cap-proof.txt
+GPU SM clock capped at 2200 MHz on node-3
+## long/start.out
+19:17:28 GPU SM clock capped at 2200 MHz on node-3: GPU clocks set to "(gpuClkMin 2200, gpuClkMax 2200)" for GPU 0000000F:01:00.0
+## max/cap-proof.txt
+GPU SM clock capped at 2200 MHz on node-3
+## max/start.out
+19:52:02 GPU SM clock capped at 2200 MHz on node-3: GPU clocks set to "(gpuClkMin 2200, gpuClkMax 2200)" for GPU 0000000F:01:00.0

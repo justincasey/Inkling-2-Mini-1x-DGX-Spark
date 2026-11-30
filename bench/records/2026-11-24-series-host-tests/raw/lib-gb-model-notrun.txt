@@ -1,0 +1,106 @@
+families::bailing_moe_v3::engine::tests::the_stand_in_is_the_real_profile ... not run: this build has no CUDA kernels
+families::bailing_moe_v3::memory::tests::scratch_and_record_bytes_equal_the_runtime_allocation ... not run: this build has no CUDA kernels
+families::bailing_moe_v3::tests::the_stub_pack_scans_and_maps_with_zero_problems ... not run: expected 24 stub shards, found 0
+families::deepseek_v41::bind::tests::a_config_that_cannot_tile_an_fp8_projection_is_refused ... not run: /tmp/dsv41_inventory.json is not on this machine
+families::deepseek_v41::bind::tests::a_missing_engram_is_named ... not run: /tmp/dsv41_inventory.json is not on this machine
+families::deepseek_v41::bind::tests::a_missing_tensor_is_named_with_its_role ... not run: /tmp/dsv41_inventory.json is not on this machine
+families::deepseek_v41::bind::tests::a_tensor_no_slot_takes_is_named ... not run: /tmp/dsv41_inventory.json is not on this machine
+families::deepseek_v41::bind::tests::a_wrong_dtype_is_named_with_both ... not run: /tmp/dsv41_inventory.json is not on this machine
+families::deepseek_v41::bind::tests::a_wrong_expert_count_is_named_by_layer ... not run: /tmp/dsv41_inventory.json is not on this machine
+families::deepseek_v41::bind::tests::a_wrong_expert_trellis_is_named_with_its_k_and_n ... not run: /tmp/dsv41_inventory.json is not on this machine
+families::deepseek_v41::bind::tests::a_wrong_layer_count_is_named_before_any_tensor_is_claimed ... not run: /tmp/dsv41_inventory.json is not on this machine
+families::deepseek_v41::bind::tests::a_wrong_shape_is_named_with_both ... not run: /tmp/dsv41_inventory.json is not on this machine
+families::deepseek_v41::bind::tests::the_first_mismatch_is_the_one_reported ... not run: /tmp/dsv41_inventory.json is not on this machine
+families::deepseek_v41::bind::tests::the_real_pack_binds_exactly ... not run: /tmp/dsv41_inventory.json is not on this machine
+families::deepseek_v41::engine::tests::a_context_past_the_models_positions_is_refused ... not run: /tmp/dsv41_inventory.json is not on this machine
+families::deepseek_v41::engine::tests::an_oversized_slab_is_refused_by_name_with_the_largest_that_fits ... not run: /tmp/dsv41_inventory.json is not on this machine
+families::deepseek_v41::engine::tests::build_refuses_a_pack_whose_resident_set_does_not_fit_and_names_the_term ... not run: /tmp/dsv41_inventory.json is not on this machine
+families::deepseek_v41::engine::tests::the_admission_table_at_the_serving_floor ... not run: /tmp/dsv41_inventory.json is not on this machine
+families::deepseek_v41::engine::tests::the_pack_is_admitted_at_121_gib_with_the_measured_split ... not run: /tmp/dsv41_inventory.json is not on this machine
+families::deepseek_v41::inventory::tests::the_real_pack_inventory_maps_completely ... not run: /tmp/dsv41_inventory.json is not on this machine
+families::deepseek_v41::load::tests::a_full_slab_keeps_every_expert_and_streams_nothing ... not run: /tmp/dsv41_inventory.json is not on this machine
+families::deepseek_v41::load::tests::a_plan_and_a_layout_that_disagree_are_refused_naming_the_tensor ... not run: /tmp/dsv41_inventory.json is not on this machine
+families::deepseek_v41::load::tests::a_plan_with_no_tail_has_no_window_region ... not run: /tmp/dsv41_inventory.json is not on this machine
+families::deepseek_v41::load::tests::a_smaller_slab_recomputes_the_expert_set_consistently ... not run: /tmp/dsv41_inventory.json is not on this machine
+families::deepseek_v41::load::tests::an_experts_parts_are_laid_out_in_the_order_the_kernel_reads_them ... not run: /tmp/dsv41_inventory.json is not on this machine
+families::deepseek_v41::load::tests::every_view_is_aligned_disjoint_and_padded_under_a_percent ... not run: /tmp/dsv41_inventory.json is not on this machine
+families::deepseek_v41::load::tests::the_layout_partitions_the_plan_to_the_byte ... not run: /tmp/dsv41_inventory.json is not on this machine
+families::deepseek_v41::load::tests::the_measured_split_is_the_one_the_task_specifies ... not run: /tmp/dsv41_inventory.json is not on this machine
+families::deepseek_v41::load::tests::the_streaming_window_is_allocated_once ... not run: /tmp/dsv41_inventory.json is not on this machine
+families::deepseek_v41::load::tests::the_streaming_window_is_the_budget_and_never_the_tail ... not run: /tmp/dsv41_inventory.json is not on this machine
+families::deepseek_v41::load::tests::the_twelve_parts_of_an_expert_are_aligned_ordered_and_disjoint ... not run: /tmp/dsv41_inventory.json is not on this machine
+families::deepseek_v41::load::tests::the_two_phases_agree_on_every_region_that_is_not_the_slab ... not run: /tmp/dsv41_inventory.json is not on this machine
+families::deepseek_v41::plan::tests::a_32k_context_is_admitted_with_zero_experts_cached ... not run: /tmp/dsv41_inventory.json is not on this machine
+families::deepseek_v41::plan::tests::a_context_past_the_models_positions_is_refused ... not run: /tmp/dsv41_inventory.json is not on this machine
+families::deepseek_v41::plan::tests::a_device_that_holds_every_expert_charges_no_window_and_streams_nothing ... not run: /tmp/dsv41_inventory.json is not on this machine
+families::deepseek_v41::plan::tests::a_million_token_context_overflows_by_name_and_is_not_silently_shrunk ... not run: /tmp/dsv41_inventory.json is not on this machine
+families::deepseek_v41::plan::tests::admission_at_121_gib_and_32k_prices_every_term ... not run: /tmp/dsv41_inventory.json is not on this machine
+families::deepseek_v41::plan::tests::admission_prices_only_what_is_allocated ... not run: /tmp/dsv41_inventory.json is not on this machine
+families::deepseek_v41::plan::tests::an_expert_budget_buys_whole_experts_and_reports_what_streams ... not run: /tmp/dsv41_inventory.json is not on this machine
+families::deepseek_v41::plan::tests::the_gb10_boot_charges_the_window_and_never_the_tail ... not run: /tmp/dsv41_inventory.json is not on this machine
+families::deepseek_v41::plan::tests::the_largest_context_trades_against_the_expert_slab ... not run: /tmp/dsv41_inventory.json is not on this machine
+families::deepseek_v41::plan::tests::the_plan_sums_to_the_measured_pack ... not run: /tmp/dsv41_inventory.json is not on this machine
+families::deepseek_v41::plan::tests::the_priced_table_of_this_pack ... not run: /tmp/dsv41_inventory.json is not on this machine
+families::deepseek_v41::plan::tests::the_reuploaded_pack_inventories_binds_and_prices_as_exl3 ... not run: /tmp/dsv41_inventory_v2.json is not on this machine
+families::deepseek_v41::plan::tests::the_reuploads_admission_table ... not run: /tmp/dsv41_inventory_v2.json is not on this machine
+families::glm::alloc::tests::bad_settings_are_refused ... not run: this build has no CUDA kernels (no nvcc), so the kernels' workspace sizes are not known
+families::glm::alloc::tests::scratch_grows_with_rows_and_the_big_items_are_the_ones_expected ... not run: this build has no CUDA kernels (no nvcc), so the kernels' workspace sizes are not known
+families::glm::alloc::tests::the_chunk_scratch_is_priced_by_name_and_a_window_sized_chunk_adds_nothing ... not run: this build has no CUDA kernels (no nvcc), so the kernels' workspace sizes are not known
+families::glm::alloc::tests::the_nextn_drafter_adds_a_twelfth_attention_layer_a_tap_store_and_its_scratch ... not run: this build has no CUDA kernels (no nvcc), so the kernels' workspace sizes are not known
+families::glm::alloc::tests::the_state_and_page_numbers_by_hand ... not run: this build has no CUDA kernels (no nvcc), so the kernels' workspace sizes are not known
+families::glm::engine::tests::a_refusal_names_the_figures_and_what_would_fit_and_does_not_blame_the_page_cache ... not run: this build has no CUDA kernels (no nvcc), so the kernels' workspace sizes are not known
+families::glm::engine::tests::the_default_slot_count_shrinks_to_what_the_box_holds_and_an_explicit_one_never_does ... not run: this build has no CUDA kernels (no nvcc), so the kernels' workspace sizes are not known
+families::glm::engine::tests::the_granted_slots_do_not_depend_on_what_the_box_did_before_the_boot ... not run: this build has no CUDA kernels (no nvcc), so the kernels' workspace sizes are not known
+families::glm::engine::tests::what_the_engine_allocates_at_every_granted_slot_count_fits_the_plan_that_granted_it ... not run: this build has no CUDA kernels (no nvcc), so the kernels' workspace sizes are not known
+families::glm::memory::tests::kv_per_token_by_hand ... not run: this build has no CUDA kernels (no nvcc), so the kernels' workspace sizes are not known
+families::glm::memory::tests::mtp_speculation_needs_an_mtp_layer ... not run: this build has no CUDA kernels (no nvcc), so the kernels' workspace sizes are not known
+families::glm::memory::tests::scratch_is_the_sum_of_what_the_backend_allocates ... not run: this build has no CUDA kernels (no nvcc), so the kernels' workspace sizes are not known
+families::glm::memory::tests::state_and_records_by_hand ... not run: this build has no CUDA kernels (no nvcc), so the kernels' workspace sizes are not known
+families::glm::memory::tests::text_only_serving_reserves_nothing_for_vision ... not run: this build has no CUDA kernels (no nvcc), so the kernels' workspace sizes are not known
+families::glm::memory::tests::the_chunk_is_priced_and_the_server_default_means_the_family_default ... not run: this build has no CUDA kernels (no nvcc), so the kernels' workspace sizes are not known
+families::glm::memory::tests::the_config_has_head_dim_zero_and_still_prices_every_token ... not run: this build has no CUDA kernels (no nvcc), so the kernels' workspace sizes are not known
+families::glm::memory::tests::the_nextn_drafter_is_charged_to_admission_per_token_per_slot_and_in_the_scratch ... not run: this build has no CUDA kernels (no nvcc), so the kernels' workspace sizes are not known
+families::glm::memory::tests::the_opt_in_reserve_is_the_modelled_buffers_plus_the_margin ... not run: this build has no CUDA kernels (no nvcc), so the kernels' workspace sizes are not known
+families::glm::memory::tests::the_plan_and_the_profile_agree_on_every_total ... not run: this build has no CUDA kernels (no nvcc), so the kernels' workspace sizes are not known
+families::glm::memory::tests::the_processors_image_cap_bounds_the_vision_reserve ... not run: this build has no CUDA kernels (no nvcc), so the kernels' workspace sizes are not known
+families::glm::memory::tests::the_reserve_is_the_blanket_with_room_to_spare ... not run: this build has no CUDA kernels (no nvcc), so the kernels' workspace sizes are not known
+families::glm::memory::tests::vision_reserve_has_two_distinct_terms ... not run: this build has no CUDA kernels (no nvcc), so the kernels' workspace sizes are not known
+families::glm::tests::a_glm_pack_that_does_not_map_is_refused_by_name ... not run: this build has no CUDA kernels (no nvcc), so the kernels' workspace sizes are not known
+families::glm::tests::head_dim_zero_cannot_reach_admission_end_to_end ... not run: this build has no CUDA kernels (no nvcc), so the kernels' workspace sizes are not known
+families::glm::tests::mtp_is_not_charged_for_a_pack_without_an_mtp_layer ... not run: this build has no CUDA kernels (no nvcc), so the kernels' workspace sizes are not known
+families::glm::tests::the_plan_fails_closed_when_the_pack_leaves_no_room ... not run: this build has no CUDA kernels (no nvcc), so the kernels' workspace sizes are not known
+families::glm::tests::the_plan_on_the_target_box ... not run: this build has no CUDA kernels (no nvcc), so the kernels' workspace sizes are not known
+families::inkling2_loop::engine::tests::the_real_packs_headers_price_to_the_loaders_total ... skipped: REXL3_INKLING2_LOOP_DIR is not set
+families::nemotron_h_omni::attn_ref::tests::the_gpu_kernels_match_this_oracle_within_fp16_terms ... no CUDA device: skipping
+families::nemotron_h_omni::bridge::tests::gpu_a_layer_with_a_bf16_expert_pair_is_built_as_the_plan_says ... not run: REXL3_NEMO_OMNI_DIR is not set (the published pack directory)
+families::nemotron_h_omni::bridge::tests::gpu_the_first_eight_layers_and_the_globals_move_and_match_the_pack ... not run: REXL3_NEMO_OMNI_DIR is not set (the published pack directory)
+families::nemotron_h_omni::tp_comm::tests::a_count_mismatch_between_loopback_ranks_fails_both_instead_of_hanging ... no CUDA device: skipping
+families::nemotron_h_omni::tp_comm::tests::an_abort_releases_the_peer_that_waits_in_a_collective ... no CUDA device: skipping
+families::nemotron_h_omni::tp_comm::tests::nccl_tp_pair_rendezvous_capture_replay_and_abort ... not run: REXL3_TP_RANKS=2 (with REXL3_TP_RANK and REXL3_TP_PEER) is not set
+families::nemotron_h_omni::tp_comm::tests::r_loopback_threads_sum_disjoint_buffers_exactly_at_3_4_and_8_ranks ... no CUDA device: skipping
+families::nemotron_h_omni::tp_comm::tests::the_one_shot_form_is_exact_at_two_ranks_and_under_every_policy ... no CUDA device: skipping
+families::nemotron_h_omni::tp_comm::tests::the_sum_kernel_gives_the_owners_element_in_every_operand_order ... no CUDA device: skipping
+families::nemotron_h_omni::tp_comm::tests::two_loopback_threads_sum_disjoint_buffers_exactly ... no CUDA device: skipping
+families::qwen_flash_next::dflash::tests::the_local_4bpw_draft_passes_the_structural_check_and_is_the_listed_pair ... not run: REXL3_FN_DRAFT_DIR is unset
+families::qwen_flash_next::model::tests::real_pack_deferred_commit_replay_equals_eager_mtp_rounds ... not run: REXL3_FN_REAL=1 and REXL3_FLASH_NEXT_DIR are required for deferred-commit parity
+families::qwen_flash_next::model::tests::real_pack_graph_replay_equals_eager_across_qsa_threshold ... not run: REXL3_FN_REAL=1 and REXL3_FLASH_NEXT_DIR are required for graph parity
+family::tests::a_glm_pack_that_does_not_map_cannot_build ... not run: this build has no CUDA kernels (no nvcc), so the kernels' workspace sizes are not known
+plan::nemotron_tests::a_plan_never_asks_for_more_than_it_was_given ... not run: this build has no CUDA kernels (no nvcc), so the kernels' workspace sizes are not known
+plan::nemotron_tests::a_prompt_past_the_pool_is_refused_at_once_for_both_families_where_the_old_rule_admitted_it ... not run: this build has no CUDA kernels (no nvcc), so the kernels' workspace sizes are not known
+plan::nemotron_tests::a_solo_request_of_the_pools_own_size_runs_whatever_the_slot_count ... not run: this build has no CUDA kernels (no nvcc), so the kernels' workspace sizes are not known
+plan::nemotron_tests::each_holdback_comes_out_of_the_allocatable_bytes_exactly_once ... not run: this build has no CUDA kernels (no nvcc), so the kernels' workspace sizes are not known
+plan::nemotron_tests::requests_that_fit_the_pool_never_run_out_of_pages_and_the_old_rule_did ... not run: this build has no CUDA kernels (no nvcc), so the kernels' workspace sizes are not known
+plan::nemotron_tests::the_admission_a_plan_builds_limits_a_request_to_the_pool_or_the_window_whichever_is_smaller ... not run: this build has no CUDA kernels (no nvcc), so the kernels' workspace sizes are not known
+plan::tests::a_glm_box_without_room_fails_closed ... not run: this build has no CUDA kernels (no nvcc), so the kernels' workspace sizes are not known
+plan::tests::a_plan_never_asks_for_more_than_it_was_given ... not run: this build has no CUDA kernels (no nvcc), so the kernels' workspace sizes are not known
+plan::tests::a_prompt_past_the_pool_is_refused_at_once_for_both_families_where_the_old_rule_admitted_it ... not run: this build has no CUDA kernels (no nvcc), so the kernels' workspace sizes are not known
+plan::tests::a_solo_request_of_the_pools_own_size_runs_whatever_the_slot_count ... not run: this build has no CUDA kernels (no nvcc), so the kernels' workspace sizes are not known
+plan::tests::a_whole_gib_swing_of_the_free_memory_reading_does_not_turn_the_cache_off_or_shrink_the_target ... not run: this build has no CUDA kernels (no nvcc), so the kernels' workspace sizes are not known
+plan::tests::an_explicit_pin_is_the_same_cache_at_either_free_memory_reading ... not run: this build has no CUDA kernels (no nvcc), so the kernels' workspace sizes are not known
+plan::tests::each_holdback_comes_out_of_the_allocatable_bytes_exactly_once ... not run: this build has no CUDA kernels (no nvcc), so the kernels' workspace sizes are not known
+plan::tests::head_dim_zero_cannot_reach_the_planner_or_admission_for_either_family ... not run: this build has no CUDA kernels (no nvcc), so the kernels' workspace sizes are not known
+plan::tests::requests_that_fit_the_pool_never_run_out_of_pages_and_the_old_rule_did ... not run: this build has no CUDA kernels (no nvcc), so the kernels' workspace sizes are not known
+plan::tests::the_admission_a_plan_builds_limits_a_request_to_the_pool_or_the_window_whichever_is_smaller ... not run: this build has no CUDA kernels (no nvcc), so the kernels' workspace sizes are not known
+plan::tests::the_glm_plan_by_hand_on_the_target_box ... not run: this build has no CUDA kernels (no nvcc), so the kernels' workspace sizes are not known
+plan::tests::the_page_and_snapshot_sizes_behind_the_pins_are_pinned ... not run: this build has no CUDA kernels (no nvcc), so the kernels' workspace sizes are not known
+shard::tests::on_a_device_every_shape_keeps_its_bits_exactly_where_the_proof_says_and_loses_them_where_it_says_so ... not run: no CUDA device

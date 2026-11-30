@@ -1,0 +1,95 @@
+{
+ "name": "extharness-merge-split",
+ "date": "2026-11-29",
+ "gate": "extharness-merge-split",
+ "result": "fail",
+ "node": "node-1",
+ "recipe": {
+  "commit": "748bbc4d6399db2d515de5eab2ab4888ddf1aca5",
+  "dirty_files": [
+   "tests/test_recipe.sh",
+   "bench/records/2026-11-29-qkv-baseline/",
+   "bench/tools/conc_fill.py",
+   "config/profiles/wide16.env",
+   "config/profiles/wide32.env",
+   "config/profiles/wide8.env",
+   "docs/RECON-2026-11-28.md"
+  ]
+ },
+ "pack": {
+  "repo": "vcruz305/Inkling-2-Mini-SAGE-REXL3-4.23bpw",
+  "revision": "44c78c9d229b43dd45e41506071b9f5f939bed44",
+  "dir": "/home/spark/models/Inkling-2-Mini-SAGE-REXL3-4.23bpw"
+ },
+ "engine": {
+  "commit": "de8d023208900cf73e44372a85e45070e48fb6ec",
+  "sha256": "e7709e2b48c9fd6f232a6e0e456da6b7c42aa6226ed43aa3daf569d76fc40cc6",
+  "pinned_commit": "59d08a9c5e9f9d3ce96ed9d2353c68b70169cc1a",
+  "lab_build": true,
+  "dirty": false,
+  "upstream_base": "02ef8cba920e1a86b911c6e20c248c43724ddd66",
+  "reverted_by": "86b04e9a"
+ },
+ "gate_fail_reason": "the merge split is exact (goldens 5/5 and the 9 loop graph tests pass) but moves the kernel by 0.38 us and the step not at all: a PDL launch duration includes its wait for the predecessor, so merge_kernel (28.16 us) and attn_kernel (28.16 us) measure the same thing; a CTA-count argument cannot be made on a wait-dominated kernel. Reverted (86b04e9a).",
+ "baseline": {
+  "harness": "/tmp/extharness (Main run)",
+  "all_geomean": 70.89,
+  "median": 68.28,
+  "step_ms": 31.96,
+  "tokens_per_step": 2.179,
+  "ttft_ms": 137,
+  "categories": {
+   "agentic": 79.7,
+   "code": 81.9,
+   "longctx": 78.1,
+   "multilingual": 56.1,
+   "prose": 59.3,
+   "structured": 75.7
+  },
+  "reference": {
+   "the benchmark author_all": 73.7,
+   "the benchmark author_step_ms": 39.85,
+   "the benchmark author_tokens_per_step": 2.94,
+   "frankengine_exact": 76.8
+  }
+ },
+ "tests": [
+  {
+   "bin": "./inkling2mini.sh engine-test goldens",
+   "filter": "golden attn, ops, moe, vision",
+   "passed": 5,
+   "failed": 0
+  },
+  {
+   "bin": "cargo test -p gb-model --test inkling2_loop_graphs",
+   "filter": "the 9 loop graph tests (replay == eager, window candidates)",
+   "passed": 9,
+   "failed": 0
+  }
+ ],
+ "metrics": {
+  "all_geomean": 70.89,
+  "step_ms": 31.96,
+  "merge_kernel_us_before": 28.54,
+  "merge_kernel_us_after": 28.16,
+  "step_us_8rows_before": 32594.0,
+  "step_us_8rows_after": 32587.0,
+  "delta_ms": -0.007,
+  "merge_ctas_before": 24,
+  "merge_ctas_after": 48
+ },
+ "results": [
+  {
+   "what": "the merge kernel and the step after the split",
+   "file": "raw/merge-after.txt"
+  },
+  {
+   "what": "the attention table before the split (the extharness-attention record)",
+   "file": "raw/attention-per-visit-before.txt"
+  },
+  {
+   "what": "the step timer, both sides",
+   "file": "raw/step-after.txt"
+  }
+ ]
+}

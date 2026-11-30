@@ -1,0 +1,2931 @@
+{
+ "rows": [
+  {
+   "name": "prose",
+   "mode": "none",
+   "emulate_tag": "none",
+   "prompt_len": 79,
+   "loop": false,
+   "distinct4": 0.9980353634577603,
+   "periodic_tail": null,
+   "positions": 512,
+   "match": 499,
+   "match_fraction": 0.974609375,
+   "differing": 13,
+   "first_difference": {
+    "position": 104,
+    "margin": 0.01029205322265625,
+    "rank": 2,
+    "engine_token": 11,
+    "oracle_token": 149880,
+    "engine_logit": 28.159042358398438,
+    "oracle_logit": 28.169334411621094
+   },
+   "rank_of_differing": {
+    "max": 2,
+    "median": 2.0
+   },
+   "rank_le_2": 512,
+   "rank_1": 499,
+   "differing_margin_lt_0_1": 9,
+   "differing_margin_max": 0.1296863555908203,
+   "differences": [
+    {
+     "position": 104,
+     "margin": 0.01029205322265625,
+     "rank": 2
+    },
+    {
+     "position": 106,
+     "margin": 0.10637283325195312,
+     "rank": 2
+    },
+    {
+     "position": 135,
+     "margin": 0.0238800048828125,
+     "rank": 2
+    },
+    {
+     "position": 157,
+     "margin": 0.09688186645507812,
+     "rank": 2
+    },
+    {
+     "position": 173,
+     "margin": 0.10612869262695312,
+     "rank": 2
+    },
+    {
+     "position": 179,
+     "margin": 0.0032520294189453125,
+     "rank": 2
+    },
+    {
+     "position": 224,
+     "margin": 0.1296863555908203,
+     "rank": 2
+    },
+    {
+     "position": 320,
+     "margin": 0.10429000854492188,
+     "rank": 2
+    },
+    {
+     "position": 352,
+     "margin": 0.05569648742675781,
+     "rank": 2
+    },
+    {
+     "position": 360,
+     "margin": 0.02374267578125,
+     "rank": 2
+    },
+    {
+     "position": 402,
+     "margin": 0.0055561065673828125,
+     "rank": 2
+    },
+    {
+     "position": 404,
+     "margin": 0.03292655944824219,
+     "rank": 2
+    },
+    {
+     "position": 423,
+     "margin": 0.051044464111328125,
+     "rank": 2
+    }
+   ],
+   "onset": {
+    "kind": "none",
+    "onset": null,
+    "period": null
+   },
+   "margin_all": {
+    "n": 512,
+    "median": 1.3712596893310547,
+    "p10": 0.22224578857421876,
+    "min": 0.0032520294189453125
+   },
+   "margin_before": {
+    "n": 512,
+    "median": 1.3712596893310547,
+    "p10": 0.22224578857421876,
+    "min": 0.0032520294189453125
+   },
+   "margin_inside": {
+    "n": 0,
+    "median": null,
+    "p10": null,
+    "min": null
+   },
+   "inside_positions": 0,
+   "inside_match": 0,
+   "inside_all_equal": null,
+   "forward_seconds": 237.7,
+   "verdict": "prose [none]: diverges at position 104 with margin 0.01029 (engine token at rank 2); 499 of 512 positions agree"
+  },
+  {
+   "name": "prose",
+   "mode": "engine",
+   "emulate_tag": "engine",
+   "prompt_len": 79,
+   "loop": false,
+   "distinct4": 0.9980353634577603,
+   "periodic_tail": null,
+   "positions": 512,
+   "match": 504,
+   "match_fraction": 0.984375,
+   "differing": 8,
+   "first_difference": {
+    "position": 2,
+    "margin": 0.020135879516601562,
+    "rank": 2,
+    "engine_token": 11,
+    "oracle_token": 192823,
+    "engine_logit": 25.817211151123047,
+    "oracle_logit": 25.83734703063965
+   },
+   "rank_of_differing": {
+    "max": 2,
+    "median": 2.0
+   },
+   "rank_le_2": 512,
+   "rank_1": 504,
+   "differing_margin_lt_0_1": 8,
+   "differing_margin_max": 0.08629417419433594,
+   "differences": [
+    {
+     "position": 2,
+     "margin": 0.020135879516601562,
+     "rank": 2
+    },
+    {
+     "position": 11,
+     "margin": 0.08629417419433594,
+     "rank": 2
+    },
+    {
+     "position": 106,
+     "margin": 0.011503219604492188,
+     "rank": 2
+    },
+    {
+     "position": 135,
+     "margin": 0.02410888671875,
+     "rank": 2
+    },
+    {
+     "position": 157,
+     "margin": 0.06980323791503906,
+     "rank": 2
+    },
+    {
+     "position": 224,
+     "margin": 0.027257919311523438,
+     "rank": 2
+    },
+    {
+     "position": 360,
+     "margin": 0.02974700927734375,
+     "rank": 2
+    },
+    {
+     "position": 404,
+     "margin": 0.015153884887695312,
+     "rank": 2
+    }
+   ],
+   "onset": {
+    "kind": "none",
+    "onset": null,
+    "period": null
+   },
+   "margin_all": {
+    "n": 512,
+    "median": 1.3519611358642578,
+    "p10": 0.20501251220703126,
+    "min": 0.001590728759765625
+   },
+   "margin_before": {
+    "n": 512,
+    "median": 1.3519611358642578,
+    "p10": 0.20501251220703126,
+    "min": 0.001590728759765625
+   },
+   "margin_inside": {
+    "n": 0,
+    "median": null,
+    "p10": null,
+    "min": null
+   },
+   "inside_positions": 0,
+   "inside_match": 0,
+   "inside_all_equal": null,
+   "forward_seconds": 221.8,
+   "verdict": "prose [engine]: diverges at position 2 with margin 0.02014 (engine token at rank 2); 504 of 512 positions agree"
+  },
+  {
+   "name": "extra00",
+   "mode": "none",
+   "emulate_tag": "none",
+   "prompt_len": 36,
+   "loop": false,
+   "distinct4": 0.9783889980353635,
+   "periodic_tail": null,
+   "positions": 512,
+   "match": 506,
+   "match_fraction": 0.98828125,
+   "differing": 6,
+   "first_difference": {
+    "position": 36,
+    "margin": 0.071502685546875,
+    "rank": 2,
+    "engine_token": 220,
+    "oracle_token": 68014,
+    "engine_logit": 28.709938049316406,
+    "oracle_logit": 28.78144073486328
+   },
+   "rank_of_differing": {
+    "max": 4,
+    "median": 2.0
+   },
+   "rank_le_2": 511,
+   "rank_1": 506,
+   "differing_margin_lt_0_1": 5,
+   "differing_margin_max": 0.12003326416015625,
+   "differences": [
+    {
+     "position": 36,
+     "margin": 0.071502685546875,
+     "rank": 2
+    },
+    {
+     "position": 103,
+     "margin": 0.004291534423828125,
+     "rank": 2
+    },
+    {
+     "position": 116,
+     "margin": 0.06691169738769531,
+     "rank": 4
+    },
+    {
+     "position": 139,
+     "margin": 0.12003326416015625,
+     "rank": 2
+    },
+    {
+     "position": 219,
+     "margin": 0.06380081176757812,
+     "rank": 2
+    },
+    {
+     "position": 271,
+     "margin": 0.03365135192871094,
+     "rank": 2
+    }
+   ],
+   "onset": {
+    "kind": "none",
+    "onset": null,
+    "period": null
+   },
+   "margin_all": {
+    "n": 512,
+    "median": 2.143465995788574,
+    "p10": 0.2777822494506836,
+    "min": 0.004291534423828125
+   },
+   "margin_before": {
+    "n": 512,
+    "median": 2.143465995788574,
+    "p10": 0.2777822494506836,
+    "min": 0.004291534423828125
+   },
+   "margin_inside": {
+    "n": 0,
+    "median": null,
+    "p10": null,
+    "min": null
+   },
+   "inside_positions": 0,
+   "inside_match": 0,
+   "inside_all_equal": null,
+   "forward_seconds": 199.8,
+   "verdict": "extra00 [none]: diverges at position 36 with margin 0.0715 (engine token at rank 2); 506 of 512 positions agree"
+  },
+  {
+   "name": "extra00",
+   "mode": "engine",
+   "emulate_tag": "engine",
+   "prompt_len": 36,
+   "loop": false,
+   "distinct4": 0.9783889980353635,
+   "periodic_tail": null,
+   "positions": 512,
+   "match": 506,
+   "match_fraction": 0.98828125,
+   "differing": 6,
+   "first_difference": {
+    "position": 116,
+    "margin": 0.0703582763671875,
+    "rank": 4,
+    "engine_token": 165365,
+    "oracle_token": 160384,
+    "engine_logit": 25.906997680664062,
+    "oracle_logit": 26.025890350341797
+   },
+   "rank_of_differing": {
+    "max": 4,
+    "median": 2.0
+   },
+   "rank_le_2": 511,
+   "rank_1": 506,
+   "differing_margin_lt_0_1": 6,
+   "differing_margin_max": 0.07683372497558594,
+   "differences": [
+    {
+     "position": 116,
+     "margin": 0.0703582763671875,
+     "rank": 4
+    },
+    {
+     "position": 139,
+     "margin": 0.07683372497558594,
+     "rank": 2
+    },
+    {
+     "position": 144,
+     "margin": 0.07231330871582031,
+     "rank": 2
+    },
+    {
+     "position": 271,
+     "margin": 0.01531982421875,
+     "rank": 2
+    },
+    {
+     "position": 302,
+     "margin": 0.012464523315429688,
+     "rank": 2
+    },
+    {
+     "position": 328,
+     "margin": 0.0038089752197265625,
+     "rank": 2
+    }
+   ],
+   "onset": {
+    "kind": "none",
+    "onset": null,
+    "period": null
+   },
+   "margin_all": {
+    "n": 512,
+    "median": 2.144756317138672,
+    "p10": 0.2693180084228516,
+    "min": 0.0038089752197265625
+   },
+   "margin_before": {
+    "n": 512,
+    "median": 2.144756317138672,
+    "p10": 0.2693180084228516,
+    "min": 0.0038089752197265625
+   },
+   "margin_inside": {
+    "n": 0,
+    "median": null,
+    "p10": null,
+    "min": null
+   },
+   "inside_positions": 0,
+   "inside_match": 0,
+   "inside_all_equal": null,
+   "forward_seconds": 151.5,
+   "verdict": "extra00 [engine]: diverges at position 116 with margin 0.07036 (engine token at rank 4); 506 of 512 positions agree"
+  },
+  {
+   "name": "extra05",
+   "mode": "none",
+   "emulate_tag": "none",
+   "prompt_len": 48,
+   "loop": true,
+   "distinct4": 0.3948919449901768,
+   "periodic_tail": null,
+   "positions": 512,
+   "match": 509,
+   "match_fraction": 0.994140625,
+   "differing": 3,
+   "first_difference": {
+    "position": 90,
+    "margin": 0.16565895080566406,
+    "rank": 2,
+    "engine_token": 1374,
+    "oracle_token": 145055,
+    "engine_logit": 23.4317569732666,
+    "oracle_logit": 23.597415924072266
+   },
+   "rank_of_differing": {
+    "max": 2,
+    "median": 2.0
+   },
+   "rank_le_2": 512,
+   "rank_1": 509,
+   "differing_margin_lt_0_1": 2,
+   "differing_margin_max": 0.16565895080566406,
+   "differences": [
+    {
+     "position": 90,
+     "margin": 0.16565895080566406,
+     "rank": 2
+    },
+    {
+     "position": 138,
+     "margin": 0.022214889526367188,
+     "rank": 2
+    },
+    {
+     "position": 190,
+     "margin": 0.0782623291015625,
+     "rank": 2
+    }
+   ],
+   "onset": {
+    "kind": "novelty",
+    "onset": 216,
+    "period": null
+   },
+   "margin_all": {
+    "n": 512,
+    "median": 7.355761528015137,
+    "p10": 2.2134929656982423,
+    "min": 0.022214889526367188
+   },
+   "margin_before": {
+    "n": 216,
+    "median": 7.131148338317871,
+    "p10": 0.8451957702636719,
+    "min": 0.022214889526367188
+   },
+   "margin_inside": {
+    "n": 296,
+    "median": 7.530011177062988,
+    "p10": 3.372598648071289,
+    "min": 0.5387630462646484
+   },
+   "inside_positions": 296,
+   "inside_match": 296,
+   "inside_all_equal": true,
+   "forward_seconds": 277.8,
+   "verdict": "extra05 [none]: diverges at position 90 with margin 0.1657 (engine token at rank 2); 509 of 512 positions agree; in the loop region 296 of 296 positions agree"
+  },
+  {
+   "name": "extra05",
+   "mode": "engine",
+   "emulate_tag": "engine",
+   "prompt_len": 48,
+   "loop": true,
+   "distinct4": 0.3948919449901768,
+   "periodic_tail": null,
+   "positions": 512,
+   "match": 507,
+   "match_fraction": 0.990234375,
+   "differing": 5,
+   "first_difference": {
+    "position": 31,
+    "margin": 0.08095550537109375,
+    "rank": 3,
+    "engine_token": 155167,
+    "oracle_token": 157175,
+    "engine_logit": 27.825450897216797,
+    "oracle_logit": 27.94361114501953
+   },
+   "rank_of_differing": {
+    "max": 3,
+    "median": 2.0
+   },
+   "rank_le_2": 511,
+   "rank_1": 507,
+   "differing_margin_lt_0_1": 4,
+   "differing_margin_max": 0.180084228515625,
+   "differences": [
+    {
+     "position": 31,
+     "margin": 0.08095550537109375,
+     "rank": 3
+    },
+    {
+     "position": 90,
+     "margin": 0.180084228515625,
+     "rank": 2
+    },
+    {
+     "position": 105,
+     "margin": 0.016246795654296875,
+     "rank": 2
+    },
+    {
+     "position": 138,
+     "margin": 0.008035659790039062,
+     "rank": 2
+    },
+    {
+     "position": 190,
+     "margin": 0.05986213684082031,
+     "rank": 2
+    }
+   ],
+   "onset": {
+    "kind": "novelty",
+    "onset": 216,
+    "period": null
+   },
+   "margin_all": {
+    "n": 512,
+    "median": 7.423954010009766,
+    "p10": 2.270260047912598,
+    "min": 0.008035659790039062
+   },
+   "margin_before": {
+    "n": 216,
+    "median": 7.180803298950195,
+    "p10": 0.9250965118408203,
+    "min": 0.008035659790039062
+   },
+   "margin_inside": {
+    "n": 296,
+    "median": 7.681217193603516,
+    "p10": 3.5537710189819336,
+    "min": 0.5112285614013672
+   },
+   "inside_positions": 296,
+   "inside_match": 296,
+   "inside_all_equal": true,
+   "forward_seconds": 230.6,
+   "verdict": "extra05 [engine]: diverges at position 31 with margin 0.08096 (engine token at rank 3); 507 of 512 positions agree; in the loop region 296 of 296 positions agree"
+  },
+  {
+   "name": "extra07",
+   "mode": "none",
+   "emulate_tag": "none",
+   "prompt_len": 34,
+   "loop": true,
+   "distinct4": 0.35363457760314343,
+   "periodic_tail": null,
+   "positions": 512,
+   "match": 504,
+   "match_fraction": 0.984375,
+   "differing": 8,
+   "first_difference": {
+    "position": 14,
+    "margin": 0.1265697479248047,
+    "rank": 2,
+    "engine_token": 99229,
+    "oracle_token": 144486,
+    "engine_logit": 19.446460723876953,
+    "oracle_logit": 19.573030471801758
+   },
+   "rank_of_differing": {
+    "max": 2,
+    "median": 2.0
+   },
+   "rank_le_2": 512,
+   "rank_1": 504,
+   "differing_margin_lt_0_1": 7,
+   "differing_margin_max": 0.1265697479248047,
+   "differences": [
+    {
+     "position": 14,
+     "margin": 0.1265697479248047,
+     "rank": 2
+    },
+    {
+     "position": 44,
+     "margin": 0.012323379516601562,
+     "rank": 2
+    },
+    {
+     "position": 49,
+     "margin": 0.01941680908203125,
+     "rank": 2
+    },
+    {
+     "position": 57,
+     "margin": 0.06870460510253906,
+     "rank": 2
+    },
+    {
+     "position": 88,
+     "margin": 0.002246856689453125,
+     "rank": 2
+    },
+    {
+     "position": 148,
+     "margin": 0.08024978637695312,
+     "rank": 2
+    },
+    {
+     "position": 178,
+     "margin": 0.08274459838867188,
+     "rank": 2
+    },
+    {
+     "position": 189,
+     "margin": 0.010686874389648438,
+     "rank": 2
+    }
+   ],
+   "onset": {
+    "kind": "novelty",
+    "onset": 212,
+    "period": null
+   },
+   "margin_all": {
+    "n": 512,
+    "median": 6.30865478515625,
+    "p10": 0.5579433441162109,
+    "min": 0.002246856689453125
+   },
+   "margin_before": {
+    "n": 212,
+    "median": 2.031010627746582,
+    "p10": 0.19081478118896486,
+    "min": 0.002246856689453125
+   },
+   "margin_inside": {
+    "n": 300,
+    "median": 7.6110334396362305,
+    "p10": 2.2022331237792967,
+    "min": 0.43997955322265625
+   },
+   "inside_positions": 300,
+   "inside_match": 300,
+   "inside_all_equal": true,
+   "forward_seconds": 203.8,
+   "verdict": "extra07 [none]: diverges at position 14 with margin 0.1266 (engine token at rank 2); 504 of 512 positions agree; in the loop region 300 of 300 positions agree"
+  },
+  {
+   "name": "extra07",
+   "mode": "engine",
+   "emulate_tag": "engine",
+   "prompt_len": 34,
+   "loop": true,
+   "distinct4": 0.35363457760314343,
+   "periodic_tail": null,
+   "positions": 512,
+   "match": 501,
+   "match_fraction": 0.978515625,
+   "differing": 11,
+   "first_difference": {
+    "position": 14,
+    "margin": 0.10413551330566406,
+    "rank": 2,
+    "engine_token": 99229,
+    "oracle_token": 144486,
+    "engine_logit": 19.661426544189453,
+    "oracle_logit": 19.765562057495117
+   },
+   "rank_of_differing": {
+    "max": 2,
+    "median": 2.0
+   },
+   "rank_le_2": 512,
+   "rank_1": 501,
+   "differing_margin_lt_0_1": 7,
+   "differing_margin_max": 0.16617584228515625,
+   "differences": [
+    {
+     "position": 14,
+     "margin": 0.10413551330566406,
+     "rank": 2
+    },
+    {
+     "position": 28,
+     "margin": 0.12806129455566406,
+     "rank": 2
+    },
+    {
+     "position": 30,
+     "margin": 0.013275146484375,
+     "rank": 2
+    },
+    {
+     "position": 44,
+     "margin": 0.06820297241210938,
+     "rank": 2
+    },
+    {
+     "position": 57,
+     "margin": 0.04921531677246094,
+     "rank": 2
+    },
+    {
+     "position": 65,
+     "margin": 0.015707015991210938,
+     "rank": 2
+    },
+    {
+     "position": 148,
+     "margin": 0.06818008422851562,
+     "rank": 2
+    },
+    {
+     "position": 163,
+     "margin": 0.16617584228515625,
+     "rank": 2
+    },
+    {
+     "position": 178,
+     "margin": 0.1637439727783203,
+     "rank": 2
+    },
+    {
+     "position": 189,
+     "margin": 0.013179779052734375,
+     "rank": 2
+    },
+    {
+     "position": 191,
+     "margin": 0.044857025146484375,
+     "rank": 2
+    }
+   ],
+   "onset": {
+    "kind": "novelty",
+    "onset": 212,
+    "period": null
+   },
+   "margin_all": {
+    "n": 512,
+    "median": 6.409046173095703,
+    "p10": 0.598895263671875,
+    "min": 0.01271820068359375
+   },
+   "margin_before": {
+    "n": 212,
+    "median": 2.0647048950195312,
+    "p10": 0.1875492095947266,
+    "min": 0.01271820068359375
+   },
+   "margin_inside": {
+    "n": 300,
+    "median": 7.620687484741211,
+    "p10": 2.292143630981445,
+    "min": 0.29212188720703125
+   },
+   "inside_positions": 300,
+   "inside_match": 300,
+   "inside_all_equal": true,
+   "forward_seconds": 238.4,
+   "verdict": "extra07 [engine]: diverges at position 14 with margin 0.1041 (engine token at rank 2); 501 of 512 positions agree; in the loop region 300 of 300 positions agree"
+  },
+  {
+   "name": "extra08",
+   "mode": "none",
+   "emulate_tag": "none",
+   "prompt_len": 72,
+   "loop": true,
+   "distinct4": 0.2180746561886051,
+   "periodic_tail": null,
+   "positions": 512,
+   "match": 507,
+   "match_fraction": 0.990234375,
+   "differing": 5,
+   "first_difference": {
+    "position": 5,
+    "margin": 0.5240306854248047,
+    "rank": 2,
+    "engine_token": 2484,
+    "oracle_token": 258,
+    "engine_logit": 26.642913818359375,
+    "oracle_logit": 27.16694450378418
+   },
+   "rank_of_differing": {
+    "max": 2,
+    "median": 2.0
+   },
+   "rank_le_2": 512,
+   "rank_1": 507,
+   "differing_margin_lt_0_1": 3,
+   "differing_margin_max": 0.5240306854248047,
+   "differences": [
+    {
+     "position": 5,
+     "margin": 0.5240306854248047,
+     "rank": 2
+    },
+    {
+     "position": 8,
+     "margin": 0.04141807556152344,
+     "rank": 2
+    },
+    {
+     "position": 19,
+     "margin": 0.03332328796386719,
+     "rank": 2
+    },
+    {
+     "position": 75,
+     "margin": 0.17281150817871094,
+     "rank": 2
+    },
+    {
+     "position": 97,
+     "margin": 0.09043502807617188,
+     "rank": 2
+    }
+   ],
+   "onset": {
+    "kind": "novelty",
+    "onset": 194,
+    "period": null
+   },
+   "margin_all": {
+    "n": 512,
+    "median": 6.955016136169434,
+    "p10": 2.813739776611328,
+    "min": 0.03332328796386719
+   },
+   "margin_before": {
+    "n": 194,
+    "median": 7.391144752502441,
+    "p10": 1.2675464630126954,
+    "min": 0.03332328796386719
+   },
+   "margin_inside": {
+    "n": 318,
+    "median": 6.902045249938965,
+    "p10": 3.497755432128906,
+    "min": 0.381256103515625
+   },
+   "inside_positions": 318,
+   "inside_match": 318,
+   "inside_all_equal": true,
+   "forward_seconds": 209.4,
+   "verdict": "extra08 [none]: diverges at position 5 with margin 0.524 (engine token at rank 2); 507 of 512 positions agree; in the loop region 318 of 318 positions agree"
+  },
+  {
+   "name": "extra08",
+   "mode": "engine",
+   "emulate_tag": "engine",
+   "prompt_len": 72,
+   "loop": true,
+   "distinct4": 0.2180746561886051,
+   "periodic_tail": null,
+   "positions": 512,
+   "match": 510,
+   "match_fraction": 0.99609375,
+   "differing": 2,
+   "first_difference": {
+    "position": 5,
+    "margin": 0.1453380584716797,
+    "rank": 2,
+    "engine_token": 2484,
+    "oracle_token": 258,
+    "engine_logit": 26.896989822387695,
+    "oracle_logit": 27.042327880859375
+   },
+   "rank_of_differing": {
+    "max": 2,
+    "median": 2.0
+   },
+   "rank_le_2": 512,
+   "rank_1": 510,
+   "differing_margin_lt_0_1": 1,
+   "differing_margin_max": 0.1453380584716797,
+   "differences": [
+    {
+     "position": 5,
+     "margin": 0.1453380584716797,
+     "rank": 2
+    },
+    {
+     "position": 19,
+     "margin": 0.014596939086914062,
+     "rank": 2
+    }
+   ],
+   "onset": {
+    "kind": "novelty",
+    "onset": 194,
+    "period": null
+   },
+   "margin_all": {
+    "n": 512,
+    "median": 6.9673309326171875,
+    "p10": 2.848046875,
+    "min": 0.0072040557861328125
+   },
+   "margin_before": {
+    "n": 194,
+    "median": 7.726407051086426,
+    "p10": 1.2140913009643555,
+    "min": 0.0072040557861328125
+   },
+   "margin_inside": {
+    "n": 318,
+    "median": 6.791722297668457,
+    "p10": 3.456747817993164,
+    "min": 0.45063209533691406
+   },
+   "inside_positions": 318,
+   "inside_match": 318,
+   "inside_all_equal": true,
+   "forward_seconds": 248.5,
+   "verdict": "extra08 [engine]: diverges at position 5 with margin 0.1453 (engine token at rank 2); 510 of 512 positions agree; in the loop region 318 of 318 positions agree"
+  },
+  {
+   "name": "extra10",
+   "mode": "none",
+   "emulate_tag": "none",
+   "prompt_len": 82,
+   "loop": true,
+   "distinct4": 0.44204322200392926,
+   "periodic_tail": null,
+   "positions": 512,
+   "match": 509,
+   "match_fraction": 0.994140625,
+   "differing": 3,
+   "first_difference": {
+    "position": 88,
+    "margin": 0.1713581085205078,
+    "rank": 2,
+    "engine_token": 70755,
+    "oracle_token": 68706,
+    "engine_logit": 24.147972106933594,
+    "oracle_logit": 24.3193302154541
+   },
+   "rank_of_differing": {
+    "max": 2,
+    "median": 2.0
+   },
+   "rank_le_2": 512,
+   "rank_1": 509,
+   "differing_margin_lt_0_1": 1,
+   "differing_margin_max": 0.1713581085205078,
+   "differences": [
+    {
+     "position": 88,
+     "margin": 0.1713581085205078,
+     "rank": 2
+    },
+    {
+     "position": 276,
+     "margin": 0.07218360900878906,
+     "rank": 2
+    },
+    {
+     "position": 278,
+     "margin": 0.11163902282714844,
+     "rank": 2
+    }
+   ],
+   "onset": {
+    "kind": "none",
+    "onset": null,
+    "period": null
+   },
+   "margin_all": {
+    "n": 512,
+    "median": 10.941464900970459,
+    "p10": 2.102229690551758,
+    "min": 0.023956298828125
+   },
+   "margin_before": {
+    "n": 512,
+    "median": 10.941464900970459,
+    "p10": 2.102229690551758,
+    "min": 0.023956298828125
+   },
+   "margin_inside": {
+    "n": 0,
+    "median": null,
+    "p10": null,
+    "min": null
+   },
+   "inside_positions": 0,
+   "inside_match": 0,
+   "inside_all_equal": null,
+   "forward_seconds": 207.3,
+   "verdict": "extra10 [none]: diverges at position 88 with margin 0.1714 (engine token at rank 2); 509 of 512 positions agree"
+  },
+  {
+   "name": "extra10",
+   "mode": "engine",
+   "emulate_tag": "engine",
+   "prompt_len": 82,
+   "loop": true,
+   "distinct4": 0.44204322200392926,
+   "periodic_tail": null,
+   "positions": 512,
+   "match": 508,
+   "match_fraction": 0.9921875,
+   "differing": 4,
+   "first_difference": {
+    "position": 88,
+    "margin": 0.14724349975585938,
+    "rank": 2,
+    "engine_token": 70755,
+    "oracle_token": 68706,
+    "engine_logit": 24.2603702545166,
+    "oracle_logit": 24.40761375427246
+   },
+   "rank_of_differing": {
+    "max": 2,
+    "median": 2.0
+   },
+   "rank_le_2": 512,
+   "rank_1": 508,
+   "differing_margin_lt_0_1": 2,
+   "differing_margin_max": 0.22402000427246094,
+   "differences": [
+    {
+     "position": 88,
+     "margin": 0.14724349975585938,
+     "rank": 2
+    },
+    {
+     "position": 220,
+     "margin": 0.22402000427246094,
+     "rank": 2
+    },
+    {
+     "position": 276,
+     "margin": 0.02508544921875,
+     "rank": 2
+    },
+    {
+     "position": 278,
+     "margin": 0.05557823181152344,
+     "rank": 2
+    }
+   ],
+   "onset": {
+    "kind": "none",
+    "onset": null,
+    "period": null
+   },
+   "margin_all": {
+    "n": 512,
+    "median": 10.730181217193604,
+    "p10": 2.1944671630859376,
+    "min": 0.02508544921875
+   },
+   "margin_before": {
+    "n": 512,
+    "median": 10.730181217193604,
+    "p10": 2.1944671630859376,
+    "min": 0.02508544921875
+   },
+   "margin_inside": {
+    "n": 0,
+    "median": null,
+    "p10": null,
+    "min": null
+   },
+   "inside_positions": 0,
+   "inside_match": 0,
+   "inside_all_equal": null,
+   "forward_seconds": 239.6,
+   "verdict": "extra10 [engine]: diverges at position 88 with margin 0.1472 (engine token at rank 2); 508 of 512 positions agree"
+  },
+  {
+   "name": "extra11",
+   "mode": "none",
+   "emulate_tag": "none",
+   "prompt_len": 50,
+   "loop": true,
+   "distinct4": 0.2829076620825147,
+   "periodic_tail": null,
+   "positions": 512,
+   "match": 512,
+   "match_fraction": 1.0,
+   "differing": 0,
+   "first_difference": null,
+   "rank_of_differing": {
+    "max": null,
+    "median": null
+   },
+   "rank_le_2": 512,
+   "rank_1": 512,
+   "differing_margin_lt_0_1": 0,
+   "differing_margin_max": null,
+   "differences": [],
+   "onset": {
+    "kind": "novelty",
+    "onset": 507,
+    "period": null
+   },
+   "margin_all": {
+    "n": 512,
+    "median": 11.468889236450195,
+    "p10": 2.9900028228759767,
+    "min": 0.09082412719726562
+   },
+   "margin_before": {
+    "n": 507,
+    "median": 11.430221557617188,
+    "p10": 2.9747478485107424,
+    "min": 0.09082412719726562
+   },
+   "margin_inside": {
+    "n": 5,
+    "median": 14.734294891357422,
+    "p10": 13.790606117248535,
+    "min": 13.615181922912598
+   },
+   "inside_positions": 5,
+   "inside_match": 5,
+   "inside_all_equal": true,
+   "forward_seconds": 189.7,
+   "verdict": "extra11 [none]: reproduced by exact arithmetic: the oracle's argmax equals the engine's token at all 512 positions (loop region of 5 positions included)"
+  },
+  {
+   "name": "extra11",
+   "mode": "engine",
+   "emulate_tag": "engine",
+   "prompt_len": 50,
+   "loop": true,
+   "distinct4": 0.2829076620825147,
+   "periodic_tail": null,
+   "positions": 512,
+   "match": 512,
+   "match_fraction": 1.0,
+   "differing": 0,
+   "first_difference": null,
+   "rank_of_differing": {
+    "max": null,
+    "median": null
+   },
+   "rank_le_2": 512,
+   "rank_1": 512,
+   "differing_margin_lt_0_1": 0,
+   "differing_margin_max": null,
+   "differences": [],
+   "onset": {
+    "kind": "novelty",
+    "onset": 507,
+    "period": null
+   },
+   "margin_all": {
+    "n": 512,
+    "median": 11.367629051208496,
+    "p10": 2.8177734375,
+    "min": 0.04529380798339844
+   },
+   "margin_before": {
+    "n": 507,
+    "median": 11.306869506835938,
+    "p10": 2.7962207794189453,
+    "min": 0.04529380798339844
+   },
+   "margin_inside": {
+    "n": 5,
+    "median": 14.8801851272583,
+    "p10": 13.846986961364745,
+    "min": 13.51392650604248
+   },
+   "inside_positions": 5,
+   "inside_match": 5,
+   "inside_all_equal": true,
+   "forward_seconds": 227.8,
+   "verdict": "extra11 [engine]: reproduced by exact arithmetic: the oracle's argmax equals the engine's token at all 512 positions (loop region of 5 positions included)"
+  },
+  {
+   "name": "extra13",
+   "mode": "none",
+   "emulate_tag": "none",
+   "prompt_len": 15,
+   "loop": true,
+   "distinct4": 0.33398821218074654,
+   "periodic_tail": null,
+   "positions": 512,
+   "match": 512,
+   "match_fraction": 1.0,
+   "differing": 0,
+   "first_difference": null,
+   "rank_of_differing": {
+    "max": null,
+    "median": null
+   },
+   "rank_le_2": 512,
+   "rank_1": 512,
+   "differing_margin_lt_0_1": 0,
+   "differing_margin_max": null,
+   "differences": [],
+   "onset": {
+    "kind": "novelty",
+    "onset": 259,
+    "period": null
+   },
+   "margin_all": {
+    "n": 512,
+    "median": 6.453487396240234,
+    "p10": 0.9758934020996094,
+    "min": 0.014667510986328125
+   },
+   "margin_before": {
+    "n": 259,
+    "median": 4.797504425048828,
+    "p10": 0.5261955261230469,
+    "min": 0.014667510986328125
+   },
+   "margin_inside": {
+    "n": 253,
+    "median": 6.653495788574219,
+    "p10": 5.55799674987793,
+    "min": 0.38741493225097656
+   },
+   "inside_positions": 253,
+   "inside_match": 253,
+   "inside_all_equal": true,
+   "forward_seconds": 184.8,
+   "verdict": "extra13 [none]: reproduced by exact arithmetic: the oracle's argmax equals the engine's token at all 512 positions (loop region of 253 positions included)"
+  },
+  {
+   "name": "extra13",
+   "mode": "engine",
+   "emulate_tag": "engine",
+   "prompt_len": 15,
+   "loop": true,
+   "distinct4": 0.33398821218074654,
+   "periodic_tail": null,
+   "positions": 512,
+   "match": 511,
+   "match_fraction": 0.998046875,
+   "differing": 1,
+   "first_difference": {
+    "position": 233,
+    "margin": 0.009237289428710938,
+    "rank": 2,
+    "engine_token": 158988,
+    "oracle_token": 150258,
+    "engine_logit": 25.049055099487305,
+    "oracle_logit": 25.058292388916016
+   },
+   "rank_of_differing": {
+    "max": 2,
+    "median": 2.0
+   },
+   "rank_le_2": 512,
+   "rank_1": 511,
+   "differing_margin_lt_0_1": 1,
+   "differing_margin_max": 0.009237289428710938,
+   "differences": [
+    {
+     "position": 233,
+     "margin": 0.009237289428710938,
+     "rank": 2
+    }
+   ],
+   "onset": {
+    "kind": "novelty",
+    "onset": 259,
+    "period": null
+   },
+   "margin_all": {
+    "n": 512,
+    "median": 6.469061851501465,
+    "p10": 0.9577505111694337,
+    "min": 0.005870819091796875
+   },
+   "margin_before": {
+    "n": 259,
+    "median": 4.793752670288086,
+    "p10": 0.503170394897461,
+    "min": 0.005870819091796875
+   },
+   "margin_inside": {
+    "n": 253,
+    "median": 6.668632507324219,
+    "p10": 5.626404571533203,
+    "min": 0.4483375549316406
+   },
+   "inside_positions": 253,
+   "inside_match": 253,
+   "inside_all_equal": true,
+   "forward_seconds": 217.0,
+   "verdict": "extra13 [engine]: diverges at position 233 with margin 0.009237 (engine token at rank 2); 511 of 512 positions agree; in the loop region 253 of 253 positions agree"
+  },
+  {
+   "name": "extra14",
+   "mode": "none",
+   "emulate_tag": "none",
+   "prompt_len": 18,
+   "loop": true,
+   "distinct4": 0.068762278978389,
+   "periodic_tail": 10,
+   "positions": 512,
+   "match": 511,
+   "match_fraction": 0.998046875,
+   "differing": 1,
+   "first_difference": {
+    "position": 4,
+    "margin": 0.006183624267578125,
+    "rank": 2,
+    "engine_token": 149894,
+    "oracle_token": 149922,
+    "engine_logit": 28.109458923339844,
+    "oracle_logit": 28.115642547607422
+   },
+   "rank_of_differing": {
+    "max": 2,
+    "median": 2.0
+   },
+   "rank_le_2": 512,
+   "rank_1": 511,
+   "differing_margin_lt_0_1": 1,
+   "differing_margin_max": 0.006183624267578125,
+   "differences": [
+    {
+     "position": 4,
+     "margin": 0.006183624267578125,
+     "rank": 2
+    }
+   ],
+   "onset": {
+    "kind": "periodic",
+    "onset": 25,
+    "period": 10
+   },
+   "margin_all": {
+    "n": 512,
+    "median": 5.437051773071289,
+    "p10": 4.277025413513184,
+    "min": 0.006183624267578125
+   },
+   "margin_before": {
+    "n": 25,
+    "median": 1.672994613647461,
+    "p10": 0.3253932952880859,
+    "min": 0.006183624267578125
+   },
+   "margin_inside": {
+    "n": 487,
+    "median": 5.491397857666016,
+    "p10": 4.524100112915039,
+    "min": 0.1338958740234375
+   },
+   "inside_positions": 487,
+   "inside_match": 487,
+   "inside_all_equal": true,
+   "forward_seconds": 171.9,
+   "verdict": "extra14 [none]: diverges at position 4 with margin 0.006184 (engine token at rank 2); 511 of 512 positions agree; in the loop region 487 of 487 positions agree"
+  },
+  {
+   "name": "extra14",
+   "mode": "engine",
+   "emulate_tag": "engine",
+   "prompt_len": 18,
+   "loop": true,
+   "distinct4": 0.068762278978389,
+   "periodic_tail": 10,
+   "positions": 512,
+   "match": 511,
+   "match_fraction": 0.998046875,
+   "differing": 1,
+   "first_difference": {
+    "position": 4,
+    "margin": 0.0041637420654296875,
+    "rank": 2,
+    "engine_token": 149894,
+    "oracle_token": 149922,
+    "engine_logit": 28.1141414642334,
+    "oracle_logit": 28.118305206298828
+   },
+   "rank_of_differing": {
+    "max": 2,
+    "median": 2.0
+   },
+   "rank_le_2": 512,
+   "rank_1": 511,
+   "differing_margin_lt_0_1": 1,
+   "differing_margin_max": 0.0041637420654296875,
+   "differences": [
+    {
+     "position": 4,
+     "margin": 0.0041637420654296875,
+     "rank": 2
+    }
+   ],
+   "onset": {
+    "kind": "periodic",
+    "onset": 25,
+    "period": 10
+   },
+   "margin_all": {
+    "n": 512,
+    "median": 5.507018089294434,
+    "p10": 4.341861152648926,
+    "min": 0.0041637420654296875
+   },
+   "margin_before": {
+    "n": 25,
+    "median": 1.6613273620605469,
+    "p10": 0.3204833984375,
+    "min": 0.0041637420654296875
+   },
+   "margin_inside": {
+    "n": 487,
+    "median": 5.562736511230469,
+    "p10": 4.599423599243164,
+    "min": 0.1449432373046875
+   },
+   "inside_positions": 487,
+   "inside_match": 487,
+   "inside_all_equal": true,
+   "forward_seconds": 199.5,
+   "verdict": "extra14 [engine]: diverges at position 4 with margin 0.004164 (engine token at rank 2); 511 of 512 positions agree; in the loop region 487 of 487 positions agree"
+  },
+  {
+   "name": "extra15",
+   "mode": "none",
+   "emulate_tag": "none",
+   "prompt_len": 27,
+   "loop": true,
+   "distinct4": 0.17092337917485265,
+   "periodic_tail": 61,
+   "positions": 512,
+   "match": 511,
+   "match_fraction": 0.998046875,
+   "differing": 1,
+   "first_difference": {
+    "position": 94,
+    "margin": 0.006778717041015625,
+    "rank": 2,
+    "engine_token": 152774,
+    "oracle_token": 149884,
+    "engine_logit": 28.362211227416992,
+    "oracle_logit": 28.368989944458008
+   },
+   "rank_of_differing": {
+    "max": 2,
+    "median": 2.0
+   },
+   "rank_le_2": 512,
+   "rank_1": 511,
+   "differing_margin_lt_0_1": 1,
+   "differing_margin_max": 0.006778717041015625,
+   "differences": [
+    {
+     "position": 94,
+     "margin": 0.006778717041015625,
+     "rank": 2
+    }
+   ],
+   "onset": {
+    "kind": "periodic",
+    "onset": 29,
+    "period": 61
+   },
+   "margin_all": {
+    "n": 512,
+    "median": 7.107632637023926,
+    "p10": 2.418242645263672,
+    "min": 0.006778717041015625
+   },
+   "margin_before": {
+    "n": 29,
+    "median": 3.72845458984375,
+    "p10": 1.2543895721435545,
+    "min": 0.28397178649902344
+   },
+   "margin_inside": {
+    "n": 483,
+    "median": 7.196739196777344,
+    "p10": 2.6018287658691412,
+    "min": 0.006778717041015625
+   },
+   "inside_positions": 483,
+   "inside_match": 482,
+   "inside_all_equal": false,
+   "forward_seconds": 202.6,
+   "verdict": "extra15 [none]: diverges at position 94 with margin 0.006779 (engine token at rank 2); 511 of 512 positions agree; in the loop region 482 of 483 positions agree"
+  },
+  {
+   "name": "extra15",
+   "mode": "engine",
+   "emulate_tag": "engine",
+   "prompt_len": 27,
+   "loop": true,
+   "distinct4": 0.17092337917485265,
+   "periodic_tail": 61,
+   "positions": 512,
+   "match": 511,
+   "match_fraction": 0.998046875,
+   "differing": 1,
+   "first_difference": {
+    "position": 94,
+    "margin": 0.015224456787109375,
+    "rank": 2,
+    "engine_token": 152774,
+    "oracle_token": 149884,
+    "engine_logit": 28.425565719604492,
+    "oracle_logit": 28.4407901763916
+   },
+   "rank_of_differing": {
+    "max": 2,
+    "median": 2.0
+   },
+   "rank_le_2": 512,
+   "rank_1": 511,
+   "differing_margin_lt_0_1": 1,
+   "differing_margin_max": 0.015224456787109375,
+   "differences": [
+    {
+     "position": 94,
+     "margin": 0.015224456787109375,
+     "rank": 2
+    }
+   ],
+   "onset": {
+    "kind": "periodic",
+    "onset": 29,
+    "period": 61
+   },
+   "margin_all": {
+    "n": 512,
+    "median": 7.015232086181641,
+    "p10": 2.292088890075684,
+    "min": 0.015224456787109375
+   },
+   "margin_before": {
+    "n": 29,
+    "median": 3.5966949462890625,
+    "p10": 1.231534194946289,
+    "min": 0.20172691345214844
+   },
+   "margin_inside": {
+    "n": 483,
+    "median": 7.075742721557617,
+    "p10": 2.6340236663818364,
+    "min": 0.015224456787109375
+   },
+   "inside_positions": 483,
+   "inside_match": 482,
+   "inside_all_equal": false,
+   "forward_seconds": 231.9,
+   "verdict": "extra15 [engine]: diverges at position 94 with margin 0.01522 (engine token at rank 2); 511 of 512 positions agree; in the loop region 482 of 483 positions agree"
+  },
+  {
+   "name": "extra17",
+   "mode": "none",
+   "emulate_tag": "none",
+   "prompt_len": 16,
+   "loop": true,
+   "distinct4": 0.724950884086444,
+   "periodic_tail": 32,
+   "positions": 512,
+   "match": 511,
+   "match_fraction": 0.998046875,
+   "differing": 1,
+   "first_difference": {
+    "position": 277,
+    "margin": 0.050815582275390625,
+    "rank": 2,
+    "engine_token": 155774,
+    "oracle_token": 154223,
+    "engine_logit": 24.850894927978516,
+    "oracle_logit": 24.901710510253906
+   },
+   "rank_of_differing": {
+    "max": 2,
+    "median": 2.0
+   },
+   "rank_le_2": 512,
+   "rank_1": 511,
+   "differing_margin_lt_0_1": 1,
+   "differing_margin_max": 0.050815582275390625,
+   "differences": [
+    {
+     "position": 277,
+     "margin": 0.050815582275390625,
+     "rank": 2
+    }
+   ],
+   "onset": {
+    "kind": "periodic",
+    "onset": 352,
+    "period": 32
+   },
+   "margin_all": {
+    "n": 512,
+    "median": 3.7605695724487305,
+    "p10": 0.6463232040405273,
+    "min": 0.044544219970703125
+   },
+   "margin_before": {
+    "n": 352,
+    "median": 3.88088321685791,
+    "p10": 0.38521919250488285,
+    "min": 0.044544219970703125
+   },
+   "margin_inside": {
+    "n": 160,
+    "median": 3.5855751037597656,
+    "p10": 1.405343246459961,
+    "min": 0.3474864959716797
+   },
+   "inside_positions": 160,
+   "inside_match": 160,
+   "inside_all_equal": true,
+   "forward_seconds": 195.1,
+   "verdict": "extra17 [none]: diverges at position 277 with margin 0.05082 (engine token at rank 2); 511 of 512 positions agree; in the loop region 160 of 160 positions agree"
+  },
+  {
+   "name": "extra17",
+   "mode": "engine",
+   "emulate_tag": "engine",
+   "prompt_len": 16,
+   "loop": true,
+   "distinct4": 0.724950884086444,
+   "periodic_tail": 32,
+   "positions": 512,
+   "match": 510,
+   "match_fraction": 0.99609375,
+   "differing": 2,
+   "first_difference": {
+    "position": 238,
+    "margin": 0.045986175537109375,
+    "rank": 2,
+    "engine_token": 154223,
+    "oracle_token": 152175,
+    "engine_logit": 24.408607482910156,
+    "oracle_logit": 24.454593658447266
+   },
+   "rank_of_differing": {
+    "max": 2,
+    "median": 2.0
+   },
+   "rank_le_2": 512,
+   "rank_1": 510,
+   "differing_margin_lt_0_1": 2,
+   "differing_margin_max": 0.045986175537109375,
+   "differences": [
+    {
+     "position": 238,
+     "margin": 0.045986175537109375,
+     "rank": 2
+    },
+    {
+     "position": 277,
+     "margin": 0.0126800537109375,
+     "rank": 2
+    }
+   ],
+   "onset": {
+    "kind": "periodic",
+    "onset": 352,
+    "period": 32
+   },
+   "margin_all": {
+    "n": 512,
+    "median": 3.739983558654785,
+    "p10": 0.6265251159667969,
+    "min": 0.0010547637939453125
+   },
+   "margin_before": {
+    "n": 352,
+    "median": 3.858053207397461,
+    "p10": 0.4662019729614258,
+    "min": 0.0010547637939453125
+   },
+   "margin_inside": {
+    "n": 160,
+    "median": 3.575582504272461,
+    "p10": 1.3975360870361329,
+    "min": 0.35395050048828125
+   },
+   "inside_positions": 160,
+   "inside_match": 160,
+   "inside_all_equal": true,
+   "forward_seconds": 231.5,
+   "verdict": "extra17 [engine]: diverges at position 238 with margin 0.04599 (engine token at rank 2); 510 of 512 positions agree; in the loop region 160 of 160 positions agree"
+  },
+  {
+   "name": "extra18",
+   "mode": "none",
+   "emulate_tag": "none",
+   "prompt_len": 29,
+   "loop": true,
+   "distinct4": 0.28094302554027506,
+   "periodic_tail": 43,
+   "positions": 512,
+   "match": 506,
+   "match_fraction": 0.98828125,
+   "differing": 6,
+   "first_difference": {
+    "position": 13,
+    "margin": 0.00174713134765625,
+    "rank": 2,
+    "engine_token": 149880,
+    "oracle_token": 149876,
+    "engine_logit": 27.44245719909668,
+    "oracle_logit": 27.444204330444336
+   },
+   "rank_of_differing": {
+    "max": 4,
+    "median": 2.0
+   },
+   "rank_le_2": 511,
+   "rank_1": 506,
+   "differing_margin_lt_0_1": 4,
+   "differing_margin_max": 0.3193778991699219,
+   "differences": [
+    {
+     "position": 13,
+     "margin": 0.00174713134765625,
+     "rank": 2
+    },
+    {
+     "position": 72,
+     "margin": 0.13848114013671875,
+     "rank": 2
+    },
+    {
+     "position": 74,
+     "margin": 0.3193778991699219,
+     "rank": 2
+    },
+    {
+     "position": 78,
+     "margin": 0.000659942626953125,
+     "rank": 2
+    },
+    {
+     "position": 94,
+     "margin": 0.04030036926269531,
+     "rank": 2
+    },
+    {
+     "position": 130,
+     "margin": 0.023502349853515625,
+     "rank": 4
+    }
+   ],
+   "onset": {
+    "kind": "periodic",
+    "onset": 103,
+    "period": 43
+   },
+   "margin_all": {
+    "n": 512,
+    "median": 6.924253463745117,
+    "p10": 0.7248907089233398,
+    "min": 0.000659942626953125
+   },
+   "margin_before": {
+    "n": 103,
+    "median": 0.9702529907226562,
+    "p10": 0.2172077178955078,
+    "min": 0.000659942626953125
+   },
+   "margin_inside": {
+    "n": 409,
+    "median": 7.144815444946289,
+    "p10": 2.728383255004883,
+    "min": 0.001186370849609375
+   },
+   "inside_positions": 409,
+   "inside_match": 408,
+   "inside_all_equal": false,
+   "forward_seconds": 260.3,
+   "verdict": "extra18 [none]: diverges at position 13 with margin 0.001747 (engine token at rank 2); 506 of 512 positions agree; in the loop region 408 of 409 positions agree"
+  },
+  {
+   "name": "extra18",
+   "mode": "engine",
+   "emulate_tag": "engine",
+   "prompt_len": 29,
+   "loop": true,
+   "distinct4": 0.28094302554027506,
+   "periodic_tail": 43,
+   "positions": 512,
+   "match": 509,
+   "match_fraction": 0.994140625,
+   "differing": 3,
+   "first_difference": {
+    "position": 13,
+    "margin": 0.024244308471679688,
+    "rank": 2,
+    "engine_token": 149880,
+    "oracle_token": 149876,
+    "engine_logit": 27.444578170776367,
+    "oracle_logit": 27.468822479248047
+   },
+   "rank_of_differing": {
+    "max": 2,
+    "median": 2.0
+   },
+   "rank_le_2": 512,
+   "rank_1": 509,
+   "differing_margin_lt_0_1": 2,
+   "differing_margin_max": 0.1838359832763672,
+   "differences": [
+    {
+     "position": 13,
+     "margin": 0.024244308471679688,
+     "rank": 2
+    },
+    {
+     "position": 64,
+     "margin": 0.1838359832763672,
+     "rank": 2
+    },
+    {
+     "position": 141,
+     "margin": 0.023233413696289062,
+     "rank": 2
+    }
+   ],
+   "onset": {
+    "kind": "periodic",
+    "onset": 103,
+    "period": 43
+   },
+   "margin_all": {
+    "n": 512,
+    "median": 6.840415000915527,
+    "p10": 0.783734130859375,
+    "min": 0.00194549560546875
+   },
+   "margin_before": {
+    "n": 103,
+    "median": 0.9898281097412109,
+    "p10": 0.19465217590332032,
+    "min": 0.0035610198974609375
+   },
+   "margin_inside": {
+    "n": 409,
+    "median": 7.100749969482422,
+    "p10": 2.6322067260742186,
+    "min": 0.00194549560546875
+   },
+   "inside_positions": 409,
+   "inside_match": 408,
+   "inside_all_equal": false,
+   "forward_seconds": 225.6,
+   "verdict": "extra18 [engine]: diverges at position 13 with margin 0.02424 (engine token at rank 2); 509 of 512 positions agree; in the loop region 408 of 409 positions agree"
+  },
+  {
+   "name": "extra19",
+   "mode": "none",
+   "emulate_tag": "none",
+   "prompt_len": 28,
+   "loop": true,
+   "distinct4": 0.3614931237721022,
+   "periodic_tail": 4,
+   "positions": 512,
+   "match": 511,
+   "match_fraction": 0.998046875,
+   "differing": 1,
+   "first_difference": {
+    "position": 106,
+    "margin": 0.019458770751953125,
+    "rank": 2,
+    "engine_token": 63,
+    "oracle_token": 7,
+    "engine_logit": 28.642841339111328,
+    "oracle_logit": 28.66230010986328
+   },
+   "rank_of_differing": {
+    "max": 2,
+    "median": 2.0
+   },
+   "rank_le_2": 512,
+   "rank_1": 511,
+   "differing_margin_lt_0_1": 1,
+   "differing_margin_max": 0.019458770751953125,
+   "differences": [
+    {
+     "position": 106,
+     "margin": 0.019458770751953125,
+     "rank": 2
+    }
+   ],
+   "onset": {
+    "kind": "periodic",
+    "onset": 205,
+    "period": 4
+   },
+   "margin_all": {
+    "n": 512,
+    "median": 5.971649169921875,
+    "p10": 2.37493782043457,
+    "min": 0.0007801055908203125
+   },
+   "margin_before": {
+    "n": 205,
+    "median": 7.660346984863281,
+    "p10": 0.7343364715576172,
+    "min": 0.0007801055908203125
+   },
+   "margin_inside": {
+    "n": 307,
+    "median": 5.827547073364258,
+    "p10": 4.757640075683594,
+    "min": 0.03505516052246094
+   },
+   "inside_positions": 307,
+   "inside_match": 307,
+   "inside_all_equal": true,
+   "forward_seconds": 208.6,
+   "verdict": "extra19 [none]: diverges at position 106 with margin 0.01946 (engine token at rank 2); 511 of 512 positions agree; in the loop region 307 of 307 positions agree"
+  },
+  {
+   "name": "extra19",
+   "mode": "engine",
+   "emulate_tag": "engine",
+   "prompt_len": 28,
+   "loop": true,
+   "distinct4": 0.3614931237721022,
+   "periodic_tail": 4,
+   "positions": 512,
+   "match": 509,
+   "match_fraction": 0.994140625,
+   "differing": 3,
+   "first_difference": {
+    "position": 9,
+    "margin": 0.04590606689453125,
+    "rank": 2,
+    "engine_token": 7,
+    "oracle_token": 68078,
+    "engine_logit": 28.799745559692383,
+    "oracle_logit": 28.845651626586914
+   },
+   "rank_of_differing": {
+    "max": 2,
+    "median": 2.0
+   },
+   "rank_le_2": 512,
+   "rank_1": 509,
+   "differing_margin_lt_0_1": 2,
+   "differing_margin_max": 0.18308067321777344,
+   "differences": [
+    {
+     "position": 9,
+     "margin": 0.04590606689453125,
+     "rank": 2
+    },
+    {
+     "position": 27,
+     "margin": 0.057804107666015625,
+     "rank": 2
+    },
+    {
+     "position": 104,
+     "margin": 0.18308067321777344,
+     "rank": 2
+    }
+   ],
+   "onset": {
+    "kind": "periodic",
+    "onset": 205,
+    "period": 4
+   },
+   "margin_all": {
+    "n": 512,
+    "median": 5.763955116271973,
+    "p10": 2.4152875900268556,
+    "min": 0.02002716064453125
+   },
+   "margin_before": {
+    "n": 205,
+    "median": 7.709682464599609,
+    "p10": 0.8216026306152343,
+    "min": 0.02002716064453125
+   },
+   "margin_inside": {
+    "n": 307,
+    "median": 5.574916839599609,
+    "p10": 4.406469345092773,
+    "min": 0.3505573272705078
+   },
+   "inside_positions": 307,
+   "inside_match": 307,
+   "inside_all_equal": true,
+   "forward_seconds": 229.5,
+   "verdict": "extra19 [engine]: diverges at position 9 with margin 0.04591 (engine token at rank 2); 509 of 512 positions agree; in the loop region 307 of 307 positions agree"
+  },
+  {
+   "name": "extra21",
+   "mode": "none",
+   "emulate_tag": "none",
+   "prompt_len": 37,
+   "loop": true,
+   "distinct4": 0.07662082514734773,
+   "periodic_tail": 24,
+   "positions": 512,
+   "match": 512,
+   "match_fraction": 1.0,
+   "differing": 0,
+   "first_difference": null,
+   "rank_of_differing": {
+    "max": null,
+    "median": null
+   },
+   "rank_le_2": 512,
+   "rank_1": 512,
+   "differing_margin_lt_0_1": 0,
+   "differing_margin_max": null,
+   "differences": [],
+   "onset": {
+    "kind": "periodic",
+    "onset": 79,
+    "period": 24
+   },
+   "margin_all": {
+    "n": 512,
+    "median": 5.3109283447265625,
+    "p10": 1.307836151123047,
+    "min": 0.0016384124755859375
+   },
+   "margin_before": {
+    "n": 79,
+    "median": 2.3991527557373047,
+    "p10": 0.2771167755126953,
+    "min": 0.0016384124755859375
+   },
+   "margin_inside": {
+    "n": 433,
+    "median": 5.472419738769531,
+    "p10": 2.348035430908203,
+    "min": 0.14618301391601562
+   },
+   "inside_positions": 433,
+   "inside_match": 433,
+   "inside_all_equal": true,
+   "forward_seconds": 203.6,
+   "verdict": "extra21 [none]: reproduced by exact arithmetic: the oracle's argmax equals the engine's token at all 512 positions (loop region of 433 positions included)"
+  },
+  {
+   "name": "extra21",
+   "mode": "engine",
+   "emulate_tag": "engine",
+   "prompt_len": 37,
+   "loop": true,
+   "distinct4": 0.07662082514734773,
+   "periodic_tail": 24,
+   "positions": 512,
+   "match": 512,
+   "match_fraction": 1.0,
+   "differing": 0,
+   "first_difference": null,
+   "rank_of_differing": {
+    "max": null,
+    "median": null
+   },
+   "rank_le_2": 512,
+   "rank_1": 512,
+   "differing_margin_lt_0_1": 0,
+   "differing_margin_max": null,
+   "differences": [],
+   "onset": {
+    "kind": "periodic",
+    "onset": 79,
+    "period": 24
+   },
+   "margin_all": {
+    "n": 512,
+    "median": 5.225799560546875,
+    "p10": 1.3519718170166015,
+    "min": 0.04214286804199219
+   },
+   "margin_before": {
+    "n": 79,
+    "median": 2.5233821868896484,
+    "p10": 0.2797496795654297,
+    "min": 0.04214286804199219
+   },
+   "margin_inside": {
+    "n": 433,
+    "median": 5.477382659912109,
+    "p10": 2.241062927246094,
+    "min": 0.14089584350585938
+   },
+   "inside_positions": 433,
+   "inside_match": 433,
+   "inside_all_equal": true,
+   "forward_seconds": 204.3,
+   "verdict": "extra21 [engine]: reproduced by exact arithmetic: the oracle's argmax equals the engine's token at all 512 positions (loop region of 433 positions included)"
+  },
+  {
+   "name": "extra22",
+   "mode": "none",
+   "emulate_tag": "none",
+   "prompt_len": 36,
+   "loop": true,
+   "distinct4": 0.3988212180746562,
+   "periodic_tail": null,
+   "positions": 512,
+   "match": 512,
+   "match_fraction": 1.0,
+   "differing": 0,
+   "first_difference": null,
+   "rank_of_differing": {
+    "max": null,
+    "median": null
+   },
+   "rank_le_2": 512,
+   "rank_1": 512,
+   "differing_margin_lt_0_1": 0,
+   "differing_margin_max": null,
+   "differences": [],
+   "onset": {
+    "kind": "novelty",
+    "onset": 259,
+    "period": null
+   },
+   "margin_all": {
+    "n": 512,
+    "median": 7.75977897644043,
+    "p10": 2.971491241455078,
+    "min": 0.10114479064941406
+   },
+   "margin_before": {
+    "n": 259,
+    "median": 7.85783576965332,
+    "p10": 2.443904495239258,
+    "min": 0.10114479064941406
+   },
+   "margin_inside": {
+    "n": 253,
+    "median": 7.750953674316406,
+    "p10": 3.7981632232666014,
+    "min": 0.5953845977783203
+   },
+   "inside_positions": 253,
+   "inside_match": 253,
+   "inside_all_equal": true,
+   "forward_seconds": 207.7,
+   "verdict": "extra22 [none]: reproduced by exact arithmetic: the oracle's argmax equals the engine's token at all 512 positions (loop region of 253 positions included)"
+  },
+  {
+   "name": "extra22",
+   "mode": "engine",
+   "emulate_tag": "engine",
+   "prompt_len": 36,
+   "loop": true,
+   "distinct4": 0.3988212180746562,
+   "periodic_tail": null,
+   "positions": 512,
+   "match": 511,
+   "match_fraction": 0.998046875,
+   "differing": 1,
+   "first_difference": {
+    "position": 112,
+    "margin": 0.09504318237304688,
+    "rank": 2,
+    "engine_token": 220,
+    "oracle_token": 150215,
+    "engine_logit": 29.24959945678711,
+    "oracle_logit": 29.344642639160156
+   },
+   "rank_of_differing": {
+    "max": 2,
+    "median": 2.0
+   },
+   "rank_le_2": 512,
+   "rank_1": 511,
+   "differing_margin_lt_0_1": 1,
+   "differing_margin_max": 0.09504318237304688,
+   "differences": [
+    {
+     "position": 112,
+     "margin": 0.09504318237304688,
+     "rank": 2
+    }
+   ],
+   "onset": {
+    "kind": "novelty",
+    "onset": 259,
+    "period": null
+   },
+   "margin_all": {
+    "n": 512,
+    "median": 7.9888200759887695,
+    "p10": 3.127962112426758,
+    "min": 0.09504318237304688
+   },
+   "margin_before": {
+    "n": 259,
+    "median": 7.936689376831055,
+    "p10": 2.5644153594970707,
+    "min": 0.09504318237304688
+   },
+   "margin_inside": {
+    "n": 253,
+    "median": 7.995532989501953,
+    "p10": 3.8833038330078122,
+    "min": 0.49749755859375
+   },
+   "inside_positions": 253,
+   "inside_match": 253,
+   "inside_all_equal": true,
+   "forward_seconds": 250.4,
+   "verdict": "extra22 [engine]: diverges at position 112 with margin 0.09504 (engine token at rank 2); 511 of 512 positions agree; in the loop region 253 of 253 positions agree"
+  },
+  {
+   "name": "extra23",
+   "mode": "none",
+   "emulate_tag": "none",
+   "prompt_len": 47,
+   "loop": true,
+   "distinct4": 0.4381139489194499,
+   "periodic_tail": null,
+   "positions": 512,
+   "match": 509,
+   "match_fraction": 0.994140625,
+   "differing": 3,
+   "first_difference": {
+    "position": 67,
+    "margin": 0.010129928588867188,
+    "rank": 2,
+    "engine_token": 149919,
+    "oracle_token": 220,
+    "engine_logit": 26.305509567260742,
+    "oracle_logit": 26.31563949584961
+   },
+   "rank_of_differing": {
+    "max": 2,
+    "median": 2.0
+   },
+   "rank_le_2": 512,
+   "rank_1": 509,
+   "differing_margin_lt_0_1": 2,
+   "differing_margin_max": 0.15035247802734375,
+   "differences": [
+    {
+     "position": 67,
+     "margin": 0.010129928588867188,
+     "rank": 2
+    },
+    {
+     "position": 104,
+     "margin": 0.15035247802734375,
+     "rank": 2
+    },
+    {
+     "position": 271,
+     "margin": 0.040004730224609375,
+     "rank": 2
+    }
+   ],
+   "onset": {
+    "kind": "novelty",
+    "onset": 424,
+    "period": null
+   },
+   "margin_all": {
+    "n": 512,
+    "median": 7.286816596984863,
+    "p10": 0.43236522674560546,
+    "min": 0.009279251098632812
+   },
+   "margin_before": {
+    "n": 424,
+    "median": 5.832034111022949,
+    "p10": 0.38983459472656246,
+    "min": 0.009279251098632812
+   },
+   "margin_inside": {
+    "n": 88,
+    "median": 9.528806686401367,
+    "p10": 4.153526878356933,
+    "min": 0.7108287811279297
+   },
+   "inside_positions": 88,
+   "inside_match": 88,
+   "inside_all_equal": true,
+   "forward_seconds": 217.8,
+   "verdict": "extra23 [none]: diverges at position 67 with margin 0.01013 (engine token at rank 2); 509 of 512 positions agree; in the loop region 88 of 88 positions agree"
+  },
+  {
+   "name": "extra23",
+   "mode": "engine",
+   "emulate_tag": "engine",
+   "prompt_len": 47,
+   "loop": true,
+   "distinct4": 0.4381139489194499,
+   "periodic_tail": null,
+   "positions": 512,
+   "match": 510,
+   "match_fraction": 0.99609375,
+   "differing": 2,
+   "first_difference": {
+    "position": 65,
+    "margin": 0.20986557006835938,
+    "rank": 2,
+    "engine_token": 151993,
+    "oracle_token": 176195,
+    "engine_logit": 26.855987548828125,
+    "oracle_logit": 27.065853118896484
+   },
+   "rank_of_differing": {
+    "max": 2,
+    "median": 2.0
+   },
+   "rank_le_2": 512,
+   "rank_1": 510,
+   "differing_margin_lt_0_1": 1,
+   "differing_margin_max": 0.20986557006835938,
+   "differences": [
+    {
+     "position": 65,
+     "margin": 0.20986557006835938,
+     "rank": 2
+    },
+    {
+     "position": 104,
+     "margin": 0.01690673828125,
+     "rank": 2
+    }
+   ],
+   "onset": {
+    "kind": "novelty",
+    "onset": 424,
+    "period": null
+   },
+   "margin_all": {
+    "n": 512,
+    "median": 7.180537223815918,
+    "p10": 0.4617162704467774,
+    "min": 0.010051727294921875
+   },
+   "margin_before": {
+    "n": 424,
+    "median": 5.807258605957031,
+    "p10": 0.3685096740722656,
+    "min": 0.010051727294921875
+   },
+   "margin_inside": {
+    "n": 88,
+    "median": 9.409820556640625,
+    "p10": 4.182795143127441,
+    "min": 0.7052268981933594
+   },
+   "inside_positions": 88,
+   "inside_match": 88,
+   "inside_all_equal": true,
+   "forward_seconds": 241.5,
+   "verdict": "extra23 [engine]: diverges at position 65 with margin 0.2099 (engine token at rank 2); 510 of 512 positions agree; in the loop region 88 of 88 positions agree"
+  },
+  {
+   "name": "extra24",
+   "mode": "none",
+   "emulate_tag": "none",
+   "prompt_len": 45,
+   "loop": true,
+   "distinct4": 0.33595284872298625,
+   "periodic_tail": null,
+   "positions": 512,
+   "match": 509,
+   "match_fraction": 0.994140625,
+   "differing": 3,
+   "first_difference": {
+    "position": 12,
+    "margin": 0.005977630615234375,
+    "rank": 2,
+    "engine_token": 42892,
+    "oracle_token": 35411,
+    "engine_logit": 17.299652099609375,
+    "oracle_logit": 17.30562973022461
+   },
+   "rank_of_differing": {
+    "max": 2,
+    "median": 2.0
+   },
+   "rank_le_2": 512,
+   "rank_1": 509,
+   "differing_margin_lt_0_1": 2,
+   "differing_margin_max": 0.3198432922363281,
+   "differences": [
+    {
+     "position": 12,
+     "margin": 0.005977630615234375,
+     "rank": 2
+    },
+    {
+     "position": 50,
+     "margin": 0.05029296875,
+     "rank": 2
+    },
+    {
+     "position": 52,
+     "margin": 0.3198432922363281,
+     "rank": 2
+    }
+   ],
+   "onset": {
+    "kind": "novelty",
+    "onset": 495,
+    "period": null
+   },
+   "margin_all": {
+    "n": 512,
+    "median": 7.414899826049805,
+    "p10": 1.3247396469116213,
+    "min": 0.005977630615234375
+   },
+   "margin_before": {
+    "n": 495,
+    "median": 7.3568115234375,
+    "p10": 1.2769424438476562,
+    "min": 0.005977630615234375
+   },
+   "margin_inside": {
+    "n": 17,
+    "median": 8.934660911560059,
+    "p10": 7.21026611328125,
+    "min": 3.824565887451172
+   },
+   "inside_positions": 17,
+   "inside_match": 17,
+   "inside_all_equal": true,
+   "forward_seconds": 210.9,
+   "verdict": "extra24 [none]: diverges at position 12 with margin 0.005978 (engine token at rank 2); 509 of 512 positions agree; in the loop region 17 of 17 positions agree"
+  },
+  {
+   "name": "extra24",
+   "mode": "engine",
+   "emulate_tag": "engine",
+   "prompt_len": 45,
+   "loop": true,
+   "distinct4": 0.33595284872298625,
+   "periodic_tail": null,
+   "positions": 512,
+   "match": 508,
+   "match_fraction": 0.9921875,
+   "differing": 4,
+   "first_difference": {
+    "position": 17,
+    "margin": 0.3175315856933594,
+    "rank": 2,
+    "engine_token": 68111,
+    "oracle_token": 68033,
+    "engine_logit": 27.517301559448242,
+    "oracle_logit": 27.8348331451416
+   },
+   "rank_of_differing": {
+    "max": 2,
+    "median": 2.0
+   },
+   "rank_le_2": 512,
+   "rank_1": 508,
+   "differing_margin_lt_0_1": 0,
+   "differing_margin_max": 0.3175315856933594,
+   "differences": [
+    {
+     "position": 17,
+     "margin": 0.3175315856933594,
+     "rank": 2
+    },
+    {
+     "position": 42,
+     "margin": 0.1872425079345703,
+     "rank": 2
+    },
+    {
+     "position": 50,
+     "margin": 0.1494598388671875,
+     "rank": 2
+    },
+    {
+     "position": 52,
+     "margin": 0.2109661102294922,
+     "rank": 2
+    }
+   ],
+   "onset": {
+    "kind": "novelty",
+    "onset": 495,
+    "period": null
+   },
+   "margin_all": {
+    "n": 512,
+    "median": 7.329815864562988,
+    "p10": 1.3142574310302735,
+    "min": 0.017986297607421875
+   },
+   "margin_before": {
+    "n": 495,
+    "median": 7.284412384033203,
+    "p10": 1.2688392639160155,
+    "min": 0.017986297607421875
+   },
+   "margin_inside": {
+    "n": 17,
+    "median": 9.0184326171875,
+    "p10": 7.011621475219727,
+    "min": 3.4222412109375
+   },
+   "inside_positions": 17,
+   "inside_match": 17,
+   "inside_all_equal": true,
+   "forward_seconds": 243.4,
+   "verdict": "extra24 [engine]: diverges at position 17 with margin 0.3175 (engine token at rank 2); 508 of 512 positions agree; in the loop region 17 of 17 positions agree"
+  },
+  {
+   "name": "extra28",
+   "mode": "none",
+   "emulate_tag": "none",
+   "prompt_len": 32,
+   "loop": true,
+   "distinct4": 0.2829076620825147,
+   "periodic_tail": null,
+   "positions": 512,
+   "match": 510,
+   "match_fraction": 0.99609375,
+   "differing": 2,
+   "first_difference": {
+    "position": 36,
+    "margin": 0.0032215118408203125,
+    "rank": 2,
+    "engine_token": 149876,
+    "oracle_token": 149878,
+    "engine_logit": 28.11378288269043,
+    "oracle_logit": 28.11700439453125
+   },
+   "rank_of_differing": {
+    "max": 2,
+    "median": 2.0
+   },
+   "rank_le_2": 512,
+   "rank_1": 510,
+   "differing_margin_lt_0_1": 2,
+   "differing_margin_max": 0.0053958892822265625,
+   "differences": [
+    {
+     "position": 36,
+     "margin": 0.0032215118408203125,
+     "rank": 2
+    },
+    {
+     "position": 42,
+     "margin": 0.0053958892822265625,
+     "rank": 2
+    }
+   ],
+   "onset": {
+    "kind": "novelty",
+    "onset": 464,
+    "period": null
+   },
+   "margin_all": {
+    "n": 512,
+    "median": 5.598576545715332,
+    "p10": 1.112691116333008,
+    "min": 0.0017261505126953125
+   },
+   "margin_before": {
+    "n": 464,
+    "median": 5.493344306945801,
+    "p10": 0.8913398742675778,
+    "min": 0.0017261505126953125
+   },
+   "margin_inside": {
+    "n": 48,
+    "median": 7.833191871643066,
+    "p10": 3.08136100769043,
+    "min": 1.156423568725586
+   },
+   "inside_positions": 48,
+   "inside_match": 48,
+   "inside_all_equal": true,
+   "forward_seconds": 205.7,
+   "verdict": "extra28 [none]: diverges at position 36 with margin 0.003222 (engine token at rank 2); 510 of 512 positions agree; in the loop region 48 of 48 positions agree"
+  },
+  {
+   "name": "extra28",
+   "mode": "engine",
+   "emulate_tag": "engine",
+   "prompt_len": 32,
+   "loop": true,
+   "distinct4": 0.2829076620825147,
+   "periodic_tail": null,
+   "positions": 512,
+   "match": 511,
+   "match_fraction": 0.998046875,
+   "differing": 1,
+   "first_difference": {
+    "position": 42,
+    "margin": 0.0009250640869140625,
+    "rank": 2,
+    "engine_token": 28,
+    "oracle_token": 196977,
+    "engine_logit": 28.797183990478516,
+    "oracle_logit": 28.79810905456543
+   },
+   "rank_of_differing": {
+    "max": 2,
+    "median": 2.0
+   },
+   "rank_le_2": 512,
+   "rank_1": 511,
+   "differing_margin_lt_0_1": 1,
+   "differing_margin_max": 0.0009250640869140625,
+   "differences": [
+    {
+     "position": 42,
+     "margin": 0.0009250640869140625,
+     "rank": 2
+    }
+   ],
+   "onset": {
+    "kind": "novelty",
+    "onset": 464,
+    "period": null
+   },
+   "margin_all": {
+    "n": 512,
+    "median": 5.585318565368652,
+    "p10": 1.0949825286865233,
+    "min": 0.0009250640869140625
+   },
+   "margin_before": {
+    "n": 464,
+    "median": 5.434309959411621,
+    "p10": 0.9410715103149413,
+    "min": 0.0009250640869140625
+   },
+   "margin_inside": {
+    "n": 48,
+    "median": 7.662001609802246,
+    "p10": 3.07662525177002,
+    "min": 1.098093032836914
+   },
+   "inside_positions": 48,
+   "inside_match": 48,
+   "inside_all_equal": true,
+   "forward_seconds": 221.9,
+   "verdict": "extra28 [engine]: diverges at position 42 with margin 0.0009251 (engine token at rank 2); 511 of 512 positions agree; in the loop region 48 of 48 positions agree"
+  },
+  {
+   "name": "extra29",
+   "mode": "none",
+   "emulate_tag": "none",
+   "prompt_len": 30,
+   "loop": true,
+   "distinct4": 0.07858546168958742,
+   "periodic_tail": 36,
+   "positions": 512,
+   "match": 510,
+   "match_fraction": 0.99609375,
+   "differing": 2,
+   "first_difference": {
+    "position": 23,
+    "margin": 0.019475936889648438,
+    "rank": 2,
+    "engine_token": 196997,
+    "oracle_token": 154347,
+    "engine_logit": 26.566274642944336,
+    "oracle_logit": 26.585750579833984
+   },
+   "rank_of_differing": {
+    "max": 2,
+    "median": 2.0
+   },
+   "rank_le_2": 512,
+   "rank_1": 510,
+   "differing_margin_lt_0_1": 2,
+   "differing_margin_max": 0.019475936889648438,
+   "differences": [
+    {
+     "position": 23,
+     "margin": 0.019475936889648438,
+     "rank": 2
+    },
+    {
+     "position": 24,
+     "margin": 0.019443511962890625,
+     "rank": 2
+    }
+   ],
+   "onset": {
+    "kind": "periodic",
+    "onset": 31,
+    "period": 36
+   },
+   "margin_all": {
+    "n": 512,
+    "median": 6.2761430740356445,
+    "p10": 2.515301322937012,
+    "min": 0.019443511962890625
+   },
+   "margin_before": {
+    "n": 31,
+    "median": 1.2809219360351562,
+    "p10": 0.055683135986328125,
+    "min": 0.019443511962890625
+   },
+   "margin_inside": {
+    "n": 481,
+    "median": 6.382999420166016,
+    "p10": 3.8332443237304688,
+    "min": 0.10525321960449219
+   },
+   "inside_positions": 481,
+   "inside_match": 481,
+   "inside_all_equal": true,
+   "forward_seconds": 204.2,
+   "verdict": "extra29 [none]: diverges at position 23 with margin 0.01948 (engine token at rank 2); 510 of 512 positions agree; in the loop region 481 of 481 positions agree"
+  },
+  {
+   "name": "extra29",
+   "mode": "engine",
+   "emulate_tag": "engine",
+   "prompt_len": 30,
+   "loop": true,
+   "distinct4": 0.07858546168958742,
+   "periodic_tail": 36,
+   "positions": 512,
+   "match": 510,
+   "match_fraction": 0.99609375,
+   "differing": 2,
+   "first_difference": {
+    "position": 23,
+    "margin": 0.0345611572265625,
+    "rank": 2,
+    "engine_token": 196997,
+    "oracle_token": 154347,
+    "engine_logit": 26.595584869384766,
+    "oracle_logit": 26.630146026611328
+   },
+   "rank_of_differing": {
+    "max": 2,
+    "median": 2.0
+   },
+   "rank_le_2": 512,
+   "rank_1": 510,
+   "differing_margin_lt_0_1": 2,
+   "differing_margin_max": 0.0345611572265625,
+   "differences": [
+    {
+     "position": 23,
+     "margin": 0.0345611572265625,
+     "rank": 2
+    },
+    {
+     "position": 24,
+     "margin": 0.0007076263427734375,
+     "rank": 2
+    }
+   ],
+   "onset": {
+    "kind": "periodic",
+    "onset": 31,
+    "period": 36
+   },
+   "margin_all": {
+    "n": 512,
+    "median": 6.321478843688965,
+    "p10": 2.6061962127685545,
+    "min": 0.0007076263427734375
+   },
+   "margin_before": {
+    "n": 31,
+    "median": 1.2647171020507812,
+    "p10": 0.0345611572265625,
+    "min": 0.0007076263427734375
+   },
+   "margin_inside": {
+    "n": 481,
+    "median": 6.467491149902344,
+    "p10": 3.869039535522461,
+    "min": 0.2609691619873047
+   },
+   "inside_positions": 481,
+   "inside_match": 481,
+   "inside_all_equal": true,
+   "forward_seconds": 135.8,
+   "verdict": "extra29 [engine]: diverges at position 23 with margin 0.03456 (engine token at rank 2); 510 of 512 positions agree; in the loop region 481 of 481 positions agree"
+  }
+ ],
+ "freerun": [
+  {
+   "tokens": 300,
+   "first_difference": 5,
+   "same_as_engine_tokens": 5,
+   "distinct4": 0.7003367003367004,
+   "periodic_tail": null,
+   "onset": {
+    "kind": "novelty",
+    "onset": 260,
+    "period": null
+   },
+   "engine_periodic_tail_same_period": false,
+   "name": "extra08",
+   "mode": "none",
+   "seconds": 5540.2,
+   "margin": {
+    "n": 300,
+    "median": 6.875945091247559,
+    "p10": 0.9745197296142577,
+    "min": 0.0022258758544921875
+   },
+   "engine_periodic_tail": null,
+   "engine_onset": {
+    "kind": "novelty",
+    "onset": 194,
+    "period": null
+   },
+   "engine_distinct4": 0.37373737373737376,
+   "loop_by_probe_oracle": false,
+   "loop_by_probe_engine_prefix": true
+  },
+  {
+   "tokens": 120,
+   "first_difference": 4,
+   "same_as_engine_tokens": 4,
+   "distinct4": 0.4017094017094017,
+   "periodic_tail": null,
+   "onset": {
+    "kind": "novelty",
+    "onset": 56,
+    "period": null
+   },
+   "engine_periodic_tail_same_period": false,
+   "name": "extra14",
+   "mode": "none",
+   "seconds": 1165.9,
+   "margin": {
+    "n": 120,
+    "median": 3.5281944274902344,
+    "p10": 0.31879844665527346,
+    "min": 0.006183624267578125
+   },
+   "engine_periodic_tail": 10,
+   "engine_onset": {
+    "kind": "periodic",
+    "onset": 25,
+    "period": 10
+   },
+   "engine_distinct4": 0.29914529914529914,
+   "loop_by_probe_oracle": true,
+   "loop_by_probe_engine_prefix": true
+  },
+  {
+   "tokens": 300,
+   "first_difference": 94,
+   "same_as_engine_tokens": 94,
+   "distinct4": 0.43434343434343436,
+   "periodic_tail": 13,
+   "onset": {
+    "kind": "periodic",
+    "onset": 134,
+    "period": 13
+   },
+   "engine_periodic_tail_same_period": false,
+   "name": "extra15",
+   "mode": "none",
+   "seconds": 5491.3,
+   "margin": {
+    "n": 300,
+    "median": 5.157731056213379,
+    "p10": 0.7421178817749023,
+    "min": 0.006778717041015625
+   },
+   "engine_periodic_tail": 61,
+   "engine_onset": {
+    "kind": "periodic",
+    "onset": 29,
+    "period": 61
+   },
+   "engine_distinct4": 0.29292929292929293,
+   "loop_by_probe_oracle": true,
+   "loop_by_probe_engine_prefix": true
+  },
+  {
+   "tokens": 300,
+   "first_difference": 106,
+   "same_as_engine_tokens": 106,
+   "distinct4": 0.7138047138047138,
+   "periodic_tail": 4,
+   "onset": {
+    "kind": "periodic",
+    "onset": 248,
+    "period": 4
+   },
+   "engine_periodic_tail_same_period": true,
+   "name": "extra19",
+   "mode": "none",
+   "seconds": 5503.3,
+   "margin": {
+    "n": 300,
+    "median": 6.1566362380981445,
+    "p10": 0.9249319076538085,
+    "min": 0.000370025634765625
+   },
+   "engine_periodic_tail": 4,
+   "engine_onset": {
+    "kind": "periodic",
+    "onset": 205,
+    "period": 4
+   },
+   "engine_distinct4": 0.6195286195286195,
+   "loop_by_probe_oracle": true,
+   "loop_by_probe_engine_prefix": true
+  }
+ ]
+}

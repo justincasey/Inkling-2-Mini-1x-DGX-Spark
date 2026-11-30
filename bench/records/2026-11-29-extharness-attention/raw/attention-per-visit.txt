@@ -1,0 +1,9 @@
+source: /tmp/moe-f-r1-128.sqlite (engine 9f4fcbea, 1-row windows, 34 windows kept)
+merge_kernel             grid 1x24x1  CTAs  24   48.0/win  median  28.54 us   1392.0 us/win   29.00 us/visit
+attn_kernel              grid 1x8x6  CTAs  48   40.0/win  median  28.54 us   1160.3 us/win   24.17 us/visit
+attn_kernel              grid 1x8x8  CTAs  64    8.0/win  median  60.08 us    492.6 us/win   10.26 us/visit
+bias_kernel              grid 1x4x4  CTAs  16   48.0/win  median   6.11 us    330.6 us/win    6.89 us/visit
+prologue_kernel          grid 1x2x1  CTAs   2   48.0/win  median   6.93 us    312.3 us/win    6.51 us/visit
+ring_write_kernel        grid 1x1x1  CTAs   1   40.0/win  median   2.53 us    102.9 us/win    2.14 us/visit
+split_merge_kernel       grid 1x1x1  CTAs   1    1.0/win  median  82.94 us     83.2 us/win    1.73 us/visit
+attention side: 3873.9 us/win, 80.71 us a visit over 48 visits

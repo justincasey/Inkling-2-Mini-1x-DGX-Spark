@@ -148,10 +148,3 @@ NODE=<node-1> LAB_SRC=<engine worktree> TEST_ENV="REXL3_INKLING2_DIR=<Small pack
 
 Node paths created (all under `/home/spark/inkling-2-mini-1x-dgx-spark/lab/rexl3-inkling2-loop-draft/`, 2.0 GB; remove with `NODE=<node-1> LANE=rexl3-inkling2-loop-draft scripts/ops_dev.sh clean`):
 `src/` (98 MB), `target/` (811 MB), `venv/` (750 MB, the oracle's CPU Python), `oracle/` (0.5 MB), `fix/` (165 MB: the copied target fixture, the oracle planes, the logs), `build.*`. No process left running; no server touched.
-
-
-## Public copy
-
-The float activation planes of `oracle-planes/` (`feats`, `ctxkv`, `hd`, `frnn`, `state`, `latent` of both cases) are computed on the pack's real tensors and are not in
-this public repository; their sha256 are in `oracle-planes/sha256.txt`. The token, anchor and draft-id planes and the `*_meta.json` files are kept.
-`oracle/gen_dspark_fixtures.py` regenerates them from the public pack.

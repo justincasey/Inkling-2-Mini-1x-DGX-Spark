@@ -1,0 +1,8 @@
+test real::real_tensors_global_layer_11_and_local_layer_0_per_op ... ok
+test small::cpu_reference_matches_the_python_oracle ... FAILED
+test mini::cpu_reference_matches_the_python_oracle ... FAILED
+thread 'small::cpu_reference_matches_the_python_oracle' panicked at crates/cuda/tests/inkling2_attn_oracle.rs:289:1:
+<series-worktree>/crates/cuda/../../testdata/inkling2/attn_oracle_local.bin: No such file or directory (os error 2)
+thread 'mini::cpu_reference_matches_the_python_oracle' panicked at crates/cuda/tests/inkling2_attn_oracle.rs:290:1:
+<series-worktree>/crates/cuda/../../testdata/inkling2_loop/attn_oracle_local.bin: No such file or directory (os error 2)
+test result: FAILED. 1 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s

@@ -1,0 +1,48 @@
+{
+ "name": "extharness-c1",
+ "gate": "extharness-c1",
+ "result": "pass",
+ "date": "2026-11-29",
+ "node": "node-1",
+ "engine": {
+  "commit": "9f4fcbea46ee7687f72297bf073210e8491d9640",
+  "pinned_commit": "59d08a9c5e9f9d3ce96ed9d2353c68b70169cc1a",
+  "lab_build": true
+ },
+ "pack": {
+  "repo": "vcruz305/Inkling-2-Mini-SAGE-REXL3-4.23bpw",
+  "revision": "44c78c9d229b43dd45e41506071b9f5f939bed44"
+ },
+ "config": {
+  "PROFILE": "bootstrap",
+  "SLOTS": "4",
+  "MAX_MODEL_LEN": "262144",
+  "SPEC": "dspark",
+  "PREFIX_CACHE": "on",
+  "VISION": "on",
+  "PREFILL_CHUNK": "4096",
+  "DROP_CACHES_EVERY_S": "0"
+ },
+ "metrics": {
+  "all73_geomean_tok_s": 70.89,
+  "all73_median_tok_s": 68.28,
+  "all73_aggregate_tok_s": 68.7,
+  "prose_geomean_tok_s": 59.27,
+  "multilingual_geomean_tok_s": 56.12,
+  "code_geomean_tok_s": 81.92,
+  "agentic_geomean_tok_s": 79.67,
+  "longctx_geomean_tok_s": 78.13,
+  "structured_geomean_tok_s": 75.71,
+  "median_step_ms": 31.96,
+  "median_tokens_per_step": 2.179,
+  "median_ttft_ms": 136.7,
+  "the benchmark author_all73_geomean_tok_s": 73.7,
+  "the benchmark author_prose_geomean_tok_s": 65.8,
+  "the benchmark author_step_ms": 39.85,
+  "the benchmark author_tokens_per_step": 2.937
+ },
+ "commands": [
+  "ssh spark@node-1 'cd /tmp/extharness && python3 -m extharness run --url http://127.0.0.1:8000 --label inkling-rexl3-pin --mode full --effort low --effort-field template --max-tokens 256 --temperature 0 --metrics --out /tmp/extharness-base.json'"
+ ],
+ "notes": "First measurement of this stack on the external extharness harness (the benchmark author 0.3.0, full mode, 73 prompts, effort low via chat_template_kwargs, 256 tokens, T=0). The server was started with DROP_CACHES_EVERY_S=0 because the node's sudoers cannot drop the page cache. Engine is the lab build with the glue and MoE-tile fusions; the pin is 59d08a9c. Host node-1 = node-1."
+}

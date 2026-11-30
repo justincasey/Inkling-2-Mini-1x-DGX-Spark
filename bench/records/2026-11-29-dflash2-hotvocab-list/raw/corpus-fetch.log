@@ -1,0 +1,26 @@
+en offset 100: 100 docs, 755990 tokens
+en offset 200: 200 docs, 1446544 tokens
+en offset 300: 300 docs, 2037351 tokens
+en offset 400: 400 docs, 2578404 tokens
+en: 400 docs, build 1286560 tokens / held 1291844 tokens, 38491 types in build
+de offset 100: 100 docs, 778962 tokens
+de offset 200: 200 docs, 1283426 tokens
+de offset 300: 300 docs, 1791879 tokens
+de offset 400: 400 docs, 2546506 tokens
+de: 400 docs, build 1271623 tokens / held 1274883 tokens, 33720 types in build
+pl offset 100: 99 docs, 270027 tokens
+pl offset 200: 196 docs, 530043 tokens
+pl offset 300: 296 docs, 710005 tokens
+pl offset 400: 396 docs, 1038145 tokens
+pl offset 500: 495 docs, 1279498 tokens
+pl offset 600: 595 docs, 1604804 tokens
+pl offset 700: 693 docs, 1829985 tokens
+pl offset 800: 792 docs, 2040106 tokens
+pl offset 900: 891 docs, 2203904 tokens
+pl offset 1000: 991 docs, 2416174 tokens
+pl: 991 docs, build 1200396 tokens / held 1215778 tokens, 25673 types in build
+zh offset 100: 100 docs, 678071 tokens
+zh offset 200: 200 docs, 1554054 tokens
+zh offset 300: 300 docs, 2260177 tokens
+zh offset 400: 400 docs, 2743326 tokens
+zh: 400 docs, build 1373963 tokens / held 1369363 tokens, 16488 types in build

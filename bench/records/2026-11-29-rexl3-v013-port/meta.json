@@ -1,0 +1,100 @@
+{
+ "name": "rexl3-v013-port",
+ "date": "2026-11-29",
+ "what": "upstream REXL3 v0.1.3 (github.com/REXL3/REXL3 @ e496c51, engine 0c8bc43c) merged into the lab line; built as a lab engine 0bcd26c4 on node-2 through the launcher (cap + memory guard), booted with the claiming config and gated",
+ "merge": {
+  "branch": "upstream-v013",
+  "commit": "0bcd26c454435d11f09cad42ca7447205c59b760",
+  "base": "7c135bfc7e03",
+  "upstream": "e496c51b",
+  "conflicted_files": 6,
+  "conflict_hunks": 13,
+  "resolutions": {
+   "http.rs": "our stop-inside-a-round fix and per-token ids kept (upstream's side was the older whole-batch loop); start() merged to our reply framing + upstream's one_tool_call",
+   "serve.rs": "upstream's refuse_unapplied_intervention + our mini-aware check_options_up_to; our TP rank-follow rule kept",
+   "moe_prefill.cu/.rs": "our fused-groups plan beside upstream's parallel plan; both new combine kernels kept",
+   "draft.rs": "our fp4/fp8/draft_quant imports beside upstream's HostStage; the tap list is &'static [usize] so the 4-tap DFlash2 and upstream's 5-tap config draft share one field",
+   "shapes.rs": "the config-driven DraftGeom (upstream families) fills codebook_rows=vocab and visits_per_layer=1"
+  }
+ },
+ "gates": {
+  "spec": "pass, 9 requests, drafted == serial",
+  "identity": "73/73 replies identical to engine 7c135bfc with the same claiming config, per-prompt content sha256",
+  "build": "launcher build (illuminated by it: 2200 MHz cap, memory guard armed, bin/ install)",
+  "pin": {
+   "command": "bench/tools/bench.py --pin bench/reference.json --phases decode,prefill",
+   "engine": "0bcd26c4",
+   "result": "pass: all 7 pinned replies (decode prose/code/structured/json, prefill 32k/128k/224k) reproduced byte for byte; the reference file was left unchanged",
+   "core": "bench/reference.json pinned on 59d08a9c"
+  },
+  "pin_metrics": {
+   "decode_prose_tok_s": 58.018,
+   "decode_structured_tok_s": 80.772,
+   "prefill_32k_tok_s": 2354.4,
+   "prefill_128k_tok_s": 1788.8,
+   "prefill_224k_tok_s": 1439.9,
+   "decode_tokens_per_round": 2.6563
+  }
+ },
+ "claim": {
+  "v013": {
+   "ALL": 76.33,
+   "prose": 71.08,
+   "by_category": {
+    "prose": 71.08,
+    "code": 82.54,
+    "structured": 78.85,
+    "longctx": 79.49,
+    "multilingual": 59.65,
+    "agentic": 85.81
+   },
+   "median_tok_s": 74.46,
+   "step_ms": 34.59,
+   "tokens_per_step": 2.602,
+   "sentinel": {
+    "n": 4,
+    "identical_text": 4,
+    "drift_pct_identical": 0.485,
+    "drift_pct_all": 0.485
+   }
+  },
+  "ref": {
+   "ALL": 76.05,
+   "prose": 71.13,
+   "by_category": {
+    "prose": 71.13,
+    "code": 82.66,
+    "structured": 79.04,
+    "longctx": 78.75,
+    "multilingual": 59.26,
+    "agentic": 84.45
+   },
+   "median_tok_s": 74.46,
+   "step_ms": 34.44,
+   "tokens_per_step": 2.602,
+   "sentinel": {
+    "n": 4,
+    "identical_text": 4,
+    "drift_pct_identical": 5.956,
+    "drift_pct_all": 5.956
+   }
+  },
+  "valid": 73,
+  "failed": 0
+ },
+ "note": "one boot each arm on node-2, same config, same 73 prompts; the boot-alternated pair is the next step. The pack's REXL3_COMMIT stays 59d08a9c: v0.1.3 remains a lab build until the owner pins it.",
+ "prompt_set": {
+  "version": "external-harness-v1",
+  "sha256": "07dc37be5a53d2681d462412fc5f94c69540e7c20233eee84df8f6b7118b73e2",
+  "n_selected": 73
+ },
+ "quality": {
+  "command": "inkqc 295 items seed 1 at c=4 on the 0bcd26c4 boot with the exact claimed env (SPEC_COPY=off)",
+  "score": 287,
+  "gsm8k": 196,
+  "qeval": 71,
+  "lc": 20,
+  "wall_s": 1140.0,
+  "identity": "295/295 replies identical to the default arm's seed 1 on 7c135bfc (per-item sha)"
+ }
+}

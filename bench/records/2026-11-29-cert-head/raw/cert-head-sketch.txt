@@ -1,0 +1,27 @@
+  b 4: sketch bytes 0.667 of the exact read, survivors 200919 of 201088 (99.92 %), a total of 1.666
+  b 5: sketch bytes 0.833 of the exact read, survivors 93111 of 201088 (46.30 %), a total of 1.296
+  b 6: sketch bytes 1.000 of the exact read, survivors 17620 of 201088 (8.76 %), a total of 1.088
+row 1: ||x|| 120.7, pre-softcap L* 20.268 (col 17112), top-2 19.835, margin 0.433
+row 2: ||x|| 137.8, pre-softcap L* 31.014 (col 68014), top-2 27.837, margin 3.177
+row 3: ||x|| 135.9, pre-softcap L* 29.253 (col 68014), top-2 25.653, margin 3.600
+row 4: ||x|| 94.8, pre-softcap L* 18.540 (col 2087), top-2 18.251, margin 0.290
+row 5: ||x|| 133.3, pre-softcap L* 28.955 (col 68014), top-2 26.447, margin 2.508
+row 6: ||x|| 104.1, pre-softcap L* 22.087 (col 68014), top-2 20.933, margin 1.153
+row 7: ||x|| 125.3, pre-softcap L* 26.571 (col 68014), top-2 25.559, margin 1.012
+row 8: ||x|| 130.0, pre-softcap L* 27.077 (col 68014), top-2 25.694, margin 1.384
+row 9: ||x|| 146.5, pre-softcap L* 31.953 (col 68014), top-2 30.138, margin 1.815
+row 10: ||x|| 163.3, pre-softcap L* 38.822 (col 68014), top-2 35.756, margin 3.067
+row 11: ||x|| 162.1, pre-softcap L* 34.584 (col 68014), top-2 31.532, margin 3.052
+row 12: ||x|| 124.8, pre-softcap L* 26.038 (col 68014), top-2 23.095, margin 2.943
+row 13: ||x|| 135.2, pre-softcap L* 29.188 (col 25536), top-2 26.404, margin 2.784
+row 14: ||x|| 168.0, pre-softcap L* 35.111 (col 68014), top-2 34.560, margin 0.551
+row 15: ||x|| 111.7, pre-softcap L* 22.973 (col 25555), top-2 22.847, margin 0.126
+row 16: ||x|| 111.0, pre-softcap L* 21.641 (col 68014), top-2 20.407, margin 1.234
+row 17: ||x|| 105.0, pre-softcap L* 20.929 (col 5396), top-2 20.575, margin 0.354
+row 18: ||x|| 166.5, pre-softcap L* 32.825 (col 68014), top-2 31.188, margin 1.637
+row 19: ||x|| 153.1, pre-softcap L* 31.535 (col 149879), top-2 31.008, margin 0.527
+margins over 20 rows: min 0.126 median 1.384 max 3.600 (top-1 vs top-2, pre-softcap)
+b 4: mean survivors 99.73 % over the sketched rows -> reads 1.664 x the full head (578.2 MB of 347.5 MB)
+b 5: mean survivors 42.27 % over the sketched rows -> reads 1.256 x the full head (436.5 MB of 347.5 MB)
+b 6: mean survivors 7.11 % over the sketched rows -> reads 1.071 x the full head (372.2 MB of 347.5 MB)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 90.85s

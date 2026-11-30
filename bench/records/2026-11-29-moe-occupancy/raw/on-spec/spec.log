@@ -1,0 +1,10 @@
+short   (16 tokens): equal; drafted 194 accepted 63 rounds 64 acceptance 0.3247 tokens/round 2.0
+medium  (521 tokens): equal; drafted 149 accepted 87 rounds 40 acceptance 0.5839 tokens/round 3.2
+long    (2030 tokens): equal; drafted 171 accepted 81 rounds 46 acceptance 0.4737 tokens/round 2.7826
+xlong   (8334 tokens): equal; drafted 196 accepted 83 rounds 44 acceptance 0.4235 tokens/round 2.9091
+70k     (73154 tokens): equal; drafted 154 accepted 95 rounds 32 acceptance 0.6169 tokens/round 4.0
+concurrent short  : equal
+concurrent medium : equal
+concurrent long   : equal
+concurrent xlong  : equal
+spec: pass; drafted 1455 accepted 702 rounds 441 acceptance 0.4825 tokens/round 2.6122 -> /Users/justin/recipes/Inkling-2-Mini-1x-DGX-Spark/bench/runs/20261129T044348Z-spec/spec.json

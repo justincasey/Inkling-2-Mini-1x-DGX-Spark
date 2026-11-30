@@ -1,0 +1,5 @@
+trained, forced 3      median  67.67  geomean  66.47  tok/step 2.362  step 35.44 ms  n=18 failed=0
+pick arm prose cell    median  68.42  geomean  66.79  tok/step 2.406  step 35.42 ms  n=18 failed=0
+trained, forced 5      median  63.92  geomean  63.37  tok/step 2.550  step 40.31 ms  n=15 failed=3
+trained, forced 7      median  58.99  geomean  58.67  tok/step 2.563  step 44.58 ms  n=18 failed=0
+picks in the prose arm: dflash2=7 dspark=6

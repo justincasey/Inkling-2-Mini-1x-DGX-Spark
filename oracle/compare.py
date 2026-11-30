@@ -28,8 +28,8 @@ import torch
 import st
 
 # A gate of None is reported but not enforced.
-# Small oracle limits, to be re-measured on the Mini fixtures (docs/ORACLE-GAP.md after the first comparison): every
-# number in the two sets below was set against the Small model and is carried over unchanged. Hidden gates are per
+# Small oracle limits, kept: docs/ORACLE-GAP.md measured the Mini fixtures against them and proposes row-level limits; none is edited
+# here. Every number in the two sets below was set against the Small model and is carried over unchanged. Hidden gates are per
 # layer pass.
 GATES_ENGINE = {
     "hidden_cos_min": 0.999,  # every pass, every token: cosine(P_engine, P_oracle)
@@ -41,7 +41,7 @@ GATES_ENGINE = {
     "top1_agree_min": 0.99,  # fraction of valid positions
     "tie_margin": 0.05,  # oracle top-1 minus top-2 logit below this: a disagreement there is excused
 }
-# Small oracle limits, to be re-measured on the Mini fixtures (docs/ORACLE-GAP.md after the first comparison). On the
+# Small oracle limits, kept (docs/ORACLE-GAP.md measured the Mini fixtures against them; none is edited here). On the
 # Small, int8 KV, bf16 P and fp16 expert inputs moved single tokens' hidden states far through routing flips, so the
 # per-token minimum is not gated; the per-pass medians and the logits are.
 GATES_SPEC = {

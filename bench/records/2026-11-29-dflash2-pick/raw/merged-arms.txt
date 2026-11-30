@@ -1,0 +1,7 @@
+pack r1        prose geomean  58.40  median  57.56  tok/step 1.288  step 22.38  n=18 failed=0
+pack r2        prose geomean  58.35  median  57.54  tok/step 1.288  step 22.38  n=18 failed=0
+pick bf16 r1   prose geomean  66.78  median  68.44  tok/step 2.406  step 35.40  n=18 failed=0
+pick bf16 r2   prose geomean  66.78  median  68.29  tok/step 2.406  step 35.35  n=18 failed=0
+pick 8bit r1   prose geomean  70.38  median  72.06  tok/step 2.406  step 33.40  n=18 failed=0
+pick 8bit r2   prose geomean  70.27  median  71.89  tok/step 2.406  step 33.48  n=18 failed=0
+ALL pick+8bit: geomean 75.63 median 73.30 aggregate 73.91 tok/step 2.576 step 34.72

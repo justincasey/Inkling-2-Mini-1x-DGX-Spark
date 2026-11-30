@@ -1,0 +1,15 @@
+21:36:15 bench check against http://node-2:8000 (inkling-2-mini-1x-dgx-spark, window 32768); results in bench/runs/20261129T033615Z-check
+21:36:15 gate capacity: bench_capacity
+PASS capacity
+21:36:15 gate memory: bench_memory
+PASS memory
+METRIC lanes_at_max_context=32
+METRIC kv_tokens=1048576
+METRIC kv_gib=18.28
+METRIC free_after_gib=101.27
+METRIC prefix_gib=24.21
+METRIC mem_min_gib=48.48
+METRIC mem_loading_min_gib=50.6
+METRIC mem_ready_min_gib=48.48
+bench check: pass run=bench/runs/20261129T033615Z-check
+check rc=0

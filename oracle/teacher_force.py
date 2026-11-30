@@ -518,9 +518,9 @@ def main(argv=None) -> int:
 # The correctness gate on identical inputs, against the EMULATING oracle (docs/ORACLE-GAP.md, "Gates"). These are the
 # Small oracle's limits (about 3x above the largest value measured on the Small's four default fixtures, below what one
 # missing emulation cost there: int8 KV in the attention core, fp16 experts in the MoE output), carried over unchanged:
-# Small oracle limits, to be re-measured on the Mini fixtures (docs/ORACLE-GAP.md after the first comparison). `msg` and
-# `attn_in` have no Small counterpart: they are the same AttnRes read + norm family as `mix`, so they reuse its limit
-# until measured.
+# Small oracle limits, kept (docs/ORACLE-GAP.md measured the Mini fixtures against them; none is edited here). `msg` and
+# `attn_in` have no Small counterpart: they are the same AttnRes read + norm family as `mix`, so they reuse its limit (the logged
+# per-pass `msg rel` and `attn_in rel` of `forward-oracle-engine-emulation` reach 1.8e-7 and 9.0e-4; no limit of their own was derived).
 GATES = {
     "core_rel_med_max": 2e-3,  # attention core, kv8 + bf16 P emulated: per-pass row median
     "a_rel_med_max": 6e-3,  # attention sublayer output after attn_sconv

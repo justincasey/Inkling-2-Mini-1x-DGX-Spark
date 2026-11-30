@@ -1,0 +1,18 @@
+Kernel-timeline attribution of the served round. NVTX is NOT available on this node: libnvtx3interop.so.1 exists, libnvToolsExt.so does not,
+so nvtxRangePushA cannot be linked -- the ranges Main asked for cannot be emitted here.
+Source: /tmp/propgraph2.sqlite from the 30 s nsys capture of one 256-token prose reply; the round is walked by consecutive walk_kernel
+instances (one per round, 94 in the capture), each interval being one served round. All figures converted to ms.
+
+  kernels per round (median)        3078
+  round span (median)               34.48 ms
+  kernel-busy time (median)         46.53 ms   (> span: kernels overlap across the two streams)
+  idle gaps (median)                 2.91 ms   (mean 3.65, max 48.3)
+  idle share of the round            8.4 %
+
+Proposal tail (the last 60 kernels before each round's walk_kernel: the fp4 GEMVs, the norms, the 6-bit head, topk, the selector walk):
+  0.15 ms of gaps over 60 launches (busy 2.43 ms).
+Scaled to the proposal's ~170 launches that is ~0.4 ms -- consistent with the 448 us premise and ABOVE the 0.3 ms build threshold.
+
+Decision per the instruction: the graph is warranted. Its prerequisite is the three-phase split of propose_batch_scored (upload / launch /
+readback) shared by four families plus the four gates, which this run's budget does not cover; and the instrument to build first is NVTX itself
+(the node needs libnvToolsExt.so) or a per-launch timestamp ring inside REXL3_ROUND_TRACE, which needs no new library.

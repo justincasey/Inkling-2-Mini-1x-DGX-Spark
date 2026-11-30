@@ -56,7 +56,7 @@ class DSparkConfig:
     rope_theta: float = 1e6
     eps: float = 1e-6
     target_layer_ids: tuple[int, ...] = (5, 23, 41, 48)  # over the target's layer passes; the last is the final norm
-    vocab_size: int = 201024  # padded rows of embed / unembed / markov_w1
+    vocab_size: int = 201024  # padded rows of embed / markov_w1 (the EXL3 unembed is stored padded to 201,088 = 1571 x 128)
     valid_vocab: int = 200058  # logits and argmax run over [0, valid_vocab)
     softcap: float = 30.0
 

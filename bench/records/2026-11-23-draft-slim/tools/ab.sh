@@ -3,8 +3,8 @@
 # base = the integration head; slim = the lane's final commit; slimoff = the same binary with REXL3_INKLING2_LOOP_DRAFT_SLIM=0.
 # The engine's byte-identity gates (tools/mini_gates.sh) run first, on the final commit, before any server.
 BASE=$1; SLIM=$2
-export NODES=node-1 REXL3_SRC=$HOME/projects/rexl3-inkling2-loop-slim NODE=node-1 LAB_SRC=$HOME/projects/rexl3-inkling2-loop-slim
-cd $HOME/projects/inkling2-mini-k-slim
+export NODES=node-1 REXL3_SRC=/Users/justin/projects/rexl3-inkling2-loop-slim NODE=node-1 LAB_SRC=/Users/justin/projects/rexl3-inkling2-loop-slim
+cd /Users/justin/projects/inkling2-mini-k-slim
 T=bench/records/2026-11-23-draft-slim/tools
 scripts/gpu_cap.sh $NODES > /tmp/slim/gpu-cap-gates.txt 2>&1 || { echo "the GPU cap did not apply"; exit 1; }
 mkdir -p /tmp/slim/runs

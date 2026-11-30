@@ -1,0 +1,2 @@
+0 %, 2190 MHz, 3003 MHz
+MemAvailable:   123148928 kB

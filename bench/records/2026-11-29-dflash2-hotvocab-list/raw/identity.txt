@@ -1,0 +1,3 @@
+# bench/records/.../tools/compare_identity.py hot144.json full.json (per-prompt generated-text sha256)
+identical 73/73 (expected 73); only in A 0, only in B 0
+IDENTICAL

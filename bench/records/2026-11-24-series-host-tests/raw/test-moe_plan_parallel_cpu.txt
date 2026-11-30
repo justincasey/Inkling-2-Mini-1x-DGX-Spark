@@ -1,0 +1,8 @@
+test parallel_plan_is_bit_identical_to_legacy_on_hot_routes ... ok
+test parallel_plan_is_deterministic ... ok
+test the_plan_tiles_within_capacity_and_refuses_under_capacity ... ok
+test parallel_plan_is_invariant_to_chunk_boundary_alignment ... ok
+test a_slot_ordering_mutation_is_caught ... ok
+test parallel_plan_is_bit_identical_to_legacy_on_dispersed_routes ... ok
+test the_class_grids_hold_every_class_of_every_route ... ok
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.14s

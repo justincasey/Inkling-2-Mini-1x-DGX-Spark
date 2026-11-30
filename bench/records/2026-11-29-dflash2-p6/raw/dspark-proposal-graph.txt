@@ -1,0 +1,26 @@
+source: /home/spark/inkling-2-mini-1x-dgx-spark/logs/glue-off2.sqlite (the 2026-11-29 glue-fusion record s server trace)
+proposal graphs 41, nodes 131, span us: median 3249.5 min 3123.5 max 3934.1
+sum of kernels per proposal 3729.0 us over 131 launches
+  linear_kernel                    grid  1571    1.0 launches/round  1507.78 us each    1519.6 us/round
+  linear_kernel                    grid    72    6.0 launches/round    54.94 us each     342.6 us/round
+  slim_pick_kernel                 grid    48    7.0 launches/round    35.26 us each     323.2 us/round
+  attn_part_mini_kernel            grid    33    3.0 launches/round    56.22 us each     279.9 us/round
+  markov_in_kernel                 grid     1    7.0 launches/round    28.70 us each     252.8 us/round
+  linear_kernel                    grid    18    6.0 launches/round    47.04 us each     205.9 us/round
+  attn_merge_kernel                grid     8    3.0 launches/round    33.38 us each     145.4 us/round
+  slim_scan_kernel                 grid   197    7.0 launches/round    15.33 us each     135.7 us/round
+  block_prep_kernel                grid     8    3.0 launches/round    34.75 us each     104.6 us/round
+  linear_kernel                    grid     8    6.0 launches/round     9.01 us each      59.2 us/round
+  markov_gate_kernel               grid     1    7.0 launches/round     8.06 us each      57.3 us/round
+  linear_kernel                    grid     6    8.0 launches/round     6.05 us each      55.6 us/round
+  linear_kernel                    grid    24    3.0 launches/round    16.99 us each      52.3 us/round
+  silu_mul_kernel                  grid    36    3.0 launches/round    15.23 us each      46.5 us/round
+  add_norm_kernel                  grid     8    6.0 launches/round     7.26 us each      43.8 us/round
+  rot_in_kernel                    grid     8   22.0 launches/round     1.44 us each      33.4 us/round
+  rot_out_kernel                   grid     8   15.0 launches/round     1.63 us each      26.3 us/round
+  block_input_kernel               grid     8    1.0 launches/round    16.32 us each      15.8 us/round
+  rot_out_kernel                   grid     1    7.0 launches/round     1.44 us each      10.3 us/round
+  rot_in_kernel                    grid     1    7.0 launches/round     1.12 us each       8.5 us/round
+  markov_concat_kernel             grid     7    1.0 launches/round     6.85 us each       6.8 us/round
+  rot_out_kernel                   grid     7    1.0 launches/round     1.95 us each       1.9 us/round
+  rot_in_kernel                    grid     7    1.0 launches/round     1.70 us each       1.7 us/round

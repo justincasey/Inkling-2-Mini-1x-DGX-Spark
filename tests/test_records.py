@@ -7,6 +7,11 @@ What the ladder relies on, each against throwaway git repositories (no node, no 
   - a newer failing record outranks an older passing one;
   - a record counts only when its engine commit is in the engine head and its tree was clean;
   - a metric floor holds, and a lab address anywhere in the record directory (raw outputs included) fails it;
+  - a record needs its README.md, a `node` of node-1..node-4, passes of all its test entries that meet `--min-tests` and no failing entry (many
+    passes do not excuse one), and a boolean is no number for any metric option;
+  - a record deleted and added again keeps its first place: the oldest commit that ADDED its meta.json orders it;
+  - a record the rule cannot place (it does not parse, is not an object, has an unusable gate or no usable date) stops the judgement of every gate and the
+    records index, instead of dropping out and letting an older passing record of its gate count; a meta.json with no gate is no record of any gate;
   - `--same-engine`: a speed record counts only beside a passing exactness record of the very same engine commit.
 
     python3 tests/test_records.py
@@ -18,10 +23,13 @@ from __future__ import annotations
 
 import json
 import os
+import re
+import shutil
 import subprocess
 import sys
 import tempfile
 import traceback
+from pathlib import Path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHECK = os.path.join(ROOT, "scripts", "check_record.py")
@@ -217,6 +225,165 @@ def test_a_metric_floor_and_a_lab_address_anywhere_fail_the_record() -> None:
         rc, out = run(repo, "", "speed", "--min-metric", "tok_s=3000")
         assert rc == 1 and "lab address" in out, out
         assert run(repo, "", "speed", "--show-metric", "missing") [0] == 1
+
+
+def test_a_metric_ceiling_an_equality_and_a_nan_fail_the_record() -> None:
+    with tempfile.TemporaryDirectory() as base:
+        repo = new_repo(base, "recipe")
+        record(repo, "2026-11-23-bad", "g", "2026-11-23T10:00:00Z", metrics={"failures": 1, "identical": 31, "pairs": 32})
+        rc, out = run(repo, "", "g", "--max-metric", "failures=0")
+        assert rc == 1 and "need at most 0" in out, out
+        rc, out = run(repo, "", "g", "--equal-metric", "identical=pairs")
+        assert rc == 1 and "need them equal" in out, out
+        record(repo, "2026-11-23-good", "g", "2026-11-23T11:00:00Z", metrics={"failures": 0, "identical": 32, "pairs": 32})
+        assert run(repo, "", "g", "--max-metric", "failures=0", "--equal-metric", "identical=pairs")[0] == 0
+        assert run(repo, "", "g", "--max-metric", "nope=0")[0] == 1                 # a missing metric fails closed, for both options
+        assert run(repo, "", "g", "--equal-metric", "identical=nope")[0] == 1
+        record(repo, "2026-11-23-nan", "g", "2026-11-23T12:00:00Z", metrics={"failures": float("nan"), "tok_s": float("nan")})
+        assert run(repo, "", "g", "--max-metric", "failures=0")[0] == 1             # NaN passes no ceiling, no floor and no --metric
+        assert run(repo, "", "g", "--min-metric", "tok_s=1")[0] == 1
+        assert run(repo, "", "g", "--metric", "tok_s")[0] == 1
+
+
+def test_a_record_needs_its_readme_a_node_and_no_failing_test_entry() -> None:
+    with tempfile.TemporaryDirectory() as base:
+        repo = new_repo(base, "recipe")
+        one = [{"bin": "a", "filter": "", "passed": 3, "failed": 0}]
+        record(repo, "2026-11-23-three", "g", "2026-11-23T10:00:00Z", tests=one)
+        assert run(repo, "", "g", "--min-tests", "3")[0] == 0
+        rc, out = run(repo, "", "g", "--min-tests", "4")                              # the floor counts the passes of every entry
+        assert rc == 1 and "(need 4)" in out, out
+        two = [{"bin": "a", "filter": "", "passed": 2, "failed": 0}, {"bin": "b", "filter": "", "passed": 2, "failed": 0}]
+        record(repo, "2026-11-23-four", "g", "2026-11-23T11:00:00Z", tests=two)
+        assert run(repo, "", "g", "--min-tests", "4")[0] == 0 and run(repo, "", "g", "--min-tests", "5")[0] == 1
+        mixed = [{"bin": "a", "filter": "", "passed": 40, "failed": 0}, {"bin": "b", "filter": "x", "passed": 0, "failed": 1}]
+        record(repo, "2026-11-23-one-fails", "g", "2026-11-23T12:00:00Z", tests=mixed)
+        rc, out = run(repo, "", "g")                                                    # forty passes do not excuse one failing entry
+        assert rc == 1 and "has 1 failing" in out, out
+        record(repo, "2026-11-23-no-readme", "h", "2026-11-23T13:00:00Z")
+        os.remove(os.path.join(repo, "bench", "records", "2026-11-23-no-readme", "README.md"))
+        rc, out = run(repo, "", "h")
+        assert rc == 1 and "README.md is missing" in out, out
+        record(repo, "2026-11-23-node", "n", "2026-11-23T14:00:00Z")
+        path = os.path.join(repo, "bench", "records", "2026-11-23-node", "meta.json")
+        meta = json.load(open(path))
+        meta["node"] = "node-9"
+        json.dump(meta, open(path, "w"))
+        rc, out = run(repo, "", "n")
+        assert rc == 1 and "is not node-1..node-4" in out, out
+        meta["node"] = "node-4"
+        json.dump(meta, open(path, "w"))
+        assert run(repo, "", "n")[0] == 0
+
+
+def test_a_boolean_is_not_a_number_for_any_metric_option() -> None:
+    with tempfile.TemporaryDirectory() as base:
+        repo = new_repo(base, "recipe")
+        record(repo, "2026-11-23-bool", "g", "2026-11-23T10:00:00Z", metrics={"ok": True, "n": 1})
+        assert run(repo, "", "g", "--min-metric", "n=1")[0] == 0                       # the number 1 is a number ...
+        for option, arg in (("--metric", "ok"), ("--min-metric", "ok=1"), ("--max-metric", "ok=1"), ("--equal-metric", "ok=n")):
+            rc, out = run(repo, "", "g", option, arg)                                   # ... `true` is none, whatever it compares to
+            assert rc == 1, (option, out)
+
+
+def test_a_record_deleted_and_added_again_keeps_its_first_place() -> None:
+    with tempfile.TemporaryDirectory() as base:
+        repo = new_repo(base, "recipe")
+        record(repo, "2026-11-23-old", "speed", "2026-11-23T10:00:00Z", metrics={"tok_s": 100})
+        record(repo, "2026-11-23-new", "speed", "2026-11-23T11:00:00Z", metrics={"tok_s": 200})
+        old = os.path.join(repo, "bench", "records", "2026-11-23-old")
+        copy = os.path.join(base, "old-copy")
+        shutil.copytree(old, copy)
+        git(repo, "rm", "-r", "-q", "bench/records/2026-11-23-old")
+        git(repo, "commit", "-q", "-m", "drop", when="2026-11-23T12:00:00Z")
+        shutil.copytree(copy, old)
+        git(repo, "add", "-A")
+        git(repo, "commit", "-q", "-m", "back", when="2026-11-23T13:00:00Z")
+        # `old` was added at 10:00 and again at 13:00: the first add counts, so `new` (11:00) is still the newest
+        assert run(repo, "", "speed", "--show-metric", "tok_s") == (0, "200")
+
+
+def test_a_gate_is_matched_exactly_and_the_evidence_fields_are_strict() -> None:
+    with tempfile.TemporaryDirectory() as base:
+        engine, c1, _ = engine_repo(base)
+        repo = new_repo(base, "recipe")
+        record(repo, "2026-11-23-spec", "spec", "2026-11-23T10:00:00Z", metrics={"v": 1})
+        record(repo, "2026-11-23-spec-final", "spec-final", "2026-11-23T11:00:00Z", metrics={"v": 2})
+        assert run(repo, "", "spec", "--show-metric", "v") == (0, "1")               # `spec` is not a prefix of the newer `spec-final`
+        assert run(repo, "", "spec-final", "--show-metric", "v") == (0, "2")
+        assert run(repo, "", "spec-fin", "--show-metric", "v")[0] == 1               # and a fragment of a gate name is no gate
+        record(repo, "2026-11-23-no-dirty", "e", "2026-11-23T12:00:00Z", commit=c1)
+        path = os.path.join(repo, "bench", "records", "2026-11-23-no-dirty", "meta.json")
+        meta = json.load(open(path))
+        del meta["engine"]["dirty"]
+        json.dump(meta, open(path, "w"))
+        rc, out = run(repo, engine, "e", "--need-engine")                               # an engine block without `dirty` is not a clean tree
+        assert rc == 1 and "engine.dirty is not false" in out, out
+        record(repo, "2026-11-23-bad-entry", "t", "2026-11-23T13:00:00Z", tests=[{"bin": "a", "filter": "", "passed": "many", "failed": 0}])
+        rc, out = run(repo, "", "t")                                                    # a test entry without integer counts fails, it is not skipped
+        assert rc == 1 and "lacks integer passed and failed" in out, out
+
+
+def test_a_record_the_rule_cannot_place_stops_the_judgement_instead_of_dropping_out() -> None:
+    with tempfile.TemporaryDirectory() as base:
+        repo = new_repo(base, "recipe")
+        record(repo, "2026-11-23-old", "g", "2026-11-23T10:00:00Z", metrics={"v": 1})
+        record(repo, "2026-11-23-new", "g", "2026-11-23T11:00:00Z", metrics={"v": 2})
+        record(repo, "2026-11-23-other", "h", "2026-11-23T12:00:00Z", metrics={"v": 3})
+        path = os.path.join(repo, "bench", "records", "2026-11-23-new", "meta.json")
+        good = open(path).read()
+        meta = json.loads(good)
+        index = os.path.join(ROOT, "scripts", "records_index.py")
+        damaged = {
+            "truncated": good[: len(good) // 2],
+            "a list, not an object": "[]",
+            "an empty gate": json.dumps(dict(meta, gate="")),
+            "a null gate": json.dumps(dict(meta, gate=None)),
+            "no date": json.dumps({k: v for k, v in meta.items() if k != "date"}),
+            "an empty date": json.dumps(dict(meta, date="")),
+            "a date that sorts before every real one": json.dumps(dict(meta, date="0")),
+            "a date with an offset": json.dumps(dict(meta, date="2026-11-23T11:00:00+01:00")),
+        }
+        for label, text in damaged.items():
+            open(path, "w").write(text)
+            for gate in ("g", "h"):                                                      # no gate is judged while a record is unreadable
+                rc, out = run(repo, "", gate)
+                assert rc == 1 and out.startswith("record: FAIL") and "2026-11-23-new/meta.json" in out, (label, gate, rc, out)
+            rc, out = run(repo, "", "g", "--show-metric", "v")                           # and the older record's value is not offered instead
+            assert rc == 1 and "2026-11-23-new/meta.json" in out and out != "1", (label, rc, out)
+            r = subprocess.run([sys.executable, index, "--root", repo], capture_output=True, text=True)
+            assert r.returncode == 1 and "2026-11-23-new/meta.json" in r.stderr and not r.stdout, (label, r.returncode, r.stdout, r.stderr)   # nor a table of the others
+        open(path, "w").write(good)
+        assert run(repo, "", "g", "--show-metric", "v") == (0, "2")
+        assert subprocess.run([sys.executable, index, "--root", repo], capture_output=True, text=True).returncode == 0
+
+
+def test_a_meta_json_with_no_gate_is_no_record_of_any_gate() -> None:
+    with tempfile.TemporaryDirectory() as base:
+        repo = new_repo(base, "recipe")
+        record(repo, "2026-11-23-one", "g", "2026-11-23T10:00:00Z", metrics={"v": 1})
+        probe = os.path.join(repo, "bench", "records", "2026-11-23-probe")
+        os.makedirs(probe)
+        json.dump({"name": "probe", "nodes": {"node-1": {}}}, open(os.path.join(probe, "meta.json"), "w"))   # like the node probe: no gate, no date
+        assert run(repo, "", "g", "--show-metric", "v") == (0, "1")
+        assert run(repo, "", "g")[0] == 0
+        rc, out = run(repo, "", "probe")                                                   # its `name` is not a gate
+        assert rc == 1 and "no record with gate 'probe'" in out, out
+
+
+def test_every_real_record_is_placed_and_only_the_documented_ones_name_no_gate() -> None:
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import check_record
+    root = Path(ROOT)
+    placed = {meta.parent.name for _, meta in check_record.load(root)}                 # RecordsError: one of the real records cannot be placed
+    every = {p.parent.name for p in (root / "bench" / "records").glob("*/meta.json")}
+    readme = (root / "bench" / "records" / "README.md").read_text(encoding="utf-8")
+    bullet = next((line for line in readme.splitlines() if line.startswith("- **A record without a gate**")), None)
+    assert bullet, "bench/records/README.md no longer has the bullet `- **A record without a gate**`"
+    documented = set(re.findall(r"`(20\d\d-\d\d-\d\d-[a-z0-9-]+)`", bullet))
+    assert every - placed == documented, (
+        f"records that name no gate: {sorted(every - placed)}; the README documents {sorted(documented)}. A record that loses its `gate` key stops counting "
+        "for its gate, and an older record of the gate counts instead")
 
 
 def test_same_engine_pairs_a_speed_record_with_its_exactness_record() -> None:

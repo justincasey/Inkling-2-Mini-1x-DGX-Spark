@@ -1,0 +1,7 @@
+warm: done (discarded)
+decode prose: 512 tokens, ttft 0.1307 s, 50.887 tok/s, spec {'drafted': 138, 'accepted': 25, 'rounds': 486, 'acceptance': 0.1812, 'tokens_per_round': 1.0535}
+decode code: 512 tokens, ttft 0.1841 s, 128.278 tok/s, spec {'drafted': 553, 'accepted': 412, 'rounds': 99, 'acceptance': 0.745, 'tokens_per_round': 5.1717}
+decode structured: 512 tokens, ttft 0.1695 s, 88.266 tok/s, spec {'drafted': 660, 'accepted': 351, 'rounds': 160, 'acceptance': 0.5318, 'tokens_per_round': 3.2}
+decode json: 512 tokens, ttft 0.2021 s, 100.398 tok/s, spec {'drafted': 678, 'accepted': 389, 'rounds': 122, 'acceptance': 0.5737, 'tokens_per_round': 4.1967}
+conc c=4: 2048 tokens in 18.16 s = 112.78 tok/s (span number)
+conc c=8: 4096 tokens in 30.03 s = 136.39 tok/s (8 requests on 4 slots: two waves, not an 8-stream batch)

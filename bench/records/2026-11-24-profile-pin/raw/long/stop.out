@@ -1,0 +1,4 @@
+stopped: SIGTERM (pid 2576053)
+gpu: nothing of ours
+19:51:43 stop: the server and its guard are gone
+stop rc=0

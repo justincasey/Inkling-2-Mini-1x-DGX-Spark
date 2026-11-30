@@ -1,0 +1,4 @@
+chunk=4096 PF_TOTAL rep=0 tokens=135168 chunk=4096 s=75.326 tok_s=1794.4
+chunk=4096 PF_DIGEST=9cab713e14f17f1208628d1b84d374c54b2b362faa6b0a607a6a93dd8aae0eb9
+chunk=8192 PF_TOTAL rep=0 tokens=135168 chunk=8192 s=73.797 tok_s=1831.6
+chunk=8192 PF_DIGEST=9cab713e14f17f1208628d1b84d374c54b2b362faa6b0a607a6a93dd8aae0eb9

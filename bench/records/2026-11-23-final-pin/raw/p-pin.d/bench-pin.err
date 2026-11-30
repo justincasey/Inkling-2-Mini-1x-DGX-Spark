@@ -8,4 +8,4 @@ conc c=8: 4096 tokens in 29.95 s = 136.76 tok/s (8 requests on 4 slots: two wave
 prefill 32k: 32768 tokens in 13.755 s = 2382 tok/s; then 128 tokens at 89.487 tok/s
 prefill 128k: 131072 tokens in 72.8323 s = 1800 tok/s; then 128 tokens at 68.227 tok/s
 prefill 224k: 229376 tokens in 158.7361 s = 1445 tok/s; then 128 tokens at 63.289 tok/s
-~/projects/inkling2-mini-k-real/bench/reference.json: 7 replies pinned, added ['decode/code', 'decode/json', 'decode/prose', 'decode/structured', 'prefill/128k', 'prefill/224k', 'prefill/32k']; 0 already pinned ones reproduced
+/Users/justin/projects/inkling2-mini-k-real/bench/reference.json: 7 replies pinned, added ['decode/code', 'decode/json', 'decode/prose', 'decode/structured', 'prefill/128k', 'prefill/224k', 'prefill/32k']; 0 already pinned ones reproduced

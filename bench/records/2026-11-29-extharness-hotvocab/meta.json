@@ -1,0 +1,82 @@
+{
+ "name": "extharness-hotvocab",
+ "date": "2026-11-29",
+ "gate": "extharness-hotvocab",
+ "result": "fail",
+ "node": "node-1",
+ "recipe": {
+  "commit": "748bbc4d6399db2d515de5eab2ab4888ddf1aca5",
+  "dirty_files": [
+   "tests/test_recipe.sh",
+   "bench/records/2026-11-29-qkv-baseline/",
+   "bench/tools/conc_fill.py",
+   "config/profiles/wide16.env",
+   "config/profiles/wide32.env",
+   "config/profiles/wide8.env",
+   "docs/RECON-2026-11-28.md"
+  ]
+ },
+ "pack": {
+  "repo": "vcruz305/Inkling-2-Mini-SAGE-REXL3-4.23bpw",
+  "revision": "44c78c9d229b43dd45e41506071b9f5f939bed44",
+  "dir": "/home/spark/models/Inkling-2-Mini-SAGE-REXL3-4.23bpw"
+ },
+ "engine": {
+  "commit": "9f4fcbea46ee7687f72297bf073210e8491d9640",
+  "sha256": "259bce8c16362b15f2bddabb9171731c746c8283b6501836d3f0d56f12fe9cdb",
+  "pinned_commit": "59d08a9c5e9f9d3ce96ed9d2353c68b70169cc1a",
+  "lab_build": true,
+  "dirty": false,
+  "upstream_base": "02ef8cba920e1a86b911c6e20c248c43724ddd66"
+ },
+ "gate_fail_reason": "not implemented: the hot list needs a corpus pass counting the drafter s own picks, which no path does today. The prize is sized from the measured fold read (103.0 MB, 1,507.78 us a proposal, linear in the list width): 64K = -1.03 ms of step, 128K = -0.55; with item 3 that is ~1.4 ms of the 2.41 needed for 76.8",
+ "baseline": {
+  "harness": "/tmp/extharness (Main run)",
+  "all_geomean": 70.89,
+  "median": 68.28,
+  "step_ms": 31.96,
+  "tokens_per_step": 2.179,
+  "ttft_ms": 137,
+  "categories": {
+   "agentic": 79.7,
+   "code": 81.9,
+   "longctx": 78.1,
+   "multilingual": 56.1,
+   "prose": 59.3,
+   "structured": 75.7
+  },
+  "reference": {
+   "the benchmark author_all": 73.7,
+   "the benchmark author_step_ms": 39.85,
+   "the benchmark author_tokens_per_step": 2.94,
+   "frankengine_exact": 76.8
+  }
+ },
+ "tests": [
+  {
+   "bin": "none (no engine change)",
+   "filter": "the tree is byte-identical to the baseline run",
+   "passed": 0,
+   "failed": 0
+  }
+ ],
+ "metrics": {
+  "all_geomean": 70.89,
+  "step_ms": 31.96,
+  "proposal_us": 3249.5,
+  "fold_read_us": 1507.78,
+  "fold_bytes": 103000000.0,
+  "fold_gb_s": 68.3,
+  "saving_32k_ms": 1.269,
+  "saving_64k_ms": 1.03,
+  "saving_96k_ms": 0.791,
+  "saving_128k_ms": 0.552,
+  "needed_ms": 2.41
+ },
+ "results": [
+  {
+   "what": "the fold read and the restricted-read table",
+   "file": "raw/fold-read.txt"
+  }
+ ]
+}

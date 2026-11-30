@@ -1,5 +1,5 @@
 """Cached vs full recompute, bitwise, tiny looped config at growing hidden size (dense experts)."""
-import sys; sys.path[:0]=[__import__('os').path.expanduser('~/projects/inkling2-mini-oracle/oracle'),__import__('os').path.expanduser('~/projects/inkling2-mini-oracle/oracle/tests')]
+import sys; sys.path[:0]=['/Users/justin/projects/inkling2-mini-oracle/oracle','/Users/justin/projects/inkling2-mini-oracle/oracle/tests']
 import numpy as np, torch, json
 from inkling2_ref import *
 from synthetic import tiny_config, random_weights

@@ -1,0 +1,4 @@
+# REXL3_ROUND_TRACE=1, dflash2 at fixed depth 3, one 3,687-token prompt, 96 generated tokens, the last two rounds
+round gap_us=10 streams=1 rows=4 plan0=0 c_fed=52 c_committed=63 proposed=6943 planned=6943 w_prepared=6953 w_launched=6956 w_synced=37481 verified=37495 accepted=37495 end=37495
+round gap_us=9  streams=1 rows=4 plan0=0 c_fed=53 c_committed=63 proposed=6893 planned=6894 w_prepared=6903 w_launched=6906 w_synced=36432 verified=36446 accepted=36449 end=36449
+# a 4-row round (anchor + 3 drafts): the commit/absorb 69 us, the proposal 6.9-6.9 ms, the verify window 30.5-30.7 ms, the round 36.4-37.5 ms

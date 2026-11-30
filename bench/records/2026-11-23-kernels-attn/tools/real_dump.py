@@ -32,8 +32,8 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DEFAULT_ORACLE = os.path.expanduser("~/recipes/Inkling-2-Mini-1x-DGX-Spark/oracle")
-DEFAULT_CACHE = os.path.expanduser("~/.cache/inkling2-mini-attn-real")
+DEFAULT_ORACLE = "/Users/justin/recipes/Inkling-2-Mini-1x-DGX-Spark/oracle"
+DEFAULT_CACHE = "/Users/justin/.cache/inkling2-mini-attn-real"
 DEFAULT_OUT = os.path.join(os.path.dirname(HERE), "real", "attn_real.bin")
 
 REPO = "vcruz305/Inkling-2-Mini-SAGE-REXL3-4.23bpw"

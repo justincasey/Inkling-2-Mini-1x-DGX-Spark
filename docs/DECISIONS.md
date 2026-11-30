@@ -48,21 +48,21 @@ One bullet per decision: what, why, evidence, risk. "User" marks a decision the 
 
 ## Memory
 - Weights 14.000 GiB; int8 KV 16,512 B a token (+2,064 for the drafter's global layer); 4 slots x 262,144 is 18.14 GiB
-  (`docs/FIT.md`). All unmeasured.
+  (`docs/FIT.md`). Measured since: the capacity line of `bootstrap` with the drafter reads `kv_gib=18.16` (4,100 pages of 256 tokens) and `spare_gib=69.41` (`bench/records/2026-11-23-final-capacity/`), and `docs/FIT.md` sets the plan against `MemAvailable` at ready.
 - Guard floors: carry the Small recipe's (2 GiB while loading, 1 GiB once ready, kill after 3 breaches) until a boot
   record says otherwise.
 
 ## Targets
 - Proposals in `docs/ROOFLINE.md`, derived by rule from the census arithmetic and the siblings' measured efficiency. The
-  owner has not set any number.
+  owner then set three stretch targets, all byte-exact: cold prefill over 3,000 tok/s at 32K, mean decode over 100 tok/s, c=4 aggregate over 200 tok/s. None was met (README, `PLAN.md`).
 
 ## Operations
-- **Owning stack:** the Inkling-2-Small TP4 ring holds all four Sparks today (`inkling2.sh`, `~/recipes/Inkling-2-Small-EXL3-4bpw-4x-DGX-Spark`).
-  Not touched. Any node used here needs that group stopped first, and stopping one rank ends it.
+- **Owning stack:** the Inkling-2-Small TP4 ring held all four Sparks (`inkling2.sh`, `~/recipes/Inkling-2-Small-EXL3-4bpw-4x-DGX-Spark`) until 2026-11-22 22:45 CST, when it was stopped on all four nodes at the owner's instruction; it is not restored (`./inkling2mini.sh restore-other`, `docs/CLEANUP.md`).
+  Any node used here needs that group stopped first, and stopping one rank ends it.
 - **Staging:** one copy, 14.0 GiB, to the chosen node (`./<controller> fetch` + `verify` against `intake/manifest.tsv`).
 
 ## Benchmarking
-- Gate set and records follow the Small recipe (`EVAL-MATRIX.md`); no baseline exists yet.
+- Gate set and records follow the Small recipe (`EVAL-MATRIX.md`); the baselines and the final run are records (`bench/records/`, the README's Results table).
 
 ## The drafted round's budget (RoundOverhead, `bench/records/*-round-overhead`)
 
@@ -71,7 +71,25 @@ One bullet per decision: what, why, evidence, risk. "User" marks a decision the 
   101.4 -> 109.0, structured 73.4 -> 79.0, code 122.6 -> 118.9, json 88.2 -> 88.2. The one-stream window is the straight line through the three kinds' served windows (3.15 ms a row); code's own windows are cheaper (39.8 ms at 8 rows) and json's dearer (43.6), so code
   and json lose 2 to 3 % to a trimmed last draft. A steeper line (3.4 ms a row) made it worse (code 117), a flatter one was not tried.
 - **Idle relax 0.99** (`Engine::with_idle_relax`, `REXL3_INKLING2_LOOP_SPEC_RELAX`, Mini only): the curve of a stream the plan stopped drafting fades by 0.99 a round (retry after about 70 rounds) instead of 0.9 (about 10): a retry costs
-  31 ms (a full-depth proposal and window) against 19 for a serial round. Prose 47.6 -> 50.9 tok/s. Other families keep the curve's own decay.
+  31 ms (a full-depth proposal and window) against 19 for a serial round. Prose 47.6 -> 51.1 tok/s (two runs: 51.25 and 50.95). Other families keep the curve's own decay.
 - **Learnt class priors stay on** (`REXL3_INKLING2_LOOP_SPEC_LEARN`): frozen priors measured worse on prose at two builds (47.1 against 47.6; 48.8 against 51.1) and no better elsewhere. The speed of a kind still depends on the traffic before it
   (the first `bench decode` run after a boot reads 1 to 2 below the next two): code after prose on a fresh server runs at 0.8 of its fresh tokens a round (specmix: 4.60 against 5.7).
 - **Chained rounds are the default** (`REXL3_INKLING2_LOOP_CHAIN=0` turns them off): same bytes (`round-exact`), 0.4 to 0.7 ms a round, 3 to 5 % at four streams together with the prices.
+
+## The trained DFlash2 draft (`SPEC=dflash2`, `bench/records/2026-11-29-dflash2-*`)
+
+- **A user option, not the default** (`SPEC=dflash2 DRAFT_QUANT=bf16 DRAFT_DIR=...`): the trained sidecar `incoai/Inkling-2-Mini-DFlash2`
+  @ `4f9088ea` (990 MB, 81 bf16 tensors, 5 layers, block 8, mask 200,056) over the pack's own four taps (visits 5, 23, 41, the final norm's
+  output). It drafts with the target's own embedding module (`rmsnorm(embed_row, embed_norm)`): the raw table measured 0.03 acceptance at
+  position 1 against 0.65 normalised (`2026-11-29-dflash2-pa`), so the normalisation is part of the geometry, not a nicety. `DRAFT_QUANT`
+  is the draft's form on the device (`bf16` as published, `8` E4M3 with a 32x32 E8M0 tile, `4` E2M1 with a row-and-32 scale, both
+  quantised at load), refused by name with any other `SPEC`.
+- **The depth comes from the budget, never a constant**: the plan is priced with the measured round (`2026-11-29-dflash2-pa`: a proposal of
+  5,958 us and verify windows of 18.4 / 22.3 / 25.2 / 28.9 / 31.6 / 34.1 / 38.5 ms for 1 to 8 rows, one stream), and the optimum there is
+  depth 3 (79.7 tok/s against the running drafter's 68.2 at its 31.96 ms/2.18-token step). A fixed depth is a lab control
+  (`REXL3_INKLING2_LOOP_SPEC_POLICY=fixed REXL3_INKLING2_LOOP_SPEC_TOKENS=3`), not a shipping setting.
+- **It runs without the prefix cache, by name**: its context rings are not in a snapshot yet, so a restore would draft on a ring the
+  sequence no longer has. `SPEC=dflash2` with any cache is refused at boot and in print-serve (nothing printed, exit non-zero) instead of
+  served with a silently stale context; putting the rings in the snapshot is the follow-up.
+- **The pack's own drafter is untouched**: `SPEC=dspark`'s path, its memory pricing and its cost table are unchanged, and the two drafters
+  share one tap buffer and one commit/absorb path (`feed_drafter`), so a drafted round still changes no byte of a reply.

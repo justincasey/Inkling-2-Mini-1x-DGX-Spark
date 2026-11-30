@@ -1,0 +1,96 @@
+{
+ "name": "dflash2-fp4-kernel",
+ "date": "2026-11-29T03:45:00Z",
+ "gate": "dflash2-fp4-kernel",
+ "result": "pass",
+ "node": "node-2",
+ "recipe": {
+  "commit": "54a21ca3f1f05c1e3772f7d9033c732d279af4ed"
+ },
+ "pack": {
+  "repo": "vcruz305/Inkling-2-Mini-SAGE-REXL3-4.23bpw",
+  "revision": "44c78c9d229b43dd45e41506071b9f5f939bed44"
+ },
+ "engine": {
+  "commit": "093224e7d0dd2cf6f6b8b1e4d4e6bd0b4a0d21be",
+  "binary_sha256": null,
+  "pinned_commit": "59d08a9c5e9f9d3ce96ed9d2353c68b70169cc1a",
+  "lab_build": true,
+  "branch": "dq8",
+  "base": "5be42fb5",
+  "version": "0.1.1",
+  "cuda_arch": "sm_121"
+ },
+ "draft": {
+  "repo": "incoai/Inkling-2-Mini-DFlash2",
+  "revision": "4f9088ea66c21f2b99ed657d1941c306b03e84d2",
+  "dir": "/home/spark/models/Inkling-2-Mini-DFlash2",
+  "checkpoint_mb": 990.0
+ },
+ "metrics": {
+  "fp4_gbps_before": 11.2,
+  "fp4_gbps_after": 123.6,
+  "fp4_gbps_best_variant": 127.3,
+  "proposal_us_before": 34510,
+  "proposal_us_after": 4430,
+  "proposal_us_8bit": 4347,
+  "proposal_us_bf16": 5977,
+  "linear_cos_4bit": 0.992964,
+  "linear_cos_4bit_rows128": 0.992997,
+  "linear_cos_4bit_before": 0.992964,
+  "acceptance_p1_4bit": 0.7096,
+  "acceptance_p1_4bit_before": 0.7076,
+  "acceptance_p1_bf16": 0.731,
+  "round_d5_ms_4bit": 36.03,
+  "round_d6_ms_4bit": 38.53,
+  "round_d7_ms_4bit": 42.93,
+  "depth5_tok_s": 84.0,
+  "depth8_tok_s": 79.9,
+  "mean4_dspark_before": 91.438,
+  "fp4_registers": 106,
+  "fp4_barriers_a_call": 1,
+  "fp4_grid_blocks": "n/8"
+ },
+ "results": [
+  {
+   "what": "the variant search on the draft's six shapes (one boot)",
+   "file": "raw/bench-variants.txt"
+  },
+  {
+   "what": "the SASS of the classic kernel: the LDC table",
+   "file": "raw/fp4-sass.txt"
+  },
+  {
+   "what": "the proposals' kernels at 4 and 8 bits (nsys)",
+   "file": "raw/prof-4.txt, raw/prof-8.txt"
+  },
+  {
+   "what": "the harness with the new kernel: acceptance per position, proposal, depth sweep",
+   "file": "raw/wire-q4-sk.txt"
+  },
+  {
+   "what": "the isolated cosine, twice, and at 128 rows",
+   "file": "raw/quantcheck-4.txt"
+  }
+ ],
+ "tests": [
+  {
+   "bin": "cargo test --release -p gb-model --test inkling2_loop_dflash2",
+   "filter": "draft_quantised_linear_matches_bf16 DFLASH2_QUANTKERNEL=4, DFLASH2_ROWS 8 twice and 128",
+   "passed": 3,
+   "failed": 0
+  },
+  {
+   "bin": "a host f64 reference against fp4_gemm_sk_kernel (m 8, n 64, k 256)",
+   "filter": "every output element",
+   "passed": 1,
+   "failed": 0
+  },
+  {
+   "bin": "cargo test --release -p gb-model --test inkling2_loop_dflash2",
+   "filter": "dflash2_mini_acceptance DFLASH2_QUANT=4",
+   "passed": 1,
+   "failed": 0
+  }
+ ]
+}

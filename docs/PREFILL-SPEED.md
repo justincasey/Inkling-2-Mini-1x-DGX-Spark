@@ -49,7 +49,7 @@ kernels are the same; the KV-read cost of the context is the loss, not the prefi
 | # | Change (commit) | 8K | 32K | 128K | 224K |
 |---|---|---:|---:|---:|---:|
 | 0 | the merged head `7da8c61` | 2,436.7 | 2,254.8 | 1,725.5 | 1,394.9 |
-| 1 | `1a36951`: the mul1 4-bit MoE gate/up and down GEMMs run the 3-4-tile list as blocks of two tiles, two to a group (grid z): half the accumulators (128 registers), two blocks an SM, 16 warps for 8. One layer of 4,096 rows 16.46 -> 15.43 ms (layer 0), 17.07 -> 16.41 (12), 17.19 -> 16.10 (22), 17.23 -> 17.46 (17: 68 of its 128 experts are 5-bit and keep their kernels); gate/up kernels 8-9% faster, down 10%; the 16K prefill test 2,387 -> 2,441 tok/s | 2,493.3 | 2,304.4 | 1,754.9 | 1,415.2 |
+| 1 | `1a36951`: the mul1 4-bit MoE gate/up and down GEMMs run the 3-4-tile list as blocks of two tiles, two to a group (grid z): half the accumulators (128 registers), two blocks an SM, 16 warps for 8. One layer of 4,096 rows 16.46 -> 15.43 ms (layer 0), 17.07 -> 16.41 (12), 17.19 -> 16.10 (22), 17.23 -> 17.46 (17: 68 of its 128 experts are 5-bit and keep their kernels; `prefill-baseline/raw/moe-layer-experiments.txt`); in the profile of the 8K chunk gate/up 448.5 -> 409.9 ms (-8.6%), down 213.5 -> 197.7 (-7.4%), span 1,671.7 -> 1,610.0 (-3.7%) (the before profile is chunk 1 of `prefill-baseline/raw/profile-by-kernel-depths-0-8k-32k-128k.txt`; the after profile was not saved); the 16K prefill test 2,387 -> 2,441 tok/s (output not saved) | 2,493.3 | 2,304.4 | 1,754.9 | 1,415.2 |
 
 The commit is `FEAT: Ran the Mini's 4-bit MoE prefill GEMMs as 2-tile blocks for more warps an SM`; the Small's mcg widths and the 5-bit classes keep their kernels (the width test is `K2 == 8 && CB == 2`).
 
@@ -65,11 +65,11 @@ The commit is `FEAT: Ran the Mini's 4-bit MoE prefill GEMMs as 2-tile blocks for
 | `rot_in` and `rot_in_frag` assembled in shared memory and stored as contiguous 4 KB (instead of 32 partial sectors a warp) | 2,444 against 2,441: no change (110.3 against 110.9 ms and 51.4 against 48.6 ms in the profile): these kernels were not store-bound |
 | chunk width | 1,024 rows 2,042, 2,048 rows 2,219, 4,096 rows 2,273 (32K); the engine refuses 8,192; about +1% from 8,192 `[INFERENCE]`, the weights' fixed cost per chunk is about 44 ms |
 
-The non-gains are one direction each, stopped after two measurements (dense tiles, side streams) or after the number was far off (one tile, prefetch).
+The non-gains are one direction each, stopped after two measurements (dense tiles, side streams) or after the number was far off (one tile, prefetch). No output of these lab runs was saved except the chunk-width row (`prefill-baseline/raw/chunk-width-sweep-32k.txt`); the 2,441 they are measured against is the 16K prefill test of row 1, also unsaved.
 
 ## What is left (arithmetic; the causes are `[INFERENCE]` unless a row above measured them)
 
-At depth 0 the chunk is 1,610 ms after the change (`nsys`, 8K prompt). Its three GEMM families take 849 ms against 388 ms at the fp16 peak (461 ms over, 29% of the chunk), the sliding
+At depth 0 the chunk is 1,610 ms after the change (`nsys`, 8K prompt; the profile's output was not saved, see row 1). Its three GEMM families take 849 ms against 388 ms at the fp16 peak (461 ms over, 29% of the chunk), the sliding
 attention 68 ms over its bf16 floor, the five byte-floored glue families (rotation, combine, controllers, bf16 linears, bias tables) about 115 ms over 344 ms of bytes, and about 180 ms
 (mixes, short convs, prologue, dense rotation, commits) have no byte count here. Making the GEMMs occupy an SM better than 8 or 16 warps of sequential decode / mma / reduce phases (a
 software-pipelined, warp-specialised kernel with the same accumulation order), a larger row block for the global attention (its fold state alone is 64 of the 255 registers a thread), and fusing
@@ -81,7 +81,7 @@ accumulation order, bf16 P changes) are Segment B and were not measured; fp8 pre
 The A lane's mul1 4-bit gate/up and down GEMMs, rebuilt as one template (byte-identical to the shipped kernels at fp16, asserted) and instantiated at e4m3 operands (`cvt.rn.satfinite.e4m3x2.f16x2` on the decoded
 codebook values, `m16n8k32` mma, half the A traffic), timed in the same structure on the Mini's shapes (node-4, three runs, L2 flushed): the e4m3 / fp16 time ratio is **0.82-0.85 (gate/up), 0.92-0.93 (down), 0.88
 (dense)**, 25-33% of the measured e4m3 roofline (195.1 TFLOP/s) where the A lane's kernels are at 47-57% of the fp16 one. This is what the removal experiments above predicted (the kernels are not mma-bound).
-Projected onto the stage table (derived): -113 ms of a 1,610 ms chunk from the GEMMs (-193 ms with an optimistic halving of the rotation stages' writes), **+6.8% to +12.2% on the 32K cold prefill**, +19% at the
+Projected onto the stage table (derived): -113 ms of a 1,610 ms chunk (the unsaved profile of row 1) from the GEMMs (-193 ms with an optimistic halving of the rotation stages' writes), **+6.8% to +12.2% on the 32K cold prefill**, +19% at the
 unreachable bound of both GEMM families at their measured rooflines, against the gate's +25%. The numerics side fails independently (`NUMERICS.md`, "B lane"). The lane was not built; the template and the
 bench (`inkling2_fp8_bench`) stay on the branch as the instrument that re-measures the ratio if an A-lane kernel ever becomes mma-bound.
 
@@ -104,7 +104,7 @@ Owner's target: cold prefill over 3,000 tok/s at 32K, byte-exact. **Not reached.
 |---|---|---:|---|
 | 0 | the merged head `1d53344` | 2,327 | |
 | 1 | `76c02f8` chunk cap 8,192 and the dense large-row kernel's strips ordered fastest | 2,327 (chunk 4,096) / 2,364 (8,192) | the dense kernels re-read every row group's A once a strip; at 8,192 rows that no longer fits L2 and they took 1.9x as long a row. 4,096 rows: unchanged |
-| 2 | `8ad2704` the two halves of a 2-tile MoE item side by side in the grid | 2,350 (+1.0%) | the halves were the grid's z axis, so the second halves ran after every first half and read the experts' weights from DRAM again: layer 0 15.43 -> 14.96 ms, 12 16.41 -> 15.82, 22 16.10 -> 15.59 |
+| 2 | `8ad2704` the two halves of a 2-tile MoE item side by side in the grid | 2,350 (+1.0%) | the halves were the grid's z axis, so the second halves ran after every first half and read the experts' weights from DRAM again: layer 0 15.43 -> 14.96 ms (`prefill-baseline/raw/moe-layer-experiments.txt`, `prefill-moe-pipe-bounds`), 12 16.41 -> 15.82 and 22 16.10 -> 15.59 (the before times are in that file; the after times of layers 12 and 22 were not saved) |
 | 3 | `acaf2cb` the 5-bit class split as well | 2,358 (+0.35%) | a layer with 68 5-bit experts 17.23 -> 16.62 ms |
 | 4 | `7e6eab1` `--prefill-chunk` up to 8,192 for the Mini (serve.rs: the cap follows the family) | | the default stays 4,096 (below) |
 
@@ -117,9 +117,9 @@ Owner's target: cold prefill over 3,000 tok/s at 32K, byte-exact. **Not reached.
   the blocks one and two waves later will read, from the blocks themselves, made the layer 6% (distance 96 blocks) and 5.7% (36 blocks) slower; stopped.
 * 2-tile blocks spill a little (128 registers: 40 B of stack in the gate/up kernel, 16 B in the down kernel); pointing the registers at a 3-block cap for the down kernel or dropping the A prefetch of the gate/up kernel did not help (16.07 / 16.17 against 15.43 / 16.41: noise).
 * **Controller gain / forget / blend in one launch** (no fp32 gain and forget arrays; mma chains and the blend's sum tree reproduced, the digest unchanged): the fused kernel takes 1.37 ms against 1.42 ms for the three launches, 16 and 32 rows a block, with or
-  without the `tanhf`: no gain (0.6% of a chunk at best), not kept. **Dense EXL3 with 2-tile groups**: a third time no gain (2,344 against 2,357). L2 prefetch, fused controllers, dense tiles: three directions closed.
+  without the `tanhf`: no gain (0.6% of a chunk at best), not kept. **Dense EXL3 with 2-tile groups**: a third time no gain (2,344 against 2,357). L2 prefetch, fused controllers, dense tiles: three directions closed. (No output was saved of the fused controllers' 1.37 and 1.42 ms, of the third dense 2-tile run's 2,344, or of the 16.07 / 16.17 ms of the register experiments above; 2,357 is the shipping rate of `prefill-dense-pipe`.)
 * **8,192-row chunks** are exact (replies hash, 135,168-token digest, 12 sweep passes) and 1.4-1.8% faster at 8K / 32K / 128K shipping (2,479.3 / 2,334.9 / 1,789.3), but a decoding stream stands still behind a chunk: the longest gap of a stream while a 32K prompt
-  prefills is **1.97 s at 4,096 rows and 3.80 s at 8,192**. The default stays 4,096; `PREFILL_CHUNK=8192` is there for an operator who wants prefill throughput over inter-token latency. The plan's step buffers grow with the chunk (`reserve_gib` 6.42 at 8,192).
+  prefills is **1.97 s at 4,096 rows and 3.80 s at 8,192**. That gap is why the default stayed 4,096 at the time; it no longer is (the engine caps a prefill that is not alone at 4,096 rows, below). The plan's step buffers grow with the chunk (`reserve_gib` 6.42 at 8,192; the boot's capacity line was not saved there — measured again at 6.47, `2026-11-29-prefill-chunk`).
 * **Shipping against `SPEC=none`:** 4.2% at 8K, 1.8% at 32K, 1.0% at 128K on the same engine; the cache's 64-row tail pass at the cut is a whole pass over the experts (about 100 ms, `[INFERENCE]`), which is the 8K figure.
 
 ### What the arithmetic says is left
@@ -134,7 +134,7 @@ and 56 bytes of stack a thread (6 warps an SM; a larger tile needs the fold stat
 
 On the integration head, one real layer of 4,096 rows is 14.96 ms (layer 0) of which the k loops are 8.7 and the rest 6.3 (rotation 1.9, combine 1.5, epilogues and plan 2.9). The loop's compute path alone (every load an L1 hit) is 7.0 ms, 79% of the
 5.5 ms tensor floor; its memory path alone 5.6 ms. So a perfect producer/consumer ring wins at most 1.7 ms (11%); the rotation is worth 1.4 ms free but one pass is 0.8 ms of ALU and a per-strip fusion recomputes it 4.5-9 times on the compute-bound path (3.6-7.2 ms);
-the epilogues are worth at most 1.5 ms. All three at once: -30%; the realistic part 7-10%, under the 15% gate. Not built; the engine is unchanged.
+the epilogues are worth 1.5 ms (13.43 ms with both skipped against 14.96; 1.43 ms at layer 17). All three at once: -31% at most (4.6 of 14.96 ms); the realistic part 7-10%, under the 15% gate. Not built; the engine is unchanged.
 
 ## The dense pipe (engine `fd6ef61`, records `prefill-dense-pipe` and `prefill-dense-pipe-exact`)
 
@@ -153,8 +153,44 @@ the A fragments read a warp at a time through L1 cost as much as they save when 
 element's fp32 sequence is the old one), the A fragments staged by `cp.async` into a four-stage shared-memory ring coupled by mbarriers, the rotation done once for the tensors that share an input (up to three outputs: q, gate, r; k and v on the visits whose inputs are q's). The GEMM goes from
 47% to 61% of the fp16 peak (q 1.239 -> 1.024 ms); a visit's six projections from 5.898 to 5.015 / 4.942 ms (-15.0% / -16.2%: the go/no-go gate of 15% met at the line). The lead's arithmetic assumed the rotation could be recomputed in the GEMM's A producer; per 128-column strip that is 24 times for q and gate
 (0.33 ms of shuffle pipe a GEMM against a 0.63 ms tensor floor), so the rotated copy stays materialised and the effort went into the GEMM. Measured as no gain or a loss and not kept: a producer warp with `cp.async.bulk` copies (ninth warp caps the registers at 96: spills, 1.39 ms), the rotation hosted in the GEMM's tail
-(a visit 5.40 ms against 4.57 for the same GEMMs with no hosted work), the rotations of the visit on a second stream (-4.4% and 0.0% in two runs), a one-stage ring (1.30 ms). The pipe takes the Mini's six 6-bit shapes above 128 rows only, needs 49,280 B of shared memory a block (two blocks an SM) and +30 MiB of
+(a visit 5.40 ms against 4.57 for the same GEMMs with no hosted work), the rotations of the visit on a second stream (-4.4% and 0.0% in two runs; only the second run's output was saved, `prefill-dense-pipe/raw/lab-prototype-bench.txt`), a one-stage ring (1.30 ms). The pipe takes the Mini's six 6-bit shapes above 128 rows only, needs 49,280 B of shared memory a block (two blocks an SM) and +30 MiB of
 workspace at 4,096 rows (`dense_pipe_rotated_inputs` in the memory plan).
 
 What is left (`[INFERENCE]` unless a lab number says so): a visit's GEMMs 3.90 ms against a tensor floor of 2.4 ms (220 GFLOP at 91.9 TFLOP/s; the mma-only skeleton measured 0.68 ms of the q GEMM's 1.02 against its 0.63 ms floor, decode 0.16 more, coupling and the strip tile 0.18), and 0.9 ms of rotation a visit, DRAM-bound. A further 20 ms a chunk is
 the rotation done by the kernel that produces x (the controllers' blend and norm), whose store is already bandwidth-bound; the dense lane alone does not reach the 3,000 tok/s asked.
+
+## The chunk, made adaptive (engine `9f361157`, record `prefill-chunk`)
+
+A prefill slice is one chunk of the model and a chunk is atomic, so an 8,192-row chunk stalled everything else behind it — the reason the
+default was 4,096 although the wider chunk is 1.4-1.8% faster. The engine now caps a prefill's chunk at `PREFILL_STEP_ROWS` (4,096, the
+width the family shipped with) whenever the prefill is not the only thing to do — a sequence is generating, or another prompt waits — and
+uses the configured chunk while it is alone (`crates/engine/src/lib.rs`, `Engine::step`; `inkling2_loop`'s `effective_chunk()` already
+answered `Backend::set_prefill_row_limit`). The recipe's `PREFILL_CHUNK` default is 8,192; the Mini's cap is 8,192 (`serve.rs`).
+
+| Cold prefill, shipping defaults | 4,096 (before) | 8,192 + the cap | change |
+|---|---:|---:|---:|
+| 8K tok/s (TTFT) | 2,580.8 (3.174 s) | 2,620.4 (3.126 s) | +1.53% |
+| 32K tok/s (TTFT) | 2,380.9 (13.763 s) | **2,419.2** (13.545 s) | **+1.61%** |
+| 32K tok/s, second boot | — | 2,421.5 (13.532 s) | +1.70% |
+| 135,168-token prompt | 1,794.4 tok/s | 1,831.6 tok/s | +2.07% |
+| decode after 32K | 96.27 | 96.80 | noise (the cap does not engage) |
+| a stream's longest gap behind a 32K prefill | 1.928 s | 1.940 s | none |
+| a request arriving mid-prefill, first token | 2.265 s | 3.845 s | one chunk in flight (+1.58 s) |
+| `reserve_gib` / `spare_gib` | 4.74 / 68.41 | 6.47 / 67.68 | +1.73 GiB |
+
+Byte-exact: the last row's candidates of the same 135,168-token prompt are identical at both widths
+(`9cab713e14f17f1208628d1b84d374c54b2b362faa6b0a607a6a93dd8aae0eb9`), the fixed prompt set's replies (ids, finish reason,
+prompt_logprobs) are equal boot to boot, and `PASS pin`, `PASS spec`, `PASS exact-record`, `PASS exact-concurrent` on both boots. The
+residual cost is the chunk's atomicity for a request that arrives while a lone prefill's wide chunk is in flight: it waits for that one
+chunk (3.845 s against 2.265 s at 32K depth), and the cap applies from the next slice.
+
+## The MoE prefill blocks, four structural changes, all slower (engine `59d08a9c` + lab edits, record `prefill-moe-blocks`)
+
+The routed-experts GEMMs are 581 ms of a 1,537 ms depth-0 chunk (37.8%) at 42% (gate/up, 394.8 ms) and 43% (down, 186.4 ms) of the fp16
+peak. Four byte-exact rewrites of their inner structure were measured on the 32K screen and every one lost: a warp owning 32 columns and the
+whole of K with the 12 chains reduced in registers instead of through shared memory, 2,234.6 tok/s (-7.4%; four `mma` a k step instead of
+sixteen leaves the chains nothing to overlap); the weight tiles staged in shared memory by `cp.async` (four stages, 4-byte copies, a
+per-warp ring), 2,117.9 (-12.3%); a tile's 16 rows reduced in one pass (half the barriers, `red` doubled), 2,105.6 (-12.8%; the block's
+49,152 -> 65,536 B of shared memory costs the second block an SM); and the A fragments one step ahead in the 5-bit class too, 2,400.4
+(-0.34% of the median of the five). The shipped blocks' own run-to-run spread is 0.4%. This closes the "warp-specialised, pipelined GEMM"
+line for the experts that `prefill-moe-pipe-bounds` bounded at 7-10%.

@@ -1,0 +1,72 @@
+{
+ "name": "dflash2-hotvocab",
+ "date": "2026-11-29T05:00:00Z",
+ "gate": "dflash2-hotvocab",
+ "result": "fail",
+ "node": "node-2",
+ "recipe": {
+  "commit": "54a21ca3f1f05c1e3772f7d9033c732d279af4ed"
+ },
+ "pack": {
+  "repo": "vcruz305/Inkling-2-Mini-SAGE-REXL3-4.23bpw",
+  "revision": "44c78c9d229b43dd45e41506071b9f5f939bed44"
+ },
+ "engine": {
+  "commit": "65e4e6b0863591b761d68eb1dc5401d16cc983b0",
+  "binary_sha256": null,
+  "pinned_commit": "59d08a9c5e9f9d3ce96ed9d2353c68b70169cc1a",
+  "lab_build": true,
+  "branch": "dq8",
+  "base": "093224e7",
+  "version": "0.1.1",
+  "cuda_arch": "sm_121"
+ },
+ "draft": {
+  "repo": "incoai/Inkling-2-Mini-DFlash2",
+  "revision": "4f9088ea66c21f2b99ed657d1941c306b03e84d2",
+  "dir": "/home/spark/models/Inkling-2-Mini-DFlash2",
+  "checkpoint_mb": 990.0
+ },
+ "metrics": {
+  "corpus_build_tokens": 2300,
+  "corpus_held_tokens": 1931,
+  "corpus_distinct_types": 1041,
+  "freeform_out_of_list_en": 0.5038,
+  "freeform_out_of_list_de": 0.5283,
+  "freeform_out_of_list_pl": 0.5723,
+  "freeform_out_of_list_zh": 0.6779,
+  "hot64k_covered_en": 0.807,
+  "hot64k_covered_de": 0.75,
+  "hot64k_covered_pl": 0.721,
+  "hot64k_covered_zh": 0.896,
+  "hot128k_covered_en": 0.933,
+  "hot128k_covered_de": 0.888,
+  "hot128k_covered_pl": 0.876,
+  "hot128k_covered_zh": 0.912,
+  "gate_threshold_out_of_list": 0.05,
+  "gate_met": false
+ },
+ "results": [
+  {
+   "what": "the corpus and its split",
+   "file": "raw/corpus.txt"
+  },
+  {
+   "what": "the four sizes' held-out coverage, 4-block lists, and the free-form saturation",
+   "file": "raw/coverage.txt"
+  },
+  {
+   "what": "the selected ranges a size would wire",
+   "file": "raw/ranges.txt"
+  }
+ ],
+ "tests": [
+  {
+   "bin": "python tools/build_list.py + tools/freeform.py on the held-out halves",
+   "filter": "per-language coverage and out-of-list rate at 32/64/96/128K",
+   "passed": 1,
+   "failed": 0
+  }
+ ],
+ "gate_fail_reason": "the coverage gate cannot be measured on a few-dozen-sentence corpus (2,300 build tokens, 1,041 distinct types, 1,931 held-out: a unigram list saturates at 1,041 and leaves 50-68% of held-out tokens out at every size), and the head's selection API (vocab_strips) accepts at most 4 contiguous ranges, which caps even the best 4-block 64K list at 10-28% out-of-list"
+}

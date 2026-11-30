@@ -1,0 +1,6 @@
+295 prompt texts from 2 files, 2593 distinct prompt sentences
+en: 400 docs, kept 400, dropped 0
+de: 400 docs, kept 400, dropped 0
+pl: 991 docs, kept 991, dropped 0
+zh: 400 docs, kept 400, dropped 0
+kept 2191 documents, dropped 0 (shared a prompt text or sentence)

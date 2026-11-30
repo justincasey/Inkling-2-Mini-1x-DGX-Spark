@@ -1,0 +1,20 @@
+rexl3 event=inkling2_loop_plan slots=4 max_context=262144 kv_pages=4100 kv_tokens=1048576 kv_gib=18.16 lanes_at_max_context=4 weights_gib=13.88 free_after_gib=101.27 floor_gib=8.00 reserve_gib=4.74 state_mib_per_slot=174.4 kv_bytes_per_token=18576 kv_dtype=int8 drafter=dspark prefix_cache=on prefix_entries=16 prefix_pages=1536 prefix_gib=9.47 prefix_reach_tokens=393216 spare_gib=69.41 tower_gib=0.79 vision_reserve_gib=0.28 weights_alloc_padding_gib=0.06 step_buffers_gib=2.73 fixed_overhead_gib=2.80 predicted_ready_available_gib=70.22
+ready gpu_mib=46690 avail_mib=71512
+18:58:59 profile: one cold prompt of the window (262144 tokens)
+19:02:18 profile: 4 concurrent cold prompts of the window
+19:15:23 profile: a decode burst (1, 4 and 8 streams: the CUDA graphs and overlap lanes allocate on first use)
+19:15:23 bench.py warm,decode,conc
+PASS pin
+warm: done (discarded)
+decode prose: 512 tokens, ttft 0.1307 s, 52.047 tok/s, spec {'drafted': 277, 'accepted': 76, 'rounds': 435, 'acceptance': 0.2744, 'tokens_per_round': 1.177}
+decode code: 512 tokens, ttft 0.1886 s, 126.142 tok/s, spec {'drafted': 556, 'accepted': 410, 'rounds': 101, 'acceptance': 0.7374, 'tokens_per_round': 5.0693}
+decode structured: 512 tokens, ttft 0.1712 s, 88.988 tok/s, spec {'drafted': 647, 'accepted': 351, 'rounds': 160, 'acceptance': 0.5425, 'tokens_per_round': 3.2}
+decode json: 512 tokens, ttft 0.2082 s, 96.577 tok/s, spec {'drafted': 687, 'accepted': 380, 'rounds': 131, 'acceptance': 0.5531, 'tokens_per_round': 3.9084}
+conc c=4: 2048 tokens in 18.06 s = 113.42 tok/s (span number)
+conc c=8: 4096 tokens in 30.98 s = 132.23 tok/s (8 requests on 4 slots: two waves, not an 8-stream batch)
+METRIC sampled_gpu_peak_mib=47931
+METRIC sampled_avail_min_mib=69431
+memwatch guard=running window=20261124T005859Z-28606 window_min_mib=69275 window_min_at=2026-11-24T01:16:53Z loading_min_mib=71530 ready_min_mib=69275 min_mib=69275 min_at=2026-11-24T01:16:53Z now_mib=69453 updated=2026-11-24T01:16:57Z
+METRIC mem_min_gib=67.65
+METRIC mem_loading_min_gib=69.85
+METRIC mem_ready_min_gib=67.65

@@ -1,0 +1,73 @@
+{
+ "gate": "wide-slots",
+ "result": "pass",
+ "tests": [
+  {
+   "bin": "inkling2mini.sh",
+   "filter": "wide32: boot at the pin (profile=wide32, SPEC=dspark PREFIX_CACHE=on VISION=on)",
+   "passed": 1,
+   "failed": 0
+  },
+  {
+   "bin": "bench/tools/conc_fill.py",
+   "filter": "--streams 32 --wave --tokens 512: occupancy >= 95 %, queue 0, round width >= 0.9 N, replies equal solo",
+   "passed": 1,
+   "failed": 0
+  },
+  {
+   "bin": "inkling2mini.sh",
+   "filter": "bench check (capacity line against the profile, guard above its floor)",
+   "passed": 1,
+   "failed": 0
+  }
+ ],
+ "metrics": {
+  "wide32_avail_ready_mib": 51818.0,
+  "wide32_boot_s": 16.0,
+  "wide32_fill_exact": 1,
+  "wide32_fill_passes": 2,
+  "wide32_fill_passes_ok": 1,
+  "wide32_fill_requests": 32,
+  "wide32_gpu_ready_mib": 66441.0,
+  "wide32_guard_headroom_mib": 41454.0,
+  "wide32_guard_loading_min_mib": 51819.0,
+  "wide32_guard_min_mib": 49646.0,
+  "wide32_guard_ready_min_mib": 49646.0,
+  "wide32_kv_gib": 18.28,
+  "wide32_kv_tokens": 1048576.0,
+  "wide32_lanes_at_max_context": 32.0,
+  "wide32_pass1_active_min": 32.0,
+  "wide32_pass1_frac_active_full": 1.0,
+  "wide32_pass1_gate_ok": 0,
+  "wide32_pass1_queue_max": 0.0,
+  "wide32_pass1_round_fill_ratio": 0.8962,
+  "wide32_pass1_samples": 47,
+  "wide32_pass1_streams_per_round": 28.679,
+  "wide32_pass2_active_min": 32.0,
+  "wide32_pass2_frac_active_full": 1.0,
+  "wide32_pass2_gate_ok": 1,
+  "wide32_pass2_queue_max": 0.0,
+  "wide32_pass2_round_fill_ratio": 0.9056,
+  "wide32_pass2_samples": 51,
+  "wide32_pass2_streams_per_round": 28.981,
+  "wide32_per_stream_tok_s": 8.986,
+  "wide32_prefix_entries": 128.0,
+  "wide32_prefix_gib": 24.21,
+  "wide32_prefix_reach_tokens": 163840.0,
+  "wide32_slots": 32.0,
+  "wide32_span_s": 56.974,
+  "wide32_span_tok_s": 287.568,
+  "wide32_spare_gib": 62.88,
+  "wide32_state_mib_per_slot": 174.4,
+  "wide32_steady_tok_s": 398.666,
+  "wide32_steady_window_s": 28.817,
+  "wide32_weights_gib": 13.88,
+  "wide32_window": 32768.0
+ },
+ "commands": [
+  "NODES=<node> PROFILE=wide32 ./inkling2mini.sh start   (16 s)",
+  "python3 bench/tools/conc_fill.py --url <api> --model inkling-2-mini-1x-dgx-spark --streams 32 --wave --tokens 512 --out raw/conc-fill-wave-32.json   (then -pass2)",
+  "NODES=<node> PROFILE=wide32 ./inkling2mini.sh bench check; memwatch report; stop"
+ ],
+ "notes": "wide32: 32 lanes x 32768 tokens on the bootstrap KV pool (1048576 tokens, 18.28 GiB int8 + drafter plane), pinned engine 59d08a9c, node-2, GPU capped at 2,200 MHz, fresh boot, the guard armed, two wave passes. A wave of 32 requests filled the engine: active_sequences + prefilling_sequences == 32 in 100% of 51 samples from the first full sample to the steady end, queue_depth 0 throughout, round width 0.9056 N, and every concurrent reply equal to its solo reply. Rate (pass2): 287.568 tok/s over the span, 398.666 steady, 8.986 per stream. pass1 was lawfully refused by the same gate (gate_ok 0, round_fill_ratio 0.8962, active_min 32.0, queue_max 0.0); its rate is not published."
+}

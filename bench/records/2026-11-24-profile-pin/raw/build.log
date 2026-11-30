@@ -1,0 +1,4 @@
+18:55:53 build the pinned engine 59d08a9c5e9f on node-3
+18:55:53 GPU SM clock capped at 2200 MHz on node-3: GPU clocks set to "(gpuClkMin 2200, gpuClkMax 2200)" for GPU 0000000F:01:00.0
+built 59d08a9c5e9f9d3ce96ed9d2353c68b70169cc1a: rexl3-serve sha256 8d337d942639f21c92d60b4f3fcecbba29686f5a16feae931e85125292623551
+18:57:47 build: engine 59d08a9c5e9f installed under /home/spark/inkling-2-mini-1x-dgx-spark/bin

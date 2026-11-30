@@ -1,0 +1,57 @@
+{
+ "name": "dflash2-proposal-graph",
+ "date": "2026-11-29",
+ "gate": "dflash2-proposal-graph",
+ "result": "pass (measurement)",
+ "node": "node-1",
+ "recipe": {
+  "commit": "0f9ac19"
+ },
+ "engine": {
+  "commit": "7c135bfc7e03",
+  "pinned_commit": "59d08a9c5e9f9d3ce96ed9d2353c68b70169cc1a",
+  "lab_build": true
+ },
+ "config": {
+  "SPEC": "auto",
+  "DRAFT_PICK": "auto",
+  "DRAFT_QUANT": "8",
+  "PREFIX_CACHE": "off",
+  "EXTRA_ENV": "REXL3_INKLING2_LOOP_SPEC_COPY=off"
+ },
+ "metrics": {
+  "cuda_launch_ex_calls": 28636,
+  "cuda_launch_ex_avg_ns": 3985,
+  "cuda_launch_calls": 18676,
+  "cuda_launch_avg_ns": 4672,
+  "launches_per_round": 420,
+  "graph_launches": 131,
+  "stream_sync_calls": 690,
+  "proposal_expected_us_lo": 400,
+  "proposal_expected_us_hi": 700,
+  "round_kernels": 3078,
+  "round_span_ms": 34.48,
+  "round_idle_ms_median": 2.91,
+  "round_idle_share_pct": 8.4,
+  "proposal_tail_gaps_ms_per60": 0.15,
+  "proposal_gaps_est_ms": 0.4,
+  "walk_instances": 94,
+  "nvtx_available": false
+ },
+ "results": [
+  {
+   "what": "nsys cuda_api_sum and the proposal kernels over 30 s of a 256-token prose reply",
+   "file": "raw/nsys-proposal.txt"
+  },
+  {
+   "what": "kernel-timeline attribution of the round and the proposal tail (NVTX unavailable: libnvToolsExt is not on the node)",
+   "file": "raw/kernel-timeline-attribution.txt"
+  }
+ ],
+ "notes": [
+  "MEASURED BY KERNEL TIMELINE (NVTX cannot be linked here: libnvtx3interop.so.1 present, libnvToolsExt.so absent): a served round is 3078 kernels, 34.48 ms span, 2.91 ms idle (8.4 %), and the 60 kernels before each round's walk_kernel carry 0.15 ms of gaps -- ~0.4 ms over the proposal's ~170 launches, consistent with the 448 us premise and above the 0.3 ms bar. The graph is warranted; it needs propose_batch_scored split into upload/launch/readback plus the four gates, outside this run's budget. The instrument to build first is a per-launch timestamp ring in ROUND_TRACE (no new library) or libnvToolsExt on the node",
+  "the graph is feasible (pure launch chain, uploads outside, the window already uses graphs) but needs propose_batch_scored split into three phases across a file shared by four families, plus four gates: not attempted inside this budget",
+  "next: NVTX around the proposal first, then capture",
+  "MEASURED BY KERNEL TIMELINE (NVTX cannot be linked: libnvtx3interop.so.1 is present, libnvToolsExt.so is not): a served round is 3078 kernels, 34.48 ms span, 2.91 ms idle (8.4 %), and the 60 kernels before each round's walk_kernel carry 0.15 ms of gaps -- ~0.4 ms over the proposal's ~170 launches, consistent with the 448 us premise and above the 0.3 ms bar. The graph is therefore warranted; it needs propose_batch_scored split into upload/launch/readback (shared by four families) plus the four gates, which this run's budget no longer covers. The instrument to build first is NVTX itself (the node needs libnvToolsExt) or a per-launch timestamp ring in the round trace"
+ ]
+}

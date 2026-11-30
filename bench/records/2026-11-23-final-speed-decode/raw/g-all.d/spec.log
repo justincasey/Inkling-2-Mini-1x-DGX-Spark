@@ -7,4 +7,4 @@ concurrent short  : equal
 concurrent medium : equal
 concurrent long   : equal
 concurrent xlong  : equal
-spec: pass; drafted 1492 accepted 711 rounds 432 acceptance 0.4765 tokens/round 2.6667 -> ~/projects/inkling2-mini-k-real/bench/runs/20261123T221553Z-all/spec.json
+spec: pass; drafted 1492 accepted 711 rounds 432 acceptance 0.4765 tokens/round 2.6667 -> /Users/justin/projects/inkling2-mini-k-real/bench/runs/20261123T221553Z-all/spec.json

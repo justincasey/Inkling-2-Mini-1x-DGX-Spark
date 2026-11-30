@@ -1,0 +1,719 @@
+[
+{
+"name": "candidate_selector.hidden_projection.weight",
+"dtype": "BF16",
+"shape": [
+256,
+2304
+],
+"bytes": 1179648
+},
+{
+"name": "candidate_selector.predecessor_codebook",
+"dtype": "BF16",
+"shape": [
+201024,
+256
+],
+"bytes": 102924288
+},
+{
+"name": "candidate_selector.successor_codebook",
+"dtype": "BF16",
+"shape": [
+201024,
+256
+],
+"bytes": 102924288
+},
+{
+"name": "fc.weight",
+"dtype": "BF16",
+"shape": [
+2304,
+9216
+],
+"bytes": 42467328
+},
+{
+"name": "hidden_norm.weight",
+"dtype": "BF16",
+"shape": [
+2304
+],
+"bytes": 4608
+},
+{
+"name": "layers.0.attention_conv.base_kernel",
+"dtype": "BF16",
+"shape": [
+2,
+2,
+2304
+],
+"bytes": 18432
+},
+{
+"name": "layers.0.attention_conv.kernel_projection.weight",
+"dtype": "BF16",
+"shape": [
+576,
+2304
+],
+"bytes": 2654208
+},
+{
+"name": "layers.0.input_layernorm.weight",
+"dtype": "BF16",
+"shape": [
+2304
+],
+"bytes": 4608
+},
+{
+"name": "layers.0.mlp.down_proj.weight",
+"dtype": "BF16",
+"shape": [
+2304,
+6912
+],
+"bytes": 31850496
+},
+{
+"name": "layers.0.mlp.gate_proj.weight",
+"dtype": "BF16",
+"shape": [
+6912,
+2304
+],
+"bytes": 31850496
+},
+{
+"name": "layers.0.mlp.up_proj.weight",
+"dtype": "BF16",
+"shape": [
+6912,
+2304
+],
+"bytes": 31850496
+},
+{
+"name": "layers.0.mlp_conv.base_kernel",
+"dtype": "BF16",
+"shape": [
+2,
+2,
+2304
+],
+"bytes": 18432
+},
+{
+"name": "layers.0.mlp_conv.kernel_projection.weight",
+"dtype": "BF16",
+"shape": [
+576,
+2304
+],
+"bytes": 2654208
+},
+{
+"name": "layers.0.post_attention_layernorm.weight",
+"dtype": "BF16",
+"shape": [
+2304
+],
+"bytes": 4608
+},
+{
+"name": "layers.0.self_attn.k_norm.weight",
+"dtype": "BF16",
+"shape": [
+128
+],
+"bytes": 256
+},
+{
+"name": "layers.0.self_attn.k_proj.weight",
+"dtype": "BF16",
+"shape": [
+1024,
+2304
+],
+"bytes": 4718592
+},
+{
+"name": "layers.0.self_attn.o_proj.weight",
+"dtype": "BF16",
+"shape": [
+2304,
+4096
+],
+"bytes": 18874368
+},
+{
+"name": "layers.0.self_attn.q_norm.weight",
+"dtype": "BF16",
+"shape": [
+128
+],
+"bytes": 256
+},
+{
+"name": "layers.0.self_attn.q_proj.weight",
+"dtype": "BF16",
+"shape": [
+4096,
+2304
+],
+"bytes": 18874368
+},
+{
+"name": "layers.0.self_attn.v_proj.weight",
+"dtype": "BF16",
+"shape": [
+1024,
+2304
+],
+"bytes": 4718592
+},
+{
+"name": "layers.1.attention_conv.base_kernel",
+"dtype": "BF16",
+"shape": [
+2,
+2,
+2304
+],
+"bytes": 18432
+},
+{
+"name": "layers.1.attention_conv.kernel_projection.weight",
+"dtype": "BF16",
+"shape": [
+576,
+2304
+],
+"bytes": 2654208
+},
+{
+"name": "layers.1.input_layernorm.weight",
+"dtype": "BF16",
+"shape": [
+2304
+],
+"bytes": 4608
+},
+{
+"name": "layers.1.mlp.down_proj.weight",
+"dtype": "BF16",
+"shape": [
+2304,
+6912
+],
+"bytes": 31850496
+},
+{
+"name": "layers.1.mlp.gate_proj.weight",
+"dtype": "BF16",
+"shape": [
+6912,
+2304
+],
+"bytes": 31850496
+},
+{
+"name": "layers.1.mlp.up_proj.weight",
+"dtype": "BF16",
+"shape": [
+6912,
+2304
+],
+"bytes": 31850496
+},
+{
+"name": "layers.1.mlp_conv.base_kernel",
+"dtype": "BF16",
+"shape": [
+2,
+2,
+2304
+],
+"bytes": 18432
+},
+{
+"name": "layers.1.mlp_conv.kernel_projection.weight",
+"dtype": "BF16",
+"shape": [
+576,
+2304
+],
+"bytes": 2654208
+},
+{
+"name": "layers.1.post_attention_layernorm.weight",
+"dtype": "BF16",
+"shape": [
+2304
+],
+"bytes": 4608
+},
+{
+"name": "layers.1.self_attn.k_norm.weight",
+"dtype": "BF16",
+"shape": [
+128
+],
+"bytes": 256
+},
+{
+"name": "layers.1.self_attn.k_proj.weight",
+"dtype": "BF16",
+"shape": [
+1024,
+2304
+],
+"bytes": 4718592
+},
+{
+"name": "layers.1.self_attn.o_proj.weight",
+"dtype": "BF16",
+"shape": [
+2304,
+4096
+],
+"bytes": 18874368
+},
+{
+"name": "layers.1.self_attn.q_norm.weight",
+"dtype": "BF16",
+"shape": [
+128
+],
+"bytes": 256
+},
+{
+"name": "layers.1.self_attn.q_proj.weight",
+"dtype": "BF16",
+"shape": [
+4096,
+2304
+],
+"bytes": 18874368
+},
+{
+"name": "layers.1.self_attn.v_proj.weight",
+"dtype": "BF16",
+"shape": [
+1024,
+2304
+],
+"bytes": 4718592
+},
+{
+"name": "layers.2.attention_conv.base_kernel",
+"dtype": "BF16",
+"shape": [
+2,
+2,
+2304
+],
+"bytes": 18432
+},
+{
+"name": "layers.2.attention_conv.kernel_projection.weight",
+"dtype": "BF16",
+"shape": [
+576,
+2304
+],
+"bytes": 2654208
+},
+{
+"name": "layers.2.input_layernorm.weight",
+"dtype": "BF16",
+"shape": [
+2304
+],
+"bytes": 4608
+},
+{
+"name": "layers.2.mlp.down_proj.weight",
+"dtype": "BF16",
+"shape": [
+2304,
+6912
+],
+"bytes": 31850496
+},
+{
+"name": "layers.2.mlp.gate_proj.weight",
+"dtype": "BF16",
+"shape": [
+6912,
+2304
+],
+"bytes": 31850496
+},
+{
+"name": "layers.2.mlp.up_proj.weight",
+"dtype": "BF16",
+"shape": [
+6912,
+2304
+],
+"bytes": 31850496
+},
+{
+"name": "layers.2.mlp_conv.base_kernel",
+"dtype": "BF16",
+"shape": [
+2,
+2,
+2304
+],
+"bytes": 18432
+},
+{
+"name": "layers.2.mlp_conv.kernel_projection.weight",
+"dtype": "BF16",
+"shape": [
+576,
+2304
+],
+"bytes": 2654208
+},
+{
+"name": "layers.2.post_attention_layernorm.weight",
+"dtype": "BF16",
+"shape": [
+2304
+],
+"bytes": 4608
+},
+{
+"name": "layers.2.self_attn.k_norm.weight",
+"dtype": "BF16",
+"shape": [
+128
+],
+"bytes": 256
+},
+{
+"name": "layers.2.self_attn.k_proj.weight",
+"dtype": "BF16",
+"shape": [
+1024,
+2304
+],
+"bytes": 4718592
+},
+{
+"name": "layers.2.self_attn.o_proj.weight",
+"dtype": "BF16",
+"shape": [
+2304,
+4096
+],
+"bytes": 18874368
+},
+{
+"name": "layers.2.self_attn.q_norm.weight",
+"dtype": "BF16",
+"shape": [
+128
+],
+"bytes": 256
+},
+{
+"name": "layers.2.self_attn.q_proj.weight",
+"dtype": "BF16",
+"shape": [
+4096,
+2304
+],
+"bytes": 18874368
+},
+{
+"name": "layers.2.self_attn.v_proj.weight",
+"dtype": "BF16",
+"shape": [
+1024,
+2304
+],
+"bytes": 4718592
+},
+{
+"name": "layers.3.attention_conv.base_kernel",
+"dtype": "BF16",
+"shape": [
+2,
+2,
+2304
+],
+"bytes": 18432
+},
+{
+"name": "layers.3.attention_conv.kernel_projection.weight",
+"dtype": "BF16",
+"shape": [
+576,
+2304
+],
+"bytes": 2654208
+},
+{
+"name": "layers.3.input_layernorm.weight",
+"dtype": "BF16",
+"shape": [
+2304
+],
+"bytes": 4608
+},
+{
+"name": "layers.3.mlp.down_proj.weight",
+"dtype": "BF16",
+"shape": [
+2304,
+6912
+],
+"bytes": 31850496
+},
+{
+"name": "layers.3.mlp.gate_proj.weight",
+"dtype": "BF16",
+"shape": [
+6912,
+2304
+],
+"bytes": 31850496
+},
+{
+"name": "layers.3.mlp.up_proj.weight",
+"dtype": "BF16",
+"shape": [
+6912,
+2304
+],
+"bytes": 31850496
+},
+{
+"name": "layers.3.mlp_conv.base_kernel",
+"dtype": "BF16",
+"shape": [
+2,
+2,
+2304
+],
+"bytes": 18432
+},
+{
+"name": "layers.3.mlp_conv.kernel_projection.weight",
+"dtype": "BF16",
+"shape": [
+576,
+2304
+],
+"bytes": 2654208
+},
+{
+"name": "layers.3.post_attention_layernorm.weight",
+"dtype": "BF16",
+"shape": [
+2304
+],
+"bytes": 4608
+},
+{
+"name": "layers.3.self_attn.k_norm.weight",
+"dtype": "BF16",
+"shape": [
+128
+],
+"bytes": 256
+},
+{
+"name": "layers.3.self_attn.k_proj.weight",
+"dtype": "BF16",
+"shape": [
+1024,
+2304
+],
+"bytes": 4718592
+},
+{
+"name": "layers.3.self_attn.o_proj.weight",
+"dtype": "BF16",
+"shape": [
+2304,
+4096
+],
+"bytes": 18874368
+},
+{
+"name": "layers.3.self_attn.q_norm.weight",
+"dtype": "BF16",
+"shape": [
+128
+],
+"bytes": 256
+},
+{
+"name": "layers.3.self_attn.q_proj.weight",
+"dtype": "BF16",
+"shape": [
+4096,
+2304
+],
+"bytes": 18874368
+},
+{
+"name": "layers.3.self_attn.v_proj.weight",
+"dtype": "BF16",
+"shape": [
+1024,
+2304
+],
+"bytes": 4718592
+},
+{
+"name": "layers.4.attention_conv.base_kernel",
+"dtype": "BF16",
+"shape": [
+2,
+2,
+2304
+],
+"bytes": 18432
+},
+{
+"name": "layers.4.attention_conv.kernel_projection.weight",
+"dtype": "BF16",
+"shape": [
+576,
+2304
+],
+"bytes": 2654208
+},
+{
+"name": "layers.4.input_layernorm.weight",
+"dtype": "BF16",
+"shape": [
+2304
+],
+"bytes": 4608
+},
+{
+"name": "layers.4.mlp.down_proj.weight",
+"dtype": "BF16",
+"shape": [
+2304,
+6912
+],
+"bytes": 31850496
+},
+{
+"name": "layers.4.mlp.gate_proj.weight",
+"dtype": "BF16",
+"shape": [
+6912,
+2304
+],
+"bytes": 31850496
+},
+{
+"name": "layers.4.mlp.up_proj.weight",
+"dtype": "BF16",
+"shape": [
+6912,
+2304
+],
+"bytes": 31850496
+},
+{
+"name": "layers.4.mlp_conv.base_kernel",
+"dtype": "BF16",
+"shape": [
+2,
+2,
+2304
+],
+"bytes": 18432
+},
+{
+"name": "layers.4.mlp_conv.kernel_projection.weight",
+"dtype": "BF16",
+"shape": [
+576,
+2304
+],
+"bytes": 2654208
+},
+{
+"name": "layers.4.post_attention_layernorm.weight",
+"dtype": "BF16",
+"shape": [
+2304
+],
+"bytes": 4608
+},
+{
+"name": "layers.4.self_attn.k_norm.weight",
+"dtype": "BF16",
+"shape": [
+128
+],
+"bytes": 256
+},
+{
+"name": "layers.4.self_attn.k_proj.weight",
+"dtype": "BF16",
+"shape": [
+1024,
+2304
+],
+"bytes": 4718592
+},
+{
+"name": "layers.4.self_attn.o_proj.weight",
+"dtype": "BF16",
+"shape": [
+2304,
+4096
+],
+"bytes": 18874368
+},
+{
+"name": "layers.4.self_attn.q_norm.weight",
+"dtype": "BF16",
+"shape": [
+128
+],
+"bytes": 256
+},
+{
+"name": "layers.4.self_attn.q_proj.weight",
+"dtype": "BF16",
+"shape": [
+4096,
+2304
+],
+"bytes": 18874368
+},
+{
+"name": "layers.4.self_attn.v_proj.weight",
+"dtype": "BF16",
+"shape": [
+1024,
+2304
+],
+"bytes": 4718592
+},
+{
+"name": "norm.weight",
+"dtype": "BF16",
+"shape": [
+2304
+],
+"bytes": 4608
+}
+]

@@ -1,0 +1,64 @@
+{
+ "name": "dflash2-fp4-mma",
+ "date": "2026-11-29T05:30:00Z",
+ "gate": "dflash2-fp4-mma",
+ "result": "fail",
+ "node": "node-2",
+ "recipe": {
+  "commit": "54a21ca3f1f05c1e3772f7d9033c732d279af4ed"
+ },
+ "pack": {
+  "repo": "vcruz305/Inkling-2-Mini-SAGE-REXL3-4.23bpw",
+  "revision": "44c78c9d229b43dd45e41506071b9f5f939bed44"
+ },
+ "engine": {
+  "commit": "65e4e6b0863591b761d68eb1dc5401d16cc983b0",
+  "binary_sha256": null,
+  "pinned_commit": "59d08a9c5e9f9d3ce96ed9d2353c68b70169cc1a",
+  "lab_build": true,
+  "branch": "dq8",
+  "base": "093224e7",
+  "version": "0.1.1",
+  "cuda_arch": "sm_121"
+ },
+ "draft": {
+  "repo": "incoai/Inkling-2-Mini-DFlash2",
+  "revision": "4f9088ea66c21f2b99ed657d1941c306b03e84d2",
+  "dir": "/home/spark/models/Inkling-2-Mini-DFlash2",
+  "checkpoint_mb": 990.0
+ },
+ "metrics": {
+  "gbps_sk": 123.2,
+  "gbps_lut_removed": 130.9,
+  "gbps_x_removed": 505.9,
+  "x_share_pct": 76,
+  "lut_share_pct": 6,
+  "gbps_classic_m8": 15.4,
+  "bytes_floor_ms": 0.87,
+  "sk_ms_isolated": 1.5,
+  "proposal_us": 4430,
+  "expected_mma_ms": 1.0,
+  "expected_proposal_ms": 3.1,
+  "expected_round_d5_ms": 34.7,
+  "expected_mean4": 86
+ },
+ "results": [
+  {
+   "what": "the four ablation builds, the six shapes",
+   "file": "raw/ablations.txt"
+  },
+  {
+   "what": "the scalar variant search (unchanged)",
+   "file": "raw/variant-search.txt"
+  }
+ ],
+ "tests": [
+  {
+   "bin": "the standalone bench on /tmp copies of the kernel (ablations)",
+   "filter": "the six projection shapes, four builds",
+   "passed": 1,
+   "failed": 0
+  }
+ ],
+ "gate_fail_reason": "the tensor-core kernel was not written; the ablations show the remaining 2x is the x path (76%), not the weight read (the LUT is 6%) and not the bytes, so the fix is the mma fragment staging and it is a new kernel"
+}

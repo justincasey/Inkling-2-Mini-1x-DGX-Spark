@@ -1,0 +1,4 @@
+the narrow [1024, 2304] shape, m = 8, 200 launches (tools/bench.cu, one boot, the 2,200 MHz cap)
+8 warps a block, grid 128 x 256 threads: 16.4 us, 76.5 GB/s
+4 warps a block, grid 256 x 128 threads: 16.4 us, 76.5 GB/s
+1.22 MB of nibbles + scales at 240 GB/s would be 5.0 us: the launch (3-5 us) and its tail are the shape, not the block count

@@ -1,0 +1,61 @@
+/// `n` columns, widened outward to whole strips. Fails on an empty or out-of-range request, more than 4 resulting ranges, or fewer
+/// than 64 strips (the decode kernel's K split depends on the strip count below that, so the kept columns would not be bit-identical to
+/// the full head's).
+pub fn vocab_strips(token_ranges: &[(usize, usize)], n: usize) -> Result<Vec<(usize, usize)>, ModelError> {
+    let mut v: Vec<(usize, usize)> = Vec::new();
+    for &(lo, hi) in token_ranges {
+        if lo >= hi || hi > n {
+            return Err(ModelError::Config(format!(
+                "draft vocabulary range {lo}..{hi} is empty or past the {n} columns of the head"
+            )));
+        }
+        v.push((lo / 128, hi.div_ceil(128)));
+    }
+    v.sort_unstable();
+    let mut merged: Vec<(usize, usize)> = Vec::new();
+    for (lo, hi) in v {
+        match merged.last_mut() {
+            Some(last) if lo <= last.1 => last.1 = last.1.max(hi),
+            _ => merged.push((lo, hi)),
+        }
+    }
+    let strips: usize = merged.iter().map(|&(lo, hi)| hi - lo).sum();
+    if merged.is_empty() || merged.len() > 4 || strips < 64 {
+        return Err(ModelError::Config(format!(
+            "draft vocabulary needs 1 to 4 ranges covering at least 64 strips of 128 columns, got {} ranges and {strips} strips",
+            merged.len()
+        )));
+    }
+    Ok(merged)
+}
+
+=== exl3_linear::select_strips_timed (the cost site):
+    pub fn select_strips_timed(&self, ranges: &[(usize, usize)]) -> Result<(Exl3Weights, StripTimes), CudaError> {
+        let t0 = std::time::Instant::now();
+        let strips = self.n / 128;
+        let mut at = 0usize;
+        for &(lo, hi) in ranges {
+            if lo < at || hi <= lo || hi > strips {
+                return Err(INVALID);
+            }
+            at = hi;
+        }
+        let kept: usize = ranges.iter().map(|&(lo, hi)| hi - lo).sum();
+        if kept == 0 || kept < 64 {
+            return Err(INVALID); // fewer than 64 strips would change the kernel's K split (see `plan_for` in exl3_linear.cu)
+        }
+        let mut times = StripTimes::default();
+        let st = Stream::new()?;
+        let mut trellis = DevBuf::alloc((self.k / 16) * kept * 64 * self.bits * 4)?;
+        let mut suh = DevBuf::alloc(self.suh.bytes())?;
+        let mut svh = DevBuf::alloc(kept * 128 * 2)?;
+        let mut bias = match &self.bias {
+            Some(_) => Some(DevBuf::alloc(kept * 128 * 2)?),
+            None => None,
+        };
+        let t1 = std::time::Instant::now();
+        times.alloc = t1.duration_since(t0).as_secs_f64();
+        for c in strip_trellis_plan(self.k, self.n, self.bits, ranges) {
+            trellis.copy_2d_from(c.dst_off, c.dst_pitch, &self.trellis, c.src_off, c.src_pitch, c.width, c.height, &st)?;
+        }
+        suh.copy_from(&self.suh, self.suh.bytes(), &st)?;

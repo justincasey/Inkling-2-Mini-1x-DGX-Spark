@@ -1,0 +1,40 @@
+All cold: one of each of the draft's six projection shapes (39.5 MB a pass), eight distinct copies of every shape so each pass reads
+208 MB from DRAM (tools/cold.cu of the staged2 record, calls swapped to the arm). Warm: the same shapes with the weights L2-resident.
+
+arm                                        cold one-of-each        cold GB/s   warm GB/s
+landed m16n8k16 (4w, 128-k, pre3)          328.3 us  (1.97 ms/prop)    120.3       229.4
+  burst loads, 256 B a row per visit       304.7 us                   129.6         -      (float-decode shape)
+  split-K 4 warps a tile, 128-k, pre2      312.2 us                   126.5         -      (float-decode shape)
+  super-block, x staged per 512 k          318.5 us                   124.0         -      (float-decode shape)
+  K-block 64, 4 warps                      379.9 us                   103.9         -
+  K-block 32, 4 warps                      524.0 us                    75.3         -
+  wide consume: 2 n8 tiles a warp, 4w     359.3 us                   109.9       197.9
+  wide consume: 2 n8 tiles a warp, 2w     458.2 us                    86.2       156.7
+  shuffle arm: B via __shfl, A in regs, 4w 679.7 us                    58.1       127.7
+  shuffle arm: 8 warps                     641.6 us                    61.5       124.0
+  shuffle arm: 4 warps, pre4               671.6 us                    58.8         -
+  scalar fp4_gemm_sk_kernel                350.4 us                   112.7       123.7
+
+== the shuffle arm (tools/shfl_arm.cu): correctness and SASS
+  verify.cu (host f64, six cases, 5760 elements): 0 wrong at 4 and 8 warps, pre 1 and 4; determinism and row invariance bit-identical
+    (it is right on the first pass: a lane's four 32-bit nibble words are the four 8-byte groups, so two __shfl a 16-k tile deliver
+     B's b0/b1 to every destination lane with a byte extract, one table read and one mul.rn.bf16x2)
+  ptxas: 40 (pre2) / 55 (pre4) registers, 0 spills, 1024 B shared -- the k loop has NO __syncthreads and no shared traffic
+    (the cubin's BAR.SYNC count is the table's own one plus the other kernels')
+  cold: 58-61 GB/s, warm 127.7 -- 2x WORSE than the landed kernel.
+  why: A had to come from x per lane as 4-byte words (x[nrow][k0+2j], +8), which is the record's original x amplification in its purest
+  form: per K-block a warp reads 8 rows x 4 B TWICE per 16-k tile in 32-B sectors, so x traffic is amplified ~8-16x and it, not the
+  consume, becomes the stream. Removing B's shared round trip is real (the kernel is correct and has no barrier) but it buys back less
+  than the A staging it costs.
+
+== the wide consume arm (tools/wide_arm.cu): halved consume per weight byte, 2x the columns a warp
+  4 warps (64 columns a block): 109.9 cold, 197.9 warm -- worse than the landed kernel, because the grid halves: 36 blocks for n = 2304
+  over 48 SMs is under one block an SM. The consume is not what the cold read is paying; resident warps are.
+
+== the chain reading that fits every number
+  per K-block a warp's chain is decode(LDS) -> STS -> barrier -> ldmatrix -> 8 dependent HMMA: ~350-400 cycles. With 72 blocks for
+  n = 2304 that is 6 warps an SM, and 6 chains of 400 cycles for 3 KB of weights an SM gives ~100-120 GB/s at 2.2 GHz -- the
+  measurement. Issue is not the limit (74 instructions in an 1100-cycle budget, ~10 %), MLP is not (prefetch 4..12 is flat), the decode
+  is not (21 %), the barrier count is not (a barrier per 512 k is no better) and per-row contiguity is not (bursts are no better).
+  What is left is resident warps: the only lever is split-K, and at k = 2304 a 4-way split gives 4-5 K-blocks a split, so its prologue
+  and its fixed-order reduction eat the gain (126.5 GB/s measured, the best of the arms but not 160).

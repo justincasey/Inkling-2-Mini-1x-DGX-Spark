@@ -1,0 +1,8 @@
+r1 off: LOOP_GRAPH_step_us mode graph ctx 3800 rows 1 steps 100 median 19065 mean 19164 min 18951
+r1 on: LOOP_GRAPH_step_us mode graph ctx 3800 rows 1 steps 100 median 18960 mean 19055 min 18841
+r1 off: LOOP_GRAPH_step_us mode graph ctx 3800 rows 1 steps 100 median 19063 mean 19170 min 18962
+r1 on: LOOP_GRAPH_step_us mode graph ctx 3800 rows 1 steps 100 median 18953 mean 19057 min 18818
+r8 off: LOOP_GRAPH_step_us mode graph ctx 3800 rows 8 steps 100 median 32680 mean 32689 min 30289
+r8 on: LOOP_GRAPH_step_us mode graph ctx 3800 rows 8 steps 100 median 32473 mean 32596 min 30176
+r8 off: LOOP_GRAPH_step_us mode graph ctx 3800 rows 8 steps 100 median 32791 mean 32832 min 30361
+r8 on: LOOP_GRAPH_step_us mode graph ctx 3800 rows 8 steps 100 median 32672 mean 32651 min 30203

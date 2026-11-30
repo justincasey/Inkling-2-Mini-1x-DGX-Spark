@@ -1,0 +1,15 @@
+size  ranges                                              held en/de/pl/zh        build
+  32K [(0, 8192), (8576, 16768), (17152, 25344), (149760, 157952)] 0.718 0.667 0.593 0.865  0.791 0.638 0.589 0.885
+  64K [(0, 16384), (16512, 32896), (67712, 84096), (145792, 162176)] 0.807 0.750 0.721 0.896  0.866 0.755 0.726 0.966
+  96K [(0, 24576), (46720, 71296), (149760, 174336), (174848, 199424)] 0.900 0.863 0.809 0.836  0.944 0.828 0.827 0.880
+ 128K [(0, 32768), (37504, 70272), (70528, 103296), (145792, 178560)] 0.933 0.888 0.876 0.912  0.944 0.879 0.866 0.980
+wrote ranges-{32,64,96,128}k.txt
+
+free-form list (the top N tokens by frequency), held-out out-of-list rate per language:
+  32K en 0.5038 de 0.5283 pl 0.5723 zh 0.6779
+  64K en 0.5038 de 0.5283 pl 0.5723 zh 0.6779
+  96K en 0.5038 de 0.5283 pl 0.5723 zh 0.6779
+ 128K en 0.5038 de 0.5283 pl 0.5723 zh 0.6779
+
+distinct tokens seen in the build halves: 1041 of 201024
+the 4-range lists above cover these ids per range; a free-form list is not expressible through vocab_strips (<=4 ranges)

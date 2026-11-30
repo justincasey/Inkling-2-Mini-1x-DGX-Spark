@@ -1,0 +1,23 @@
+Served per-position survival on the prose cell (engine 073d410a, SPEC=auto DRAFT_PICK=auto DRAFT_QUANT=8, 18 prose prompts,
+/rexl3_spec_position_{reached,accepted}_total, mode=greedy streams=1):
+
+  position   reached   accepted   survival
+     1         2377      1633       0.687
+     2         1626       979       0.602
+     3          728       466       0.640
+     4          236       161       0.682
+     5           11         7       0.636
+
+Depth-matched comparison with phase A (teacher-forced, 2026-11-29-dflash2-pa):
+  phase A at depth 3 = 1 + 0.710 + 0.710*0.697 + 0.710*0.697*0.731 = 2.567 tokens/round
+  served at depth 3                                                   = 2.365 tokens/round
+  gap 0.202 (8 %), concentrated at positions 2-3 (0.602/0.640 against 0.697/0.731); position 1 is 0.687 against 0.710
+
+The 3.14 and 3.36 figures are phase A's depth-7 totals (1 + the seven prefix products = 3.355), not its depth-3 total: the gap at the
+depth we serve is 0.20, not 0.73. p1 at parity and p2/p3 low is NOT the signature of an anchor/mask defect (that would show at p1); it is
+what drafting on the drafter's own accepted prefix instead of the target's reference text produces, i.e. a property of the draft, not of
+the serving path. Recorded as a model fact; no lever was taken from it.
+
+The first-round pick fix (7c135bfc: an unknown prompt length gives an empty generated window, so only the length gate decides) measured
+prose geomean 70.46 against 70.37/70.18 before it, with the same 2.406 tokens a step: inside noise, and the survival histogram above is
+unchanged by it.

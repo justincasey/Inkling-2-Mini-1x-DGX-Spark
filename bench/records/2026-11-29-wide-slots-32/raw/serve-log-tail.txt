@@ -1,0 +1,401 @@
+== node-2 /home/spark/inkling-2-mini-1x-dgx-spark/logs/serve.log
+rexl3 event=inkling2_loop_graph_captured rows=39 blocks=8 chunks=2 count=28 nodes=2887 capture_ms=13.0
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=42728 took_mib=36.0 mem_available_mib=50623
+rexl3 event=http ts=1795923285 method=GET route=/metrics status=200 headers_ms=0.441 id=req-00000000000000f0
+rexl3 event=inkling2_loop_graph_captured rows=36 blocks=8 chunks=2 count=28 nodes=2887 capture_ms=12.3
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=42689 took_mib=39.0 mem_available_mib=50584
+rexl3 event=http ts=1795923286 method=GET route=/metrics status=200 headers_ms=0.448 id=req-00000000000000f1
+rexl3 event=http ts=1795923286 method=GET route=/metrics status=200 headers_ms=0.408 id=req-00000000000000f2
+rexl3 event=inkling2_loop_graph_captured rows=38 blocks=8 chunks=2 count=28 nodes=2887 capture_ms=12.5
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=42661 took_mib=28.2 mem_available_mib=50555
+rexl3 event=http ts=1795923286 method=GET route=/metrics status=200 headers_ms=0.473 id=req-00000000000000f3
+rexl3 event=http ts=1795923287 method=GET route=/metrics status=200 headers_ms=0.178 id=req-00000000000000f4
+rexl3 event=inkling2_loop_graph_captured rows=37 blocks=8 chunks=2 count=28 nodes=2887 capture_ms=12.7
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=42634 took_mib=27.3 mem_available_mib=50528
+rexl3 event=http ts=1795923287 method=GET route=/metrics status=200 headers_ms=0.372 id=req-00000000000000f5
+rexl3 event=inkling2_loop_graph_captured rows=35 blocks=8 chunks=2 count=28 nodes=2887 capture_ms=13.5
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=42582 took_mib=51.6 mem_available_mib=50477
+rexl3 event=http ts=1795923287 method=POST route=/v1/completions status=200 headers_ms=53802.142 id=req-0000000000000042
+rexl3 event=inkling2_loop_graph_captured rows=15 blocks=7 chunks=2 count=28 nodes=2887 capture_ms=13.2
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=42541 took_mib=41.5 mem_available_mib=50435
+rexl3 event=http ts=1795923288 method=GET route=/metrics status=200 headers_ms=0.708 id=req-00000000000000f6
+rexl3 event=http ts=1795923288 method=GET route=/metrics status=200 headers_ms=0.268 id=req-00000000000000f7
+rexl3 event=http ts=1795923288 method=GET route=/metrics status=200 headers_ms=0.696 id=req-00000000000000f8
+rexl3 event=http ts=1795923288 method=POST route=/v1/completions status=200 headers_ms=54604.568 id=req-0000000000000054
+rexl3 event=inkling2_loop_graph_captured rows=15 blocks=6 chunks=2 count=28 nodes=2887 capture_ms=11.4
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=42500 took_mib=40.7 mem_available_mib=50394
+rexl3 event=http ts=1795923289 method=GET route=/metrics status=200 headers_ms=0.308 id=req-00000000000000f9
+rexl3 event=inkling2_loop_graph_captured rows=16 blocks=6 chunks=2 count=28 nodes=2887 capture_ms=15.0
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=42442 took_mib=57.7 mem_available_mib=50337
+rexl3 event=http ts=1795923289 method=GET route=/metrics status=200 headers_ms=0.827 id=req-00000000000000fa
+rexl3 event=http ts=1795923289 method=POST route=/v1/completions status=200 headers_ms=55375.458 id=req-000000000000005b
+rexl3 event=http ts=1795923289 method=POST route=/v1/completions status=200 headers_ms=55387.080 id=req-0000000000000055
+rexl3 event=inkling2_loop_graph_captured rows=4 blocks=4 chunks=2 count=28 nodes=2887 capture_ms=12.5
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=42421 took_mib=21.7 mem_available_mib=50315
+rexl3 event=http ts=1795923289 method=POST route=/v1/completions status=200 headers_ms=55528.404 id=req-0000000000000046
+rexl3 event=http ts=1795923289 method=POST route=/v1/completions status=200 headers_ms=55524.702 id=req-0000000000000051
+rexl3 event=http ts=1795923289 method=GET route=/metrics status=200 headers_ms=0.177 id=req-00000000000000fb
+rexl3 event=inkling2_loop_graph_captured rows=2 blocks=2 chunks=2 count=28 nodes=2887 capture_ms=13.2
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=42378 took_mib=42.4 mem_available_mib=50273
+rexl3 event=http ts=1795923289 method=POST route=/v1/completions status=200 headers_ms=55681.074 id=req-000000000000005c
+rexl3 event=http ts=1795923290 method=GET route=/metrics status=200 headers_ms=0.480 id=req-00000000000000fc
+rexl3 event=inkling2_loop_graph_captured rows=4 blocks=1 chunks=2 count=28 nodes=2887 capture_ms=13.4
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=42343 took_mib=35.4 mem_available_mib=50237
+rexl3 event=http ts=1795923290 method=POST route=/v1/completions status=200 headers_ms=56214.768 id=req-0000000000000052
+rexl3 event=http ts=1795923290 method=GET route=/metrics status=200 headers_ms=0.255 id=req-00000000000000fd
+rexl3 event=http ts=1795923290 method=GET route=/metrics status=200 headers_ms=0.261 id=req-00000000000000fe
+rexl3 event=http ts=1795923291 method=GET route=/metrics status=200 headers_ms=0.346 id=req-00000000000000ff
+rexl3 event=http ts=1795923291 method=GET route=/metrics status=200 headers_ms=0.367 id=req-0000000000000100
+rexl3 event=http ts=1795923291 method=POST route=other status=200 headers_ms=1.356 id=req-0000000000000101
+rexl3 event=http ts=1795923291 method=POST route=other status=200 headers_ms=1.894 id=req-0000000000000102
+rexl3 event=http ts=1795923291 method=POST route=other status=200 headers_ms=1.534 id=req-0000000000000103
+rexl3 event=http ts=1795923291 method=POST route=other status=200 headers_ms=0.839 id=req-0000000000000104
+rexl3 event=http ts=1795923291 method=GET route=/metrics status=200 headers_ms=0.244 id=req-0000000000000105
+rexl3 event=http ts=1795923292 method=GET route=/metrics status=200 headers_ms=0.464 id=req-0000000000000107
+rexl3 event=http ts=1795923293 method=GET route=/metrics status=200 headers_ms=0.275 id=req-0000000000000108
+rexl3 event=http ts=1795923294 method=GET route=/metrics status=200 headers_ms=0.454 id=req-0000000000000109
+rexl3 event=http ts=1795923295 method=GET route=/metrics status=200 headers_ms=0.338 id=req-000000000000010a
+rexl3 event=http ts=1795923296 method=GET route=/metrics status=200 headers_ms=0.342 id=req-000000000000010b
+rexl3 event=http ts=1795923297 method=GET route=/metrics status=200 headers_ms=0.473 id=req-000000000000010c
+rexl3 event=http ts=1795923298 method=GET route=/metrics status=200 headers_ms=0.528 id=req-000000000000010d
+rexl3 event=http ts=1795923299 method=GET route=/metrics status=200 headers_ms=0.508 id=req-000000000000010e
+rexl3 event=http ts=1795923300 method=GET route=/metrics status=200 headers_ms=0.573 id=req-000000000000010f
+rexl3 event=http ts=1795923301 method=GET route=/metrics status=200 headers_ms=0.390 id=req-0000000000000110
+rexl3 event=http ts=1795923301 method=POST route=/v1/completions status=200 headers_ms=9760.588 id=req-0000000000000106
+rexl3 event=http ts=1795923301 method=GET route=/metrics status=200 headers_ms=0.339 id=req-0000000000000111
+rexl3 event=http ts=1795923301 method=GET route=/metrics status=200 headers_ms=0.324 id=req-0000000000000112
+rexl3 event=http ts=1795923302 method=GET route=/metrics status=200 headers_ms=0.224 id=req-0000000000000114
+rexl3 event=http ts=1795923303 method=GET route=/metrics status=200 headers_ms=0.487 id=req-0000000000000115
+rexl3 event=http ts=1795923304 method=GET route=/metrics status=200 headers_ms=0.562 id=req-0000000000000116
+rexl3 event=http ts=1795923305 method=GET route=/metrics status=200 headers_ms=0.500 id=req-0000000000000117
+rexl3 event=http ts=1795923305 method=POST route=/v1/completions status=200 headers_ms=4149.351 id=req-0000000000000113
+rexl3 event=http ts=1795923305 method=GET route=/metrics status=200 headers_ms=0.244 id=req-0000000000000118
+rexl3 event=http ts=1795923305 method=GET route=/metrics status=200 headers_ms=0.227 id=req-0000000000000119
+rexl3 event=http ts=1795923306 method=GET route=/metrics status=200 headers_ms=0.449 id=req-000000000000011b
+rexl3 event=http ts=1795923307 method=GET route=/metrics status=200 headers_ms=0.324 id=req-000000000000011c
+rexl3 event=http ts=1795923308 method=GET route=/metrics status=200 headers_ms=0.366 id=req-000000000000011d
+rexl3 event=http ts=1795923309 method=GET route=/metrics status=200 headers_ms=0.252 id=req-000000000000011e
+rexl3 event=http ts=1795923310 method=GET route=/metrics status=200 headers_ms=0.346 id=req-000000000000011f
+rexl3 event=http ts=1795923311 method=GET route=/metrics status=200 headers_ms=0.520 id=req-0000000000000120
+rexl3 event=inkling2_loop_graph_captured rows=2 blocks=1 chunks=2 count=28 nodes=2887 capture_ms=13.4
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=42287 took_mib=55.6 mem_available_mib=50182
+rexl3 event=http ts=1795923311 method=POST route=/v1/completions status=200 headers_ms=5917.734 id=req-000000000000011a
+rexl3 event=http ts=1795923311 method=GET route=/metrics status=200 headers_ms=0.421 id=req-0000000000000121
+rexl3 event=http ts=1795923311 method=GET route=/metrics status=200 headers_ms=0.311 id=req-0000000000000122
+rexl3 event=http ts=1795923312 method=GET route=/metrics status=200 headers_ms=0.329 id=req-0000000000000124
+rexl3 event=http ts=1795923313 method=GET route=/metrics status=200 headers_ms=0.534 id=req-0000000000000125
+rexl3 event=http ts=1795923314 method=GET route=/metrics status=200 headers_ms=0.533 id=req-0000000000000126
+rexl3 event=http ts=1795923315 method=GET route=/metrics status=200 headers_ms=0.576 id=req-0000000000000127
+rexl3 event=http ts=1795923316 method=GET route=/metrics status=200 headers_ms=0.423 id=req-0000000000000128
+rexl3 event=http ts=1795923317 method=POST route=/v1/completions status=200 headers_ms=5442.133 id=req-0000000000000123
+rexl3 event=http ts=1795923317 method=GET route=/metrics status=200 headers_ms=0.245 id=req-0000000000000129
+rexl3 event=http ts=1795923317 method=GET route=/metrics status=200 headers_ms=0.247 id=req-000000000000012a
+rexl3 event=http ts=1795923317 method=GET route=/metrics status=200 headers_ms=0.345 id=req-000000000000014b
+rexl3 event=http ts=1795923317 method=GET route=/metrics status=200 headers_ms=0.266 id=req-000000000000014c
+rexl3 event=http ts=1795923318 method=GET route=/metrics status=200 headers_ms=0.570 id=req-000000000000014d
+rexl3 event=inkling2_loop_graph_captured rows=32 blocks=5 chunks=1 count=28 nodes=2887 capture_ms=13.7
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=42209 took_mib=77.7 mem_available_mib=50104
+rexl3 event=http ts=1795923318 method=GET route=/metrics status=200 headers_ms=0.392 id=req-000000000000014e
+rexl3 event=inkling2_loop_graph_captured rows=36 blocks=6 chunks=1 count=28 nodes=2887 capture_ms=12.5
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=42173 took_mib=36.6 mem_available_mib=50067
+rexl3 event=http ts=1795923319 method=GET route=/metrics status=200 headers_ms=0.469 id=req-000000000000014f
+rexl3 event=http ts=1795923319 method=GET route=/metrics status=200 headers_ms=0.637 id=req-0000000000000150
+rexl3 event=http ts=1795923319 method=GET route=/metrics status=200 headers_ms=0.402 id=req-0000000000000151
+rexl3 event=http ts=1795923320 method=GET route=/metrics status=200 headers_ms=0.563 id=req-0000000000000152
+rexl3 event=http ts=1795923320 method=GET route=/metrics status=200 headers_ms=0.391 id=req-0000000000000153
+rexl3 event=inkling2_loop_graph_captured rows=64 blocks=12 chunks=1 count=28 nodes=2887 capture_ms=13.0
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=42163 took_mib=10.2 mem_available_mib=50057
+rexl3 event=http ts=1795923320 method=GET route=/metrics status=200 headers_ms=0.263 id=req-0000000000000154
+rexl3 event=inkling2_loop_graph_captured rows=64 blocks=13 chunks=1 count=28 nodes=2887 capture_ms=15.8
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=42122 took_mib=40.9 mem_available_mib=50016
+rexl3 event=inkling2_loop_graph_captured rows=64 blocks=14 chunks=1 count=28 nodes=2887 capture_ms=12.7
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=42083 took_mib=38.9 mem_available_mib=49977
+rexl3 event=http ts=1795923321 method=GET route=/metrics status=200 headers_ms=0.415 id=req-0000000000000155
+rexl3 event=http ts=1795923321 method=GET route=/metrics status=200 headers_ms=0.418 id=req-0000000000000156
+rexl3 event=inkling2_loop_graph_captured rows=64 blocks=15 chunks=1 count=28 nodes=2887 capture_ms=12.5
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=42045 took_mib=37.3 mem_available_mib=49940
+rexl3 event=inkling2_loop_graph_captured rows=64 blocks=16 chunks=1 count=28 nodes=2887 capture_ms=12.7
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=42004 took_mib=41.2 mem_available_mib=49899
+rexl3 event=http ts=1795923321 method=GET route=/metrics status=200 headers_ms=0.556 id=req-0000000000000157
+rexl3 event=inkling2_loop_graph_captured rows=64 blocks=17 chunks=1 count=28 nodes=2887 capture_ms=13.8
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41964 took_mib=40.5 mem_available_mib=49858
+rexl3 event=http ts=1795923322 method=GET route=/metrics status=200 headers_ms=0.244 id=req-0000000000000158
+rexl3 event=http ts=1795923322 method=GET route=/metrics status=200 headers_ms=0.455 id=req-0000000000000159
+rexl3 event=inkling2_loop_graph_captured rows=64 blocks=18 chunks=1 count=28 nodes=2887 capture_ms=14.3
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41930 took_mib=34.2 mem_available_mib=49824
+rexl3 event=inkling2_loop_graph_captured rows=64 blocks=19 chunks=1 count=28 nodes=2887 capture_ms=11.6
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41895 took_mib=34.9 mem_available_mib=49789
+rexl3 event=http ts=1795923323 method=GET route=/metrics status=200 headers_ms=0.538 id=req-000000000000015a
+rexl3 event=inkling2_loop_graph_captured rows=64 blocks=20 chunks=1 count=28 nodes=2887 capture_ms=13.4
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41854 took_mib=40.8 mem_available_mib=49748
+rexl3 event=http ts=1795923323 method=GET route=/metrics status=200 headers_ms=0.663 id=req-000000000000015b
+rexl3 event=inkling2_loop_graph_captured rows=64 blocks=21 chunks=1 count=28 nodes=2887 capture_ms=13.0
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41815 took_mib=38.7 mem_available_mib=49710
+rexl3 event=http ts=1795923323 method=GET route=/metrics status=200 headers_ms=0.633 id=req-000000000000015c
+rexl3 event=inkling2_loop_graph_captured rows=64 blocks=22 chunks=1 count=28 nodes=2887 capture_ms=8.0
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41815 took_mib=0.3 mem_available_mib=49709
+rexl3 event=http ts=1795923324 method=GET route=/metrics status=200 headers_ms=0.888 id=req-000000000000015d
+rexl3 event=inkling2_loop_graph_captured rows=64 blocks=23 chunks=1 count=28 nodes=2887 capture_ms=8.8
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41816 took_mib=-1.3 mem_available_mib=49711
+rexl3 event=http ts=1795923324 method=GET route=/metrics status=200 headers_ms=0.333 id=req-000000000000015e
+rexl3 event=inkling2_loop_graph_captured rows=64 blocks=24 chunks=1 count=28 nodes=2887 capture_ms=8.3
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41816 took_mib=-0.2 mem_available_mib=49711
+rexl3 event=http ts=1795923324 method=GET route=/metrics status=200 headers_ms=0.572 id=req-000000000000015f
+rexl3 event=inkling2_loop_graph_captured rows=64 blocks=25 chunks=1 count=28 nodes=2887 capture_ms=7.9
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41815 took_mib=1.1 mem_available_mib=49710
+rexl3 event=inkling2_loop_graph_captured rows=64 blocks=26 chunks=1 count=28 nodes=2887 capture_ms=8.1
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41816 took_mib=-1.1 mem_available_mib=49711
+rexl3 event=http ts=1795923325 method=GET route=/metrics status=200 headers_ms=0.287 id=req-0000000000000160
+rexl3 event=http ts=1795923325 method=GET route=/metrics status=200 headers_ms=0.498 id=req-0000000000000161
+rexl3 event=inkling2_loop_graph_captured rows=64 blocks=27 chunks=1 count=28 nodes=2887 capture_ms=8.0
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41816 took_mib=0.6 mem_available_mib=49710
+rexl3 event=inkling2_loop_graph_captured rows=64 blocks=28 chunks=1 count=28 nodes=2887 capture_ms=8.1
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41815 took_mib=0.5 mem_available_mib=49710
+rexl3 event=http ts=1795923325 method=GET route=/metrics status=200 headers_ms=0.408 id=req-0000000000000162
+rexl3 event=inkling2_loop_graph_captured rows=64 blocks=29 chunks=1 count=28 nodes=2887 capture_ms=8.1
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41816 took_mib=-0.6 mem_available_mib=49711
+rexl3 event=http ts=1795923326 method=GET route=/metrics status=200 headers_ms=0.261 id=req-0000000000000163
+rexl3 event=http ts=1795923326 method=GET route=/metrics status=200 headers_ms=0.493 id=req-0000000000000164
+rexl3 event=inkling2_loop_graph_captured rows=64 blocks=30 chunks=1 count=28 nodes=2887 capture_ms=8.0
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41783 took_mib=33.4 mem_available_mib=49677
+rexl3 event=inkling2_loop_graph_captured rows=64 blocks=31 chunks=1 count=28 nodes=2887 capture_ms=7.9
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41781 took_mib=1.4 mem_available_mib=49676
+rexl3 event=http ts=1795923326 method=GET route=/metrics status=200 headers_ms=0.937 id=req-0000000000000165
+rexl3 event=inkling2_loop_graph_captured rows=64 blocks=32 chunks=1 count=28 nodes=2887 capture_ms=7.9
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41781 took_mib=0.3 mem_available_mib=49676
+rexl3 event=http ts=1795923327 method=GET route=/metrics status=200 headers_ms=0.635 id=req-0000000000000166
+rexl3 event=http ts=1795923327 method=GET route=/metrics status=200 headers_ms=0.237 id=req-0000000000000167
+rexl3 event=http ts=1795923327 method=GET route=/metrics status=200 headers_ms=0.603 id=req-0000000000000168
+rexl3 event=http ts=1795923328 method=GET route=/metrics status=200 headers_ms=0.398 id=req-0000000000000169
+rexl3 event=http ts=1795923328 method=GET route=/metrics status=200 headers_ms=0.669 id=req-000000000000016a
+rexl3 event=http ts=1795923329 method=GET route=/metrics status=200 headers_ms=0.426 id=req-000000000000016b
+rexl3 event=http ts=1795923329 method=GET route=/metrics status=200 headers_ms=0.445 id=req-000000000000016c
+rexl3 event=http ts=1795923329 method=GET route=/metrics status=200 headers_ms=0.512 id=req-000000000000016d
+rexl3 event=http ts=1795923330 method=GET route=/metrics status=200 headers_ms=0.297 id=req-000000000000016e
+rexl3 event=http ts=1795923330 method=GET route=/metrics status=200 headers_ms=0.522 id=req-000000000000016f
+rexl3 event=http ts=1795923330 method=GET route=/metrics status=200 headers_ms=0.353 id=req-0000000000000170
+rexl3 event=http ts=1795923331 method=GET route=/metrics status=200 headers_ms=0.474 id=req-0000000000000171
+rexl3 event=http ts=1795923331 method=GET route=/metrics status=200 headers_ms=0.244 id=req-0000000000000172
+rexl3 event=http ts=1795923331 method=GET route=/metrics status=200 headers_ms=0.434 id=req-0000000000000173
+rexl3 event=http ts=1795923332 method=GET route=/metrics status=200 headers_ms=0.533 id=req-0000000000000174
+rexl3 event=http ts=1795923332 method=GET route=/metrics status=200 headers_ms=0.366 id=req-0000000000000175
+rexl3 event=http ts=1795923332 method=GET route=/metrics status=200 headers_ms=0.664 id=req-0000000000000176
+rexl3 event=http ts=1795923333 method=GET route=/metrics status=200 headers_ms=0.523 id=req-0000000000000177
+rexl3 event=http ts=1795923333 method=GET route=/metrics status=200 headers_ms=0.434 id=req-0000000000000178
+rexl3 event=http ts=1795923334 method=GET route=/metrics status=200 headers_ms=0.337 id=req-0000000000000179
+rexl3 event=http ts=1795923334 method=GET route=/metrics status=200 headers_ms=0.271 id=req-000000000000017a
+rexl3 event=http ts=1795923334 method=GET route=/metrics status=200 headers_ms=0.500 id=req-000000000000017b
+rexl3 event=http ts=1795923335 method=GET route=/metrics status=200 headers_ms=0.387 id=req-000000000000017c
+rexl3 event=http ts=1795923335 method=GET route=/metrics status=200 headers_ms=0.210 id=req-000000000000017d
+rexl3 event=inkling2_loop_graph_captured rows=64 blocks=32 chunks=2 count=28 nodes=2887 capture_ms=7.9
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41803 took_mib=-21.8 mem_available_mib=49697
+rexl3 event=http ts=1795923335 method=GET route=/metrics status=200 headers_ms=0.745 id=req-000000000000017e
+rexl3 event=http ts=1795923336 method=GET route=/metrics status=200 headers_ms=0.471 id=req-000000000000017f
+rexl3 event=http ts=1795923336 method=GET route=/metrics status=200 headers_ms=0.483 id=req-0000000000000180
+rexl3 event=http ts=1795923336 method=GET route=/metrics status=200 headers_ms=0.449 id=req-0000000000000181
+rexl3 event=http ts=1795923337 method=GET route=/metrics status=200 headers_ms=0.575 id=req-0000000000000182
+rexl3 event=http ts=1795923337 method=GET route=/metrics status=200 headers_ms=0.442 id=req-0000000000000183
+rexl3 event=http ts=1795923338 method=GET route=/metrics status=200 headers_ms=0.638 id=req-0000000000000184
+rexl3 event=http ts=1795923338 method=GET route=/metrics status=200 headers_ms=0.489 id=req-0000000000000185
+rexl3 event=http ts=1795923338 method=GET route=/metrics status=200 headers_ms=0.461 id=req-0000000000000186
+rexl3 event=http ts=1795923339 method=GET route=/metrics status=200 headers_ms=0.478 id=req-0000000000000187
+rexl3 event=http ts=1795923339 method=GET route=/metrics status=200 headers_ms=0.388 id=req-0000000000000188
+rexl3 event=http ts=1795923339 method=GET route=/metrics status=200 headers_ms=0.512 id=req-0000000000000189
+rexl3 event=http ts=1795923340 method=GET route=/metrics status=200 headers_ms=0.568 id=req-000000000000018a
+rexl3 event=http ts=1795923340 method=GET route=/metrics status=200 headers_ms=0.313 id=req-000000000000018b
+rexl3 event=http ts=1795923340 method=GET route=/metrics status=200 headers_ms=0.224 id=req-000000000000018c
+rexl3 event=http ts=1795923341 method=GET route=/metrics status=200 headers_ms=0.416 id=req-000000000000018d
+rexl3 event=http ts=1795923341 method=GET route=/metrics status=200 headers_ms=0.503 id=req-000000000000018e
+rexl3 event=http ts=1795923342 method=GET route=/metrics status=200 headers_ms=0.579 id=req-000000000000018f
+rexl3 event=http ts=1795923342 method=GET route=/metrics status=200 headers_ms=0.399 id=req-0000000000000190
+rexl3 event=http ts=1795923342 method=GET route=/metrics status=200 headers_ms=0.526 id=req-0000000000000191
+rexl3 event=http ts=1795923343 method=GET route=/metrics status=200 headers_ms=0.402 id=req-0000000000000192
+rexl3 event=http ts=1795923343 method=GET route=/metrics status=200 headers_ms=0.532 id=req-0000000000000193
+rexl3 event=http ts=1795923343 method=GET route=/metrics status=200 headers_ms=0.223 id=req-0000000000000194
+rexl3 event=http ts=1795923344 method=GET route=/metrics status=200 headers_ms=0.366 id=req-0000000000000195
+rexl3 event=http ts=1795923344 method=GET route=/metrics status=200 headers_ms=0.384 id=req-0000000000000196
+rexl3 event=http ts=1795923344 method=GET route=/metrics status=200 headers_ms=0.417 id=req-0000000000000197
+rexl3 event=http ts=1795923345 method=GET route=/metrics status=200 headers_ms=0.598 id=req-0000000000000198
+rexl3 event=http ts=1795923345 method=GET route=/metrics status=200 headers_ms=0.672 id=req-0000000000000199
+rexl3 event=http ts=1795923345 method=GET route=/metrics status=200 headers_ms=0.317 id=req-000000000000019a
+rexl3 event=http ts=1795923346 method=POST route=/v1/completions status=200 headers_ms=28793.376 id=req-000000000000012e
+rexl3 event=inkling2_loop_graph_captured rows=64 blocks=31 chunks=2 count=28 nodes=2887 capture_ms=7.7
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41796 took_mib=6.5 mem_available_mib=49691
+rexl3 event=http ts=1795923346 method=GET route=/metrics status=200 headers_ms=0.365 id=req-000000000000019b
+rexl3 event=http ts=1795923346 method=GET route=/metrics status=200 headers_ms=0.358 id=req-000000000000019c
+rexl3 event=http ts=1795923346 method=POST route=/v1/completions status=200 headers_ms=29114.442 id=req-0000000000000130
+rexl3 event=inkling2_loop_graph_captured rows=64 blocks=30 chunks=2 count=28 nodes=2887 capture_ms=7.6
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41780 took_mib=16.4 mem_available_mib=49675
+rexl3 event=http ts=1795923347 method=GET route=/metrics status=200 headers_ms=0.624 id=req-000000000000019d
+rexl3 event=http ts=1795923347 method=GET route=/metrics status=200 headers_ms=0.655 id=req-000000000000019e
+rexl3 event=http ts=1795923347 method=POST route=/v1/completions status=200 headers_ms=30182.597 id=req-0000000000000137
+rexl3 event=http ts=1795923347 method=GET route=/metrics status=200 headers_ms=0.170 id=req-000000000000019f
+rexl3 event=inkling2_loop_graph_captured rows=64 blocks=29 chunks=2 count=28 nodes=2887 capture_ms=7.7
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41778 took_mib=2.0 mem_available_mib=49673
+rexl3 event=http ts=1795923348 method=GET route=/metrics status=200 headers_ms=0.482 id=req-00000000000001a0
+rexl3 event=http ts=1795923348 method=GET route=/metrics status=200 headers_ms=0.424 id=req-00000000000001a1
+rexl3 event=http ts=1795923348 method=GET route=/metrics status=200 headers_ms=0.342 id=req-00000000000001a2
+rexl3 event=http ts=1795923349 method=GET route=/metrics status=200 headers_ms=0.530 id=req-00000000000001a3
+rexl3 event=http ts=1795923349 method=GET route=/metrics status=200 headers_ms=0.385 id=req-00000000000001a4
+rexl3 event=http ts=1795923349 method=POST route=/v1/completions status=200 headers_ms=32187.556 id=req-0000000000000149
+rexl3 event=inkling2_loop_graph_captured rows=64 blocks=28 chunks=2 count=28 nodes=2887 capture_ms=7.5
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41786 took_mib=-8.1 mem_available_mib=49681
+rexl3 event=http ts=1795923349 method=GET route=/metrics status=200 headers_ms=0.646 id=req-00000000000001a5
+rexl3 event=http ts=1795923349 method=POST route=/v1/completions status=200 headers_ms=32505.388 id=req-000000000000013f
+rexl3 event=inkling2_loop_graph_captured rows=64 blocks=27 chunks=2 count=28 nodes=2887 capture_ms=7.2
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41786 took_mib=0.0 mem_available_mib=49681
+rexl3 event=http ts=1795923350 method=GET route=/metrics status=200 headers_ms=0.334 id=req-00000000000001a6
+rexl3 event=http ts=1795923350 method=GET route=/metrics status=200 headers_ms=0.618 id=req-00000000000001a7
+rexl3 event=http ts=1795923350 method=GET route=/metrics status=200 headers_ms=0.634 id=req-00000000000001a8
+rexl3 event=http ts=1795923351 method=GET route=/metrics status=200 headers_ms=0.565 id=req-00000000000001a9
+rexl3 event=http ts=1795923351 method=POST route=/v1/completions status=200 headers_ms=34042.243 id=req-000000000000013b
+rexl3 event=http ts=1795923351 method=POST route=/v1/completions status=200 headers_ms=34042.040 id=req-000000000000013e
+rexl3 event=inkling2_loop_graph_captured rows=64 blocks=25 chunks=2 count=28 nodes=2887 capture_ms=7.8
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41785 took_mib=0.6 mem_available_mib=49680
+rexl3 event=http ts=1795923351 method=GET route=/metrics status=200 headers_ms=0.761 id=req-00000000000001aa
+rexl3 event=http ts=1795923351 method=GET route=/metrics status=200 headers_ms=0.601 id=req-00000000000001ab
+rexl3 event=http ts=1795923352 method=GET route=/metrics status=200 headers_ms=0.363 id=req-00000000000001ac
+rexl3 event=http ts=1795923352 method=POST route=/v1/completions status=200 headers_ms=35072.898 id=req-0000000000000147
+rexl3 event=inkling2_loop_graph_captured rows=64 blocks=24 chunks=2 count=28 nodes=2887 capture_ms=7.7
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41790 took_mib=-4.3 mem_available_mib=49684
+rexl3 event=http ts=1795923352 method=GET route=/metrics status=200 headers_ms=0.333 id=req-00000000000001ad
+rexl3 event=http ts=1795923353 method=GET route=/metrics status=200 headers_ms=0.441 id=req-00000000000001ae
+rexl3 event=http ts=1795923353 method=POST route=/v1/completions status=200 headers_ms=35955.268 id=req-000000000000012b
+rexl3 event=inkling2_loop_graph_captured rows=64 blocks=23 chunks=2 count=28 nodes=2887 capture_ms=7.6
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41795 took_mib=-5.0 mem_available_mib=49689
+rexl3 event=http ts=1795923353 method=GET route=/metrics status=200 headers_ms=0.733 id=req-00000000000001af
+rexl3 event=http ts=1795923353 method=GET route=/metrics status=200 headers_ms=0.640 id=req-00000000000001b0
+rexl3 event=http ts=1795923354 method=POST route=/v1/completions status=200 headers_ms=36830.005 id=req-0000000000000136
+rexl3 event=http ts=1795923354 method=GET route=/metrics status=200 headers_ms=0.346 id=req-00000000000001b1
+rexl3 event=http ts=1795923354 method=GET route=/metrics status=200 headers_ms=0.626 id=req-00000000000001b2
+rexl3 event=inkling2_loop_graph_captured rows=64 blocks=22 chunks=2 count=28 nodes=2887 capture_ms=7.4
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41802 took_mib=-7.4 mem_available_mib=49697
+rexl3 event=http ts=1795923354 method=GET route=/metrics status=200 headers_ms=0.551 id=req-00000000000001b3
+rexl3 event=http ts=1795923354 method=POST route=/v1/completions status=200 headers_ms=37565.131 id=req-0000000000000133
+rexl3 event=inkling2_loop_graph_captured rows=64 blocks=21 chunks=2 count=28 nodes=2887 capture_ms=7.6
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41800 took_mib=2.5 mem_available_mib=49694
+rexl3 event=inkling2_loop_graph_captured rows=63 blocks=21 chunks=2 count=28 nodes=2887 capture_ms=7.1
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41800 took_mib=0.0 mem_available_mib=49694
+rexl3 event=http ts=1795923355 method=GET route=/metrics status=200 headers_ms=0.480 id=req-00000000000001b4
+rexl3 event=http ts=1795923355 method=GET route=/metrics status=200 headers_ms=0.409 id=req-00000000000001b5
+rexl3 event=http ts=1795923355 method=GET route=/metrics status=200 headers_ms=0.493 id=req-00000000000001b6
+rexl3 event=http ts=1795923356 method=GET route=/metrics status=200 headers_ms=0.192 id=req-00000000000001b7
+rexl3 event=http ts=1795923356 method=GET route=/metrics status=200 headers_ms=0.183 id=req-00000000000001b8
+rexl3 event=http ts=1795923356 method=GET route=/metrics status=200 headers_ms=0.350 id=req-00000000000001b9
+rexl3 event=http ts=1795923357 method=GET route=/metrics status=200 headers_ms=0.546 id=req-00000000000001ba
+rexl3 event=http ts=1795923357 method=GET route=/metrics status=200 headers_ms=0.378 id=req-00000000000001bb
+rexl3 event=http ts=1795923357 method=POST route=/v1/completions status=200 headers_ms=40157.242 id=req-000000000000012c
+rexl3 event=http ts=1795923357 method=POST route=/v1/completions status=200 headers_ms=40288.126 id=req-000000000000013d
+rexl3 event=http ts=1795923357 method=POST route=/v1/completions status=200 headers_ms=40434.109 id=req-0000000000000139
+rexl3 event=http ts=1795923358 method=GET route=/metrics status=200 headers_ms=0.405 id=req-00000000000001bc
+rexl3 event=inkling2_loop_graph_captured rows=64 blocks=18 chunks=2 count=28 nodes=2887 capture_ms=7.4
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41806 took_mib=-6.3 mem_available_mib=49701
+rexl3 event=http ts=1795923358 method=GET route=/metrics status=200 headers_ms=0.425 id=req-00000000000001bd
+rexl3 event=http ts=1795923358 method=POST route=/v1/completions status=200 headers_ms=41140.277 id=req-000000000000012f
+rexl3 event=http ts=1795923358 method=GET route=/metrics status=200 headers_ms=0.449 id=req-00000000000001be
+rexl3 event=inkling2_loop_graph_captured rows=61 blocks=17 chunks=2 count=28 nodes=2887 capture_ms=7.3
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41810 took_mib=-3.9 mem_available_mib=49704
+rexl3 event=http ts=1795923359 method=GET route=/metrics status=200 headers_ms=0.443 id=req-00000000000001bf
+rexl3 event=inkling2_loop_graph_captured rows=64 blocks=17 chunks=2 count=28 nodes=2887 capture_ms=6.9
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41811 took_mib=-0.9 mem_available_mib=49705
+rexl3 event=http ts=1795923359 method=GET route=/metrics status=200 headers_ms=0.575 id=req-00000000000001c0
+rexl3 event=http ts=1795923359 method=GET route=/metrics status=200 headers_ms=0.462 id=req-00000000000001c1
+rexl3 event=http ts=1795923359 method=POST route=/v1/completions status=200 headers_ms=42509.875 id=req-000000000000014a
+rexl3 event=inkling2_loop_graph_captured rows=64 blocks=16 chunks=2 count=28 nodes=2887 capture_ms=7.0
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41793 took_mib=17.3 mem_available_mib=49688
+rexl3 event=http ts=1795923360 method=GET route=/metrics status=200 headers_ms=0.453 id=req-00000000000001c2
+rexl3 event=http ts=1795923360 method=POST route=/v1/completions status=200 headers_ms=42931.726 id=req-0000000000000148
+rexl3 event=http ts=1795923360 method=GET route=/metrics status=200 headers_ms=0.442 id=req-00000000000001c3
+rexl3 event=http ts=1795923360 method=POST route=/v1/completions status=200 headers_ms=43076.727 id=req-0000000000000144
+rexl3 event=http ts=1795923360 method=GET route=/metrics status=200 headers_ms=0.727 id=req-00000000000001c4
+rexl3 event=http ts=1795923360 method=POST route=/v1/completions status=200 headers_ms=43608.455 id=req-0000000000000143
+rexl3 event=inkling2_loop_graph_captured rows=59 blocks=13 chunks=2 count=28 nodes=2887 capture_ms=7.1
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41778 took_mib=15.8 mem_available_mib=49672
+rexl3 event=http ts=1795923361 method=GET route=/metrics status=200 headers_ms=0.636 id=req-00000000000001c5
+rexl3 event=http ts=1795923361 method=GET route=/metrics status=200 headers_ms=0.144 id=req-00000000000001c6
+rexl3 event=http ts=1795923361 method=POST route=/v1/completions status=200 headers_ms=44360.930 id=req-0000000000000142
+rexl3 event=inkling2_loop_graph_captured rows=33 blocks=12 chunks=2 count=28 nodes=2887 capture_ms=7.2
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41799 took_mib=-21.2 mem_available_mib=49693
+rexl3 event=http ts=1795923361 method=POST route=/v1/completions status=200 headers_ms=44544.114 id=req-0000000000000134
+rexl3 event=http ts=1795923361 method=GET route=/metrics status=200 headers_ms=0.259 id=req-00000000000001c7
+rexl3 event=inkling2_loop_graph_captured rows=30 blocks=11 chunks=2 count=28 nodes=2887 capture_ms=7.3
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41800 took_mib=-1.1 mem_available_mib=49694
+rexl3 event=inkling2_loop_graph_captured rows=32 blocks=11 chunks=2 count=28 nodes=2887 capture_ms=7.0
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41800 took_mib=0.0 mem_available_mib=49694
+rexl3 event=http ts=1795923362 method=GET route=/metrics status=200 headers_ms=0.686 id=req-00000000000001c8
+rexl3 event=http ts=1795923362 method=POST route=/v1/completions status=200 headers_ms=45103.196 id=req-0000000000000146
+rexl3 event=http ts=1795923362 method=POST route=/v1/completions status=200 headers_ms=45105.666 id=req-000000000000013a
+rexl3 event=http ts=1795923362 method=GET route=/metrics status=200 headers_ms=0.783 id=req-00000000000001c9
+rexl3 event=inkling2_loop_graph_captured rows=16 blocks=9 chunks=2 count=28 nodes=2887 capture_ms=7.3
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41798 took_mib=2.2 mem_available_mib=49692
+rexl3 event=http ts=1795923363 method=GET route=/metrics status=200 headers_ms=0.306 id=req-00000000000001ca
+rexl3 event=inkling2_loop_graph_captured rows=15 blocks=9 chunks=2 count=28 nodes=2887 capture_ms=6.9
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41798 took_mib=-0.3 mem_available_mib=49693
+rexl3 event=http ts=1795923363 method=POST route=/v1/completions status=200 headers_ms=45781.223 id=req-0000000000000138
+rexl3 event=inkling2_loop_graph_captured rows=15 blocks=8 chunks=1 count=28 nodes=2887 capture_ms=6.8
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41798 took_mib=0.0 mem_available_mib=49693
+rexl3 event=inkling2_loop_graph_captured rows=16 blocks=8 chunks=1 count=28 nodes=2887 capture_ms=6.7
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41798 took_mib=0.0 mem_available_mib=49693
+rexl3 event=http ts=1795923363 method=GET route=/metrics status=200 headers_ms=0.360 id=req-00000000000001cb
+rexl3 event=http ts=1795923363 method=GET route=/metrics status=200 headers_ms=0.360 id=req-00000000000001cc
+rexl3 event=http ts=1795923364 method=GET route=/metrics status=200 headers_ms=0.375 id=req-00000000000001cd
+rexl3 event=http ts=1795923364 method=GET route=/metrics status=200 headers_ms=0.525 id=req-00000000000001ce
+rexl3 event=http ts=1795923364 method=GET route=/metrics status=200 headers_ms=0.434 id=req-00000000000001cf
+rexl3 event=http ts=1795923365 method=GET route=/metrics status=200 headers_ms=0.365 id=req-00000000000001d0
+rexl3 event=http ts=1795923365 method=GET route=/metrics status=200 headers_ms=0.568 id=req-00000000000001d1
+rexl3 event=http ts=1795923365 method=GET route=/metrics status=200 headers_ms=0.569 id=req-00000000000001d2
+rexl3 event=http ts=1795923366 method=GET route=/metrics status=200 headers_ms=0.291 id=req-00000000000001d3
+rexl3 event=http ts=1795923366 method=GET route=/metrics status=200 headers_ms=0.420 id=req-00000000000001d4
+rexl3 event=http ts=1795923366 method=GET route=/metrics status=200 headers_ms=0.537 id=req-00000000000001d5
+rexl3 event=http ts=1795923367 method=GET route=/metrics status=200 headers_ms=0.558 id=req-00000000000001d6
+rexl3 event=http ts=1795923367 method=GET route=/metrics status=200 headers_ms=0.339 id=req-00000000000001d7
+rexl3 event=http ts=1795923368 method=GET route=/metrics status=200 headers_ms=0.258 id=req-00000000000001d8
+rexl3 event=http ts=1795923368 method=GET route=/metrics status=200 headers_ms=0.469 id=req-00000000000001d9
+rexl3 event=inkling2_loop_graph_captured rows=15 blocks=8 chunks=2 count=28 nodes=2887 capture_ms=6.7
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41785 took_mib=13.2 mem_available_mib=49679
+rexl3 event=inkling2_loop_graph_captured rows=16 blocks=8 chunks=2 count=28 nodes=2887 capture_ms=6.8
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41784 took_mib=0.6 mem_available_mib=49679
+rexl3 event=http ts=1795923368 method=GET route=/metrics status=200 headers_ms=0.725 id=req-00000000000001da
+rexl3 event=http ts=1795923369 method=GET route=/metrics status=200 headers_ms=0.295 id=req-00000000000001db
+rexl3 event=inkling2_loop_graph_captured rows=38 blocks=8 chunks=2 count=28 nodes=2887 capture_ms=6.9
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41785 took_mib=-0.5 mem_available_mib=49679
+rexl3 event=http ts=1795923369 method=GET route=/metrics status=200 headers_ms=0.525 id=req-00000000000001dc
+rexl3 event=http ts=1795923369 method=GET route=/metrics status=200 headers_ms=0.423 id=req-00000000000001dd
+rexl3 event=inkling2_loop_graph_captured rows=37 blocks=8 chunks=2 count=28 nodes=2887 capture_ms=9.3
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41793 took_mib=-8.1 mem_available_mib=49687
+rexl3 event=http ts=1795923370 method=GET route=/metrics status=200 headers_ms=0.324 id=req-00000000000001de
+rexl3 event=http ts=1795923370 method=GET route=/metrics status=200 headers_ms=0.638 id=req-00000000000001df
+rexl3 event=inkling2_loop_graph_captured rows=36 blocks=8 chunks=2 count=28 nodes=2887 capture_ms=8.7
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41795 took_mib=-2.4 mem_available_mib=49690
+rexl3 event=http ts=1795923370 method=GET route=/metrics status=200 headers_ms=0.793 id=req-00000000000001e0
+rexl3 event=http ts=1795923371 method=GET route=/metrics status=200 headers_ms=0.472 id=req-00000000000001e1
+rexl3 event=http ts=1795923371 method=GET route=/metrics status=200 headers_ms=0.399 id=req-00000000000001e2
+rexl3 event=http ts=1795923371 method=GET route=/metrics status=200 headers_ms=0.500 id=req-00000000000001e3
+rexl3 event=http ts=1795923372 method=POST route=/v1/completions status=200 headers_ms=54852.639 id=req-000000000000012d
+rexl3 event=http ts=1795923372 method=POST route=/v1/completions status=200 headers_ms=54851.602 id=req-0000000000000131
+rexl3 event=inkling2_loop_graph_captured rows=15 blocks=6 chunks=2 count=28 nodes=2887 capture_ms=6.9
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41800 took_mib=-4.8 mem_available_mib=49695
+rexl3 event=http ts=1795923372 method=GET route=/metrics status=200 headers_ms=0.503 id=req-00000000000001e4
+rexl3 event=http ts=1795923372 method=GET route=/metrics status=200 headers_ms=0.581 id=req-00000000000001e5
+rexl3 event=http ts=1795923372 method=POST route=/v1/completions status=200 headers_ms=55393.971 id=req-0000000000000132
+rexl3 event=http ts=1795923372 method=POST route=/v1/completions status=200 headers_ms=55637.267 id=req-0000000000000135
+rexl3 event=http ts=1795923373 method=GET route=/metrics status=200 headers_ms=0.598 id=req-00000000000001e6
+rexl3 event=inkling2_loop_graph_captured rows=10 blocks=4 chunks=2 count=28 nodes=2887 capture_ms=9.3
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41783 took_mib=16.9 mem_available_mib=49678
+rexl3 event=inkling2_loop_graph_captured rows=4 blocks=4 chunks=2 count=28 nodes=2887 capture_ms=9.2
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41783 took_mib=0.2 mem_available_mib=49678
+rexl3 event=http ts=1795923373 method=GET route=/metrics status=200 headers_ms=0.558 id=req-00000000000001e7
+rexl3 event=http ts=1795923373 method=POST route=/v1/completions status=200 headers_ms=56200.801 id=req-000000000000013c
+rexl3 event=http ts=1795923373 method=POST route=/v1/completions status=200 headers_ms=56229.461 id=req-0000000000000145
+rexl3 event=http ts=1795923373 method=GET route=/metrics status=200 headers_ms=0.240 id=req-00000000000001e8
+rexl3 event=inkling2_loop_graph_captured rows=2 blocks=2 chunks=2 count=28 nodes=2887 capture_ms=8.9
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41795 took_mib=-12.5 mem_available_mib=49690
+rexl3 event=http ts=1795923373 method=POST route=/v1/completions status=200 headers_ms=56295.186 id=req-0000000000000141
+rexl3 event=inkling2_loop_graph_captured rows=4 blocks=1 chunks=2 count=28 nodes=2887 capture_ms=8.8
+rexl3 event=mem_stage stage=graph_captured cuda_free_mib=41795 took_mib=0.0 mem_available_mib=49690
+rexl3 event=http ts=1795923374 method=GET route=/metrics status=200 headers_ms=0.587 id=req-00000000000001e9
+rexl3 event=http ts=1795923374 method=POST route=/v1/completions status=200 headers_ms=56946.043 id=req-0000000000000140
+rexl3 event=http ts=1795923374 method=GET route=/metrics status=200 headers_ms=0.238 id=req-00000000000001ea
+rexl3 event=http ts=1795923374 method=GET route=/metrics status=200 headers_ms=0.341 id=req-00000000000001eb
+rexl3 event=http ts=1795923375 method=GET route=/metrics status=200 headers_ms=0.253 id=req-00000000000001ec
+rexl3 event=http ts=1795923376 method=GET route=/v1/models status=200 headers_ms=0.116 id=req-00000000000001ed

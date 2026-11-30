@@ -1,0 +1,132 @@
+{
+ "names": [
+  "prose",
+  "extra00",
+  "extra05",
+  "extra07",
+  "extra08",
+  "extra10",
+  "extra11",
+  "extra13",
+  "extra14",
+  "extra15",
+  "extra17",
+  "extra18",
+  "extra19",
+  "extra21",
+  "extra22",
+  "extra23",
+  "extra24",
+  "extra28",
+  "extra29"
+ ],
+ "modes": [
+  "none",
+  "engine"
+ ],
+ "controls": [
+  "prose",
+  "extra00"
+ ],
+ "core": [
+  "prose",
+  "extra19",
+  "extra17",
+  "extra08",
+  "extra15"
+ ],
+ "additional": [
+  "extra00",
+  "extra05",
+  "extra07",
+  "extra10",
+  "extra11",
+  "extra13",
+  "extra14",
+  "extra18",
+  "extra21",
+  "extra22",
+  "extra23",
+  "extra24",
+  "extra28",
+  "extra29"
+ ],
+ "planned": {
+  "prose": [
+   "none",
+   "engine"
+  ],
+  "extra00": [
+   "none",
+   "engine"
+  ],
+  "extra05": [
+   "none",
+   "engine"
+  ],
+  "extra07": [
+   "none",
+   "engine"
+  ],
+  "extra08": [
+   "none",
+   "engine"
+  ],
+  "extra10": [
+   "none",
+   "engine"
+  ],
+  "extra11": [
+   "none",
+   "engine"
+  ],
+  "extra13": [
+   "none",
+   "engine"
+  ],
+  "extra14": [
+   "none",
+   "engine"
+  ],
+  "extra15": [
+   "none",
+   "engine"
+  ],
+  "extra17": [
+   "none",
+   "engine"
+  ],
+  "extra18": [
+   "none",
+   "engine"
+  ],
+  "extra19": [
+   "none",
+   "engine"
+  ],
+  "extra21": [
+   "none",
+   "engine"
+  ],
+  "extra22": [
+   "none",
+   "engine"
+  ],
+  "extra23": [
+   "none",
+   "engine"
+  ],
+  "extra24": [
+   "none",
+   "engine"
+  ],
+  "extra28": [
+   "none",
+   "engine"
+  ],
+  "extra29": [
+   "none",
+   "engine"
+  ]
+ }
+}

@@ -43,8 +43,8 @@
    },
    "containers": [
     [
-     "other-service-1",
-     "other-service:tag",
+     "mentatd",
+     "mmastrac/mentatd:0.17.1",
      "Up 3 weeks"
     ]
    ],
@@ -148,8 +148,8 @@
    },
    "containers": [
     [
-     "other-service-1",
-     "other-service:tag",
+     "mentatd",
+     "mmastrac/mentatd:0.17.1",
      "Up 3 weeks"
     ]
    ],
@@ -253,8 +253,8 @@
    },
    "containers": [
     [
-     "other-service-1",
-     "other-service:tag",
+     "mentatd",
+     "mmastrac/mentatd:0.17.1",
      "Up 3 weeks"
     ]
    ],
@@ -358,8 +358,8 @@
    },
    "containers": [
     [
-     "other-service-1",
-     "other-service:tag",
+     "mentatd",
+     "mmastrac/mentatd:0.17.1",
      "Up 3 weeks"
     ]
    ],
@@ -450,6 +450,6 @@
    "cuda_driver": "13.0",
    "cublas": "13.1.1"
   },
-  "other_service_image": "other-service:tag (Up 3 weeks on every node)"
+  "mentatd_image": "mmastrac/mentatd:0.17.1 (Up 3 weeks on every node)"
  }
 }

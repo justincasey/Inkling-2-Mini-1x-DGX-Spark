@@ -104,7 +104,7 @@ source "$ROOT/config/pins.sh"
 : "${CONTAINER:=inkling-2-mini-1x-dgx-spark}"                                    # this recipe's container name (allowed beside the server)
 : "${REXL3_SRC:=$HOME/projects/rexl3-inkling2-loop}"                             # local engine git repository (this machine)
 : "${SMALL_MODEL_DIR:=/home/spark/models/Inkling-2-Small-EXL3-4bpw}"             # the Small's pack on the node: engine-test goldens reads its mtp.safetensors (read-only)
-: "${ALLOWED_CONTAINERS:=other-service-1 other-service-2}"                                     # containers that may run beside the server
+: "${ALLOWED_CONTAINERS:=mentatd glm53-nfs}"                                     # containers that may run beside the server
 : "${STOP_OTHER:=}"                                                              # shell command: stop the GPU's usual owner
 : "${RESTORE_OTHER:=}"                                                           # shell command: bring it back
 : "${SERVED_NAME:=inkling-2-mini-1x-dgx-spark}"
@@ -112,13 +112,24 @@ source "$ROOT/config/pins.sh"
 : "${API_KEY:=}"                                                                 # the engine has no API key: refused when set
 : "${PROFILE:=bootstrap}"
 : "${KV_TOKENS:=}"
-: "${PREFILL_CHUNK:=4096}"
+: "${PREFILL_CHUNK:=4096}"                                                      # --prefill-chunk: 4,096 ships (a chunk is atomic for the sequences behind it); 8,192 is the opt-in cap. A chunk is atomic for
+                                                                                 # the other sequences, so the engine caps a prefill that competes with a
+                                                                                 # generating stream at 4,096 rows (PREFILL_STEP_ROWS); a cold prefill
+                                                                                 # nothing waits behind uses the whole chunk (docs/PREFILL-SPEED.md)
 : "${EXTRA_FLAGS:=}"                                                             # more rexl3-serve flags
 : "${EXTRA_ENV:=}"                                                               # more KEY=VALUE words
 : "${READY_TIMEOUT_S:=1800}"                                                     # start: wait this long for /health
 # The shipping defaults: every feature has its gate record (docs/DECISIONS.md): the block drafter (4.6), the prefix cache (4.5) and the
 # vision tower (4.7) work together (the drafter and the cache serve image prompts; the cache keys an image by its content).
-: "${SPEC:=dspark}"                                                              # --spec: dspark|none|copy|auto
+: "${SPEC:=dspark}"                                                              # --spec: dspark|dflash2|none|copy|auto (dspark: the pack's own
+                                                                                 # block drafter; dflash2: the trained DFlash2 draft from DRAFT_DIR)
+: "${DRAFT_QUANT:=bf16}"                                                          # dflash2 only: the draft's weights, bf16 (as published), 8 (E4M3) or 4
+                                                                                 # (E2M1); refused by name with any other SPEC
+: "${DRAFT_DIR:=$MODELS_DIR/Inkling-2-Mini-DFlash2}"                                # the trained draft's pack (--draft): SPEC=dflash2, or SPEC=auto with
+                                                                                 # DRAFT_PICK not off
+: "${DRAFT_PICK:=off}"                                                            # SPEC=auto only: off (the pack's drafter and the copy drafter, as
+                                                                                 # before), auto (both block drafters, the drafter per stream chosen from
+                                                                                 # the stream's own text), dspark or dflash2 (both attached, one forced)
 : "${PREFIX_CACHE:=on}"                                                          # --prefix-cache on|off, auto (no flag) or MiB
 : "${VISION:=on}"                                                                # off: --no-vision
 : "${MEMORY_FLOOR_GIB:=}"                                                        # REXL3_MEMORY_FLOOR_GIB (empty: the engine's 8)
@@ -182,11 +193,23 @@ done
 [[ -z $API_KEY ]] || _bad "REXL3 serves without an API key: unset API_KEY and keep the port on a private network"
 [[ -z $REXL3_COMMIT || $REXL3_COMMIT =~ ^[0-9a-f]{40}$ ]] || _bad "REXL3_COMMIT must be empty or a full commit sha (config/pins.sh)"
 [[ $REXL3_UPSTREAM_BASE =~ ^[0-9a-f]{40}$ ]] || _bad "REXL3_UPSTREAM_BASE must be a full commit sha (config/pins.sh)"
-[[ $SPEC =~ ^(none|copy|dspark|auto)$ ]] || _bad "SPEC is none, copy, dspark or auto (got '$SPEC')"
+[[ $SPEC =~ ^(none|copy|dspark|dflash2|auto)$ ]] || _bad "SPEC is none, copy, dspark, dflash2 or auto (got '$SPEC')"
+[[ $DRAFT_QUANT =~ ^(bf16|8|4)$ ]] || _bad "DRAFT_QUANT is bf16, 8 or 4 (got '$DRAFT_QUANT')"
+[[ $DRAFT_PICK =~ ^(off|auto|dspark|dflash2)$ ]] || _bad "DRAFT_PICK is off, auto, dspark or dflash2 (got '$DRAFT_PICK')"
+[[ $SPEC == auto ]] || [[ $DRAFT_PICK == off ]] || _bad "DRAFT_PICK is SPEC=auto's (got SPEC=$SPEC: --spec dflash2 is the trained draft alone, --spec dspark the pack's)"
+# the trained draft joins the boot for SPEC=dflash2, or for SPEC=auto when DRAFT_PICK asks for it
+use_draft() { [[ $SPEC == dflash2 ]] || { [[ $SPEC == auto ]] && [[ $DRAFT_PICK != off ]]; }; }
+use_draft || { [[ $DRAFT_QUANT == bf16 ]] || _bad "DRAFT_QUANT=$DRAFT_QUANT is the trained draft's: SPEC is $SPEC (the pack's own drafter is 4-bit EXL3 and takes no quantisation flag)"; }
+! use_draft || [[ $DRAFT_DIR =~ ^/[A-Za-z0-9._/-]+$ ]] || _bad "DRAFT_DIR must be an absolute path of letters, digits and ._/- with SPEC=dflash2 or auto (got '$DRAFT_DIR')"
+# The DFlash2 draft's context rings are not in a prefix-cache snapshot yet: a restore would draft on a ring the sequence no longer has,
+# so the pair is refused here (print-serve prints nothing and exits non-zero) rather than served with a silently stale context.
 [[ $PREFIX_CACHE =~ ^(on|off|auto|[0-9]+)$ ]] || _bad "PREFIX_CACHE is on, off, auto or a whole number of MiB (got '$PREFIX_CACHE')"
 [[ $VISION =~ ^(on|off)$ ]] || _bad "VISION is on or off (got '$VISION')"
 # `cache_runs`: whether the configured server runs a prefix cache (the cache gate needs one). The cache serves text and images alike.
 cache_runs() { [[ $PREFIX_CACHE != off && $PREFIX_CACHE != 0 ]]; }
+# The DFlash2 draft's context rings are not in a prefix-cache snapshot yet: a restore would draft on a ring the sequence no longer has, so
+# the pair is refused (print-serve prints nothing and exits non-zero) rather than served with a silently stale context.
+! use_draft || ! cache_runs || _bad "SPEC=$SPEC with the trained draft needs PREFIX_CACHE=off: its context rings are not carried in a snapshot yet (a restored slot would draft on a stale ring); set PREFIX_CACHE=off"
 if [[ -n $MEMORY_FLOOR_GIB ]] && ! { [[ $MEMORY_FLOOR_GIB =~ ^[0-9]+(\.[0-9]+)?$ ]] && awk -v v="$MEMORY_FLOOR_GIB" 'BEGIN {exit !(v >= 0.25)}'; }; then
   _bad "MEMORY_FLOOR_GIB is empty (engine default 8) or a number of GiB >= 0.25 (got '$MEMORY_FLOOR_GIB')"
 fi
@@ -462,9 +485,14 @@ serve_cmd() {
   env=(HOME="/home/$SSH_USER" USER="$SSH_USER" LOGNAME="$SSH_USER"
     PATH=/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin RUST_BACKTRACE=1)
   [[ -z $MEMORY_FLOOR_GIB ]] || env+=(REXL3_MEMORY_FLOOR_GIB="$MEMORY_FLOOR_GIB")
+  # the trained draft's form is the engine's env (REXL3_INKLING2_LOOP_DRAFT_QUANT); every other SPEC runs without it
+  use_draft && env+=(REXL3_INKLING2_LOOP_DRAFT_QUANT="$DRAFT_QUANT")
   env+=("${extra_env[@]}")
   args=(--model "$MODEL_DIR" --max-model-len "$MAX_MODEL_LEN" --slots "$SLOTS" --kv-tokens "$KV_TOKENS"
     --prefill-chunk "$PREFILL_CHUNK" --kv-dtype int8 --spec "$SPEC")
+  use_draft && args+=(--draft "$DRAFT_DIR")
+  # auto attaches both block drafters; the switch says whether the stream picks or one is forced
+  [[ $SPEC != auto ]] || [[ $DRAFT_PICK == off ]] || env+=(REXL3_INKLING2_LOOP_SPEC_PICK="${DRAFT_PICK/auto/auto}")
   case $PREFIX_CACHE in
     on|off) args+=(--prefix-cache "$PREFIX_CACHE") ;;
     auto) ;;   # the engine's default: on when the KV plan leaves memory spare
@@ -934,7 +962,7 @@ cmd_record() {
   REC_DIRTY="$(git -C "$ROOT" status --porcelain 2>/dev/null | sed 's/^...//' || true)" \
   REC_MODEL_REPO="$MODEL_REPO" REC_MODEL_REV="$MODEL_REV" REC_MODEL_DIR="$MODEL_DIR" REC_PINNED="$REXL3_COMMIT" \
   REC_UPSTREAM_BASE="$REXL3_UPSTREAM_BASE" \
-  REC_CONFIG="$(for k in PROFILE PROFILE_MEASURED SERVED_NAME PORT MAX_MODEL_LEN SLOTS KV_TOKENS PREFILL_CHUNK SPEC PREFIX_CACHE VISION \
+  REC_CONFIG="$(for k in PROFILE PROFILE_MEASURED SERVED_NAME PORT MAX_MODEL_LEN SLOTS KV_TOKENS PREFILL_CHUNK SPEC DRAFT_QUANT DRAFT_DIR DRAFT_PICK PREFIX_CACHE VISION \
     MEMORY_FLOOR_GIB EXTRA_FLAGS EXTRA_ENV GPU_CLOCKS \
     GUARD_START_MIB GUARD_MIB GUARD_SWAP_MAX_MIB GUARD_SWAP_AVAIL_MIB DROP_CACHES_EVERY_S; do printf '%s=%s\n' "$k" "${!k:-}"; done)" \
   python3 - <<'PY' || die "could not write the record"
