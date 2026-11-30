@@ -5,7 +5,7 @@ The evidence of this recipe: one directory per measurement, `bench/records/<date
 ## Two kinds
 
 - **A gate record** has `"gate": "<name>"` in `meta.json`. It is the evidence of one rung of the bring-up ladder (`./autoresearch.sh`), which asks `scripts/check_record.py` about the gate's newest record. Several records may share a gate (a rerun, another profile); the newest one counts.
-- **A record without a gate** is evidence that no rung reads and that the index leaves out: the node probe (`2026-11-22-node-probe`), `2026-11-24-series-host-tests`, the quality-cost arms (`2026-11-29-quality-arms`), the owner-requested clock A/B (`2026-11-29-clock-cap-ab`), the v0.1.3 merge with its pin and identity evidence (`2026-11-29-rexl3-v013-port`) and the measured hot-list negative (`2026-11-29-dflash2-hotvocab-v013`).
+- **A record without a gate** is evidence that no rung reads and that the index leaves out: the node probe (`2026-11-22-node-probe`), `2026-11-24-series-host-tests`, the quality-cost arms (`2026-11-29-quality-arms`), the owner-requested clock A/B (`2026-11-29-clock-cap-ab`), the v0.1.3 merge with its pin and identity evidence (`2026-11-29-rexl3-v013-port`) the measured hot-list negative (`2026-11-29-dflash2-hotvocab-v013`) and the A-lane deployment of the claimed configuration (`2026-11-29-deploy-node1`).
 
 ## What the checker requires of a gate record (`scripts/check_record.py`)
 
