@@ -1,0 +1,854 @@
+# HELP rexl3_decisions_total Decision question score jobs by terminal/admission status (not HTTP request count).
+# TYPE rexl3_decisions_total counter
+rexl3_decisions_total{status="admitted"} 0
+rexl3_decisions_total{status="completed"} 0
+rexl3_decisions_total{status="cancelled"} 0
+# HELP rexl3_decision_prompt_tokens_total Prompt tokens admitted to native score jobs.
+# TYPE rexl3_decision_prompt_tokens_total counter
+rexl3_decision_prompt_tokens_total 0
+# HELP rexl3_decisions_cached_tokens_total Prefix tokens reused by completed native score jobs.
+# TYPE rexl3_decisions_cached_tokens_total counter
+rexl3_decisions_cached_tokens_total 0
+# HELP rexl3_build_info Build identity (labels); always 1.
+# TYPE rexl3_build_info gauge
+rexl3_build_info{version="0.1.3",commit="5cf49a847070938d0a6d1f46921ab8cb4c5d42b5",system_fingerprint="fp_5cf49a847070_690cfea7_cb1311_kvi8",nvcc="13.0.88",cuda_arch="sm_121",kernel_hash="690cfea7da71a097",cudart="13.0",cuda_driver="13.0",cublas="13.1.1"} 1
+# HELP rexl3_engine_info Pack fingerprints, validation and KV plan (labels); always 1.
+# TYPE rexl3_engine_info gauge
+rexl3_engine_info{target_fingerprint="sha256:f8068e796ebca6c14e7af1b703865e1264515de4a970d18b6065fbb672481b55",draft_fingerprint="sha256:1d0f53bf8e20cb5aab806926ff8687aa212c89447787196397f2c52b6e982463",pack_validated="no (--allow-unvalidated-pack)",pack_warning="this pack is not one this release was validated on; it is served only because --allow-unvalidated-pack was given",draft_validated="no (--allow-unvalidated-pack)",load_mode="pipeline",load_workers="8",load_staging_mib="128",load_arena_blocks="1",load_arena_slack_mib="801",draft_form="e4m3",draft_bytes="821916224",kv_dtype="int8",slots="4",kv_pages="4100",kv_tokens="1048576",spec="auto",drafter="dflash2",prefix_cache="16 entries, 10.10 GiB",prefix_cache_reach_tokens="393216",spec_budget="Plan, 7 drafts"} 1
+# HELP rexl3_reasoning_info The model's reasoning capabilities as checked at load (labels); always 1.
+# TYPE rexl3_reasoning_info gauge
+rexl3_reasoning_info{source="declared",verdict="ok",reasons="true",controls="reasoning_effort",levels="none,minimal,low,medium,high,xhigh,max",budget="false",default_thinking="off",close="<|end_message|>"} 1
+# HELP rexl3_boot_phase_seconds Seconds from process start to each boot phase.
+# TYPE rexl3_boot_phase_seconds gauge
+rexl3_boot_phase_seconds{phase="tokenizer_loaded"} 0.808
+rexl3_boot_phase_seconds{phase="listening"} 0.809
+rexl3_boot_phase_seconds{phase="weights_loaded"} 9.871
+rexl3_boot_phase_seconds{phase="drafter_loaded"} 11.293
+rexl3_boot_phase_seconds{phase="kv_planned"} 13.922
+rexl3_boot_phase_seconds{phase="ready"} 13.946
+# HELP rexl3_boot_phase_gib GiB made resident by each boot phase that has a size.
+# TYPE rexl3_boot_phase_gib gauge
+rexl3_boot_phase_gib{phase="weights_loaded"} 13.553
+rexl3_boot_phase_gib{phase="drafter_loaded"} 0.615
+rexl3_boot_phase_gib{phase="kv_planned"} 18.141
+# HELP rexl3_load_stage_seconds Seconds the weight loader spent in each stage (read, convert, malloc, memcpy, memset, wait, pin) per component (scan, target, draft, vision, engine). Summed over loader threads: equals wall time while one thread loads, more when several do.
+# TYPE rexl3_load_stage_seconds gauge
+rexl3_load_stage_seconds{component="scan",stage="read"} 24.1821
+rexl3_load_stage_seconds{component="scan",stage="convert"} 0.9108
+rexl3_load_stage_seconds{component="scan",stage="malloc"} 2.4528
+rexl3_load_stage_seconds{component="scan",stage="memcpy"} 0.4078
+rexl3_load_stage_seconds{component="scan",stage="memset"} 0.0036
+rexl3_load_stage_seconds{component="scan",stage="wait"} 0.0000
+rexl3_load_stage_seconds{component="all",stage="wall"} 0.4318
+# HELP rexl3_load_stage_bytes Bytes each weight-loader stage moved or converted.
+# TYPE rexl3_load_stage_bytes gauge
+rexl3_load_stage_bytes{component="scan",stage="read"} 14781429340
+rexl3_load_stage_bytes{component="scan",stage="convert"} 311944448
+rexl3_load_stage_bytes{component="scan",stage="malloc"} 51475364636
+rexl3_load_stage_bytes{component="scan",stage="memcpy"} 15651397568
+rexl3_load_stage_bytes{component="scan",stage="memset"} 33195645980
+rexl3_load_stage_bytes{component="scan",stage="wait"} 0
+rexl3_load_stage_bytes{component="all",stage="wall"} 233870336
+# HELP rexl3_load_stage_calls Calls each weight-loader stage made.
+# TYPE rexl3_load_stage_calls gauge
+rexl3_load_stage_calls{component="scan",stage="read"} 57369
+rexl3_load_stage_calls{component="scan",stage="convert"} 19499
+rexl3_load_stage_calls{component="scan",stage="malloc"} 2588
+rexl3_load_stage_calls{component="scan",stage="memcpy"} 11599
+rexl3_load_stage_calls{component="scan",stage="memset"} 539
+rexl3_load_stage_calls{component="scan",stage="wait"} 38
+rexl3_load_stage_calls{component="all",stage="wall"} 1
+# HELP rexl3_engine_heartbeat_age_seconds Age of last safe engine progress, with phase-specific readiness budgets.
+# TYPE rexl3_engine_heartbeat_age_seconds gauge
+rexl3_engine_heartbeat_age_seconds 4.000483481
+# HELP rexl3_request_timeouts_total End-to-end request deadlines expired.
+# TYPE rexl3_request_timeouts_total counter
+rexl3_request_timeouts_total 0
+# HELP rexl3_stream_failures_total Terminal bounded-stream producer failures (not HTTP header success).
+# TYPE rexl3_stream_failures_total counter
+rexl3_stream_failures_total 0
+# HELP rexl3_ready 1 while the engine is up and healthy (what /health reports).
+# TYPE rexl3_ready gauge
+rexl3_ready 1
+# HELP rexl3_engine_state Engine state, one series per state, 1 for the current one (loading, ok, draining, degraded, failed).
+# TYPE rexl3_engine_state gauge
+rexl3_engine_state{state="loading"} 0
+rexl3_engine_state{state="ok"} 1
+rexl3_engine_state{state="draining"} 0
+rexl3_engine_state{state="degraded"} 0
+rexl3_engine_state{state="failed"} 0
+# HELP rexl3_uptime_seconds Seconds since the process started.
+# TYPE rexl3_uptime_seconds gauge
+rexl3_uptime_seconds 694.4
+# HELP rexl3_requests_total Requests admitted.
+# TYPE rexl3_requests_total counter
+rexl3_requests_total 95
+# HELP rexl3_requests_rejected_total Requests that never ran, counted once each: queue full, can never fit, malformed, server shutting down, queue timeout.
+# TYPE rexl3_requests_rejected_total counter
+rexl3_requests_rejected_total 0
+# HELP rexl3_requests_queue_full_total Requests refused with 429 because the queue was full.
+# TYPE rexl3_requests_queue_full_total counter
+rexl3_requests_queue_full_total 0
+# HELP rexl3_queue_timeouts_total Requests answered 503 after waiting longer than --queue-timeout.
+# TYPE rexl3_queue_timeouts_total counter
+rexl3_queue_timeouts_total 0
+# HELP rexl3_requests_cancelled_total Engine cancellations before normal engine completion, including client departures and server stop-string cuts; not server failures.
+# TYPE rexl3_requests_cancelled_total counter
+rexl3_requests_cancelled_total 0
+# HELP rexl3_queue_depth Requests waiting for a free slot.
+# TYPE rexl3_queue_depth gauge
+rexl3_queue_depth 0
+# HELP rexl3_prefilling_sequences Admitted sequences whose prompt is still being prefilled.
+# TYPE rexl3_prefilling_sequences gauge
+rexl3_prefilling_sequences 0
+# HELP rexl3_failed_sequences_total Sequences the engine failed (a bad row, a prefill error, a failed step).
+# TYPE rexl3_failed_sequences_total counter
+rexl3_failed_sequences_total 0
+# HELP rexl3_prompt_tokens_total Full prompt tokens of admitted requests, including cached prefixes; not actual prefill work.
+# TYPE rexl3_prompt_tokens_total counter
+rexl3_prompt_tokens_total 1410254
+# HELP rexl3_completion_tokens_total Tokens produced in real engine token batches; not SSE events or delivered client tokens.
+# TYPE rexl3_completion_tokens_total counter
+rexl3_completion_tokens_total 14753
+# HELP rexl3_spec_drafted_total Draft tokens proposed, accumulated when requests finish.
+# TYPE rexl3_spec_drafted_total counter
+rexl3_spec_drafted_total 16050
+# HELP rexl3_spec_accepted_total Draft tokens accepted, accumulated when requests finish.
+# TYPE rexl3_spec_accepted_total counter
+rexl3_spec_accepted_total 9298
+# HELP rexl3_spec_rounds_total Verify rounds of finished requests.
+# TYPE rexl3_spec_rounds_total counter
+rexl3_spec_rounds_total 5360
+# HELP rexl3_active_sequences Sequences decoding.
+# TYPE rexl3_active_sequences gauge
+rexl3_active_sequences 0
+# HELP rexl3_step_errors_total Engine rounds that returned an error.
+# TYPE rexl3_step_errors_total counter
+rexl3_step_errors_total 0
+# HELP rexl3_max_model_len Longest prompt plus generation one request may hold: the smaller of the configured window and the KV pool the plan allocated.
+# TYPE rexl3_max_model_len gauge
+rexl3_max_model_len 262144
+# HELP rexl3_configured_max_model_len The context window as configured (--max-model-len).
+# TYPE rexl3_configured_max_model_len gauge
+rexl3_configured_max_model_len 262144
+# HELP rexl3_cache_config_info The per-request limit as a kv_cache_size_tokens label (read by r0b0bench) and the configured window; always 1.
+# TYPE rexl3_cache_config_info gauge
+rexl3_cache_config_info{kv_cache_size_tokens="262144",configured_max_model_len="262144"} 1
+# HELP rexl3_image_retained_bytes Image input byte credits including queued work.
+# TYPE rexl3_image_retained_bytes gauge
+rexl3_image_retained_bytes 0
+# HELP rexl3_image_preparation_jobs Admitted image preparation jobs including bounded waiters.
+# TYPE rexl3_image_preparation_jobs gauge
+rexl3_image_preparation_jobs 0
+# HELP rexl3_image_preparation_bytes CPU preparation byte credits held by workers.
+# TYPE rexl3_image_preparation_bytes gauge
+rexl3_image_preparation_bytes 0
+# HELP rexl3_image_gate_wait_count Image preparation admission attempts.
+# TYPE rexl3_image_gate_wait_count counter
+rexl3_image_gate_wait_count 0
+# HELP rexl3_image_gate_wait_max_seconds Maximum image preparation gate wait seconds.
+# TYPE rexl3_image_gate_wait_max_seconds gauge
+rexl3_image_gate_wait_max_seconds 0.000000
+# HELP rexl3_image_gate_rejected_total Image preparation admission refusals.
+# TYPE rexl3_image_gate_rejected_total counter
+rexl3_image_gate_rejected_total 0
+# HELP rexl3_image_preparation_cancelled_total Blocking image jobs cooperatively stopped after cancellation.
+# TYPE rexl3_image_preparation_cancelled_total counter
+rexl3_image_preparation_cancelled_total 0
+# HELP rexl3_images_processed_total Successfully encoded images.
+# TYPE rexl3_images_processed_total counter
+rexl3_images_processed_total 0
+# HELP rexl3_image_preparation_timeout_total Image preparation hard deadline expirations.
+# TYPE rexl3_image_preparation_timeout_total counter
+rexl3_image_preparation_timeout_total 0
+# HELP rexl3_image_fetch_total Remote image fetch results.
+# TYPE rexl3_image_fetch_total counter
+rexl3_image_fetch_total{result="ok"} 0
+rexl3_image_fetch_total{result="denied"} 0
+rexl3_image_fetch_total{result="timeout"} 0
+rexl3_image_fetch_total{result="oversize"} 0
+rexl3_image_fetch_total{result="bad_type"} 0
+# HELP rexl3_spec_position_offered_total Rounds in which the drafter produced a draft at this position.
+# TYPE rexl3_spec_position_offered_total counter
+rexl3_spec_position_offered_total{mode="greedy",streams="1",position="1"} 1714
+rexl3_spec_position_offered_total{mode="greedy",streams="1",position="2"} 1704
+rexl3_spec_position_offered_total{mode="greedy",streams="1",position="3"} 1535
+rexl3_spec_position_offered_total{mode="greedy",streams="1",position="4"} 943
+rexl3_spec_position_offered_total{mode="greedy",streams="1",position="5"} 472
+rexl3_spec_position_offered_total{mode="greedy",streams="1",position="6"} 198
+rexl3_spec_position_offered_total{mode="greedy",streams="1",position="7"} 19
+rexl3_spec_position_offered_total{mode="greedy",streams="2+",position="1"} 2045
+rexl3_spec_position_offered_total{mode="greedy",streams="2+",position="2"} 1869
+rexl3_spec_position_offered_total{mode="greedy",streams="2+",position="3"} 1214
+rexl3_spec_position_offered_total{mode="greedy",streams="2+",position="4"} 916
+rexl3_spec_position_offered_total{mode="greedy",streams="2+",position="5"} 643
+rexl3_spec_position_offered_total{mode="greedy",streams="2+",position="6"} 398
+rexl3_spec_position_offered_total{mode="greedy",streams="2+",position="7"} 243
+# HELP rexl3_spec_position_verified_total Rounds in which the verify window carried the draft at this position.
+# TYPE rexl3_spec_position_verified_total counter
+rexl3_spec_position_verified_total{mode="greedy",streams="1",position="1"} 1714
+rexl3_spec_position_verified_total{mode="greedy",streams="1",position="2"} 1704
+rexl3_spec_position_verified_total{mode="greedy",streams="1",position="3"} 1535
+rexl3_spec_position_verified_total{mode="greedy",streams="1",position="4"} 943
+rexl3_spec_position_verified_total{mode="greedy",streams="1",position="5"} 472
+rexl3_spec_position_verified_total{mode="greedy",streams="1",position="6"} 198
+rexl3_spec_position_verified_total{mode="greedy",streams="1",position="7"} 19
+rexl3_spec_position_verified_total{mode="greedy",streams="2+",position="1"} 2045
+rexl3_spec_position_verified_total{mode="greedy",streams="2+",position="2"} 1869
+rexl3_spec_position_verified_total{mode="greedy",streams="2+",position="3"} 1214
+rexl3_spec_position_verified_total{mode="greedy",streams="2+",position="4"} 916
+rexl3_spec_position_verified_total{mode="greedy",streams="2+",position="5"} 643
+rexl3_spec_position_verified_total{mode="greedy",streams="2+",position="6"} 398
+rexl3_spec_position_verified_total{mode="greedy",streams="2+",position="7"} 243
+# HELP rexl3_spec_position_reached_total Rounds in which every earlier draft was accepted, so this position was tested against the target.
+# TYPE rexl3_spec_position_reached_total counter
+rexl3_spec_position_reached_total{mode="greedy",streams="1",position="1"} 1714
+rexl3_spec_position_reached_total{mode="greedy",streams="1",position="2"} 1247
+rexl3_spec_position_reached_total{mode="greedy",streams="1",position="3"} 823
+rexl3_spec_position_reached_total{mode="greedy",streams="1",position="4"} 449
+rexl3_spec_position_reached_total{mode="greedy",streams="1",position="5"} 201
+rexl3_spec_position_reached_total{mode="greedy",streams="1",position="6"} 87
+rexl3_spec_position_reached_total{mode="greedy",streams="1",position="7"} 9
+rexl3_spec_position_reached_total{mode="greedy",streams="2+",position="1"} 2045
+rexl3_spec_position_reached_total{mode="greedy",streams="2+",position="2"} 1439
+rexl3_spec_position_reached_total{mode="greedy",streams="2+",position="3"} 732
+rexl3_spec_position_reached_total{mode="greedy",streams="2+",position="4"} 515
+rexl3_spec_position_reached_total{mode="greedy",streams="2+",position="5"} 324
+rexl3_spec_position_reached_total{mode="greedy",streams="2+",position="6"} 176
+rexl3_spec_position_reached_total{mode="greedy",streams="2+",position="7"} 89
+# HELP rexl3_spec_position_accepted_total Rounds in which the draft at this position equalled the target's sample.
+# TYPE rexl3_spec_position_accepted_total counter
+rexl3_spec_position_accepted_total{mode="greedy",streams="1",position="1"} 1254
+rexl3_spec_position_accepted_total{mode="greedy",streams="1",position="2"} 895
+rexl3_spec_position_accepted_total{mode="greedy",streams="1",position="3"} 615
+rexl3_spec_position_accepted_total{mode="greedy",streams="1",position="4"} 347
+rexl3_spec_position_accepted_total{mode="greedy",streams="1",position="5"} 170
+rexl3_spec_position_accepted_total{mode="greedy",streams="1",position="6"} 74
+rexl3_spec_position_accepted_total{mode="greedy",streams="1",position="7"} 7
+rexl3_spec_position_accepted_total{mode="greedy",streams="2+",position="1"} 1554
+rexl3_spec_position_accepted_total{mode="greedy",streams="2+",position="2"} 1008
+rexl3_spec_position_accepted_total{mode="greedy",streams="2+",position="3"} 595
+rexl3_spec_position_accepted_total{mode="greedy",streams="2+",position="4"} 426
+rexl3_spec_position_accepted_total{mode="greedy",streams="2+",position="5"} 280
+rexl3_spec_position_accepted_total{mode="greedy",streams="2+",position="6"} 148
+rexl3_spec_position_accepted_total{mode="greedy",streams="2+",position="7"} 78
+# HELP rexl3_spec_copy_position_offered_total Rounds in which the drafter produced a draft at this position.
+# TYPE rexl3_spec_copy_position_offered_total counter
+rexl3_spec_copy_position_offered_total{mode="greedy",position="1"} 319
+rexl3_spec_copy_position_offered_total{mode="greedy",position="2"} 315
+rexl3_spec_copy_position_offered_total{mode="greedy",position="3"} 314
+rexl3_spec_copy_position_offered_total{mode="greedy",position="4"} 306
+rexl3_spec_copy_position_offered_total{mode="greedy",position="5"} 301
+rexl3_spec_copy_position_offered_total{mode="greedy",position="6"} 296
+rexl3_spec_copy_position_offered_total{mode="greedy",position="7"} 286
+# HELP rexl3_spec_copy_position_verified_total Rounds in which the verify window carried the draft at this position.
+# TYPE rexl3_spec_copy_position_verified_total counter
+rexl3_spec_copy_position_verified_total{mode="greedy",position="1"} 319
+rexl3_spec_copy_position_verified_total{mode="greedy",position="2"} 315
+rexl3_spec_copy_position_verified_total{mode="greedy",position="3"} 314
+rexl3_spec_copy_position_verified_total{mode="greedy",position="4"} 306
+rexl3_spec_copy_position_verified_total{mode="greedy",position="5"} 301
+rexl3_spec_copy_position_verified_total{mode="greedy",position="6"} 296
+rexl3_spec_copy_position_verified_total{mode="greedy",position="7"} 286
+# HELP rexl3_spec_copy_position_reached_total Rounds in which every earlier draft was accepted, so this position was tested against the target.
+# TYPE rexl3_spec_copy_position_reached_total counter
+rexl3_spec_copy_position_reached_total{mode="greedy",position="1"} 319
+rexl3_spec_copy_position_reached_total{mode="greedy",position="2"} 294
+rexl3_spec_copy_position_reached_total{mode="greedy",position="3"} 283
+rexl3_spec_copy_position_reached_total{mode="greedy",position="4"} 266
+rexl3_spec_copy_position_reached_total{mode="greedy",position="5"} 258
+rexl3_spec_copy_position_reached_total{mode="greedy",position="6"} 247
+rexl3_spec_copy_position_reached_total{mode="greedy",position="7"} 236
+# HELP rexl3_spec_copy_position_accepted_total Rounds in which the draft at this position equalled the target's sample.
+# TYPE rexl3_spec_copy_position_accepted_total counter
+rexl3_spec_copy_position_accepted_total{mode="greedy",position="1"} 298
+rexl3_spec_copy_position_accepted_total{mode="greedy",position="2"} 284
+rexl3_spec_copy_position_accepted_total{mode="greedy",position="3"} 274
+rexl3_spec_copy_position_accepted_total{mode="greedy",position="4"} 262
+rexl3_spec_copy_position_accepted_total{mode="greedy",position="5"} 252
+rexl3_spec_copy_position_accepted_total{mode="greedy",position="6"} 245
+rexl3_spec_copy_position_accepted_total{mode="greedy",position="7"} 232
+# HELP rexl3_spec_copy_rounds_total Sequence-rounds whose draft was a copy of the stream's own text.
+# TYPE rexl3_spec_copy_rounds_total counter
+rexl3_spec_copy_rounds_total{mode="greedy"} 319
+# HELP rexl3_spec_seq_rounds_total Sequence-rounds recorded in the position counters.
+# TYPE rexl3_spec_seq_rounds_total counter
+rexl3_spec_seq_rounds_total{mode="greedy",streams="1"} 2927
+rexl3_spec_seq_rounds_total{mode="greedy",streams="2+"} 2114
+# HELP rexl3_spec_conf_reached_total Draft positions tested, by the draft's own confidence (kind: score or margin; bin lower edge in `ge`).
+# TYPE rexl3_spec_conf_reached_total counter
+# HELP rexl3_spec_conf_accepted_total Draft positions accepted, by the draft's own confidence (kind: score or margin; bin lower edge in `ge`).
+# TYPE rexl3_spec_conf_accepted_total counter
+# HELP rexl3_round_streams_total Decode rounds, by how many streams ran in them (the last label also counts wider rounds).
+# TYPE rexl3_round_streams_total counter
+rexl3_round_streams_total{streams="1"} 3155
+rexl3_round_streams_total{streams="2"} 178
+rexl3_round_streams_total{streams="3"} 71
+rexl3_round_streams_total{streams="4"} 409
+# HELP rexl3_round_verify_rows_total Rows of the verify step summed over rounds, by streams in the round.
+# TYPE rexl3_round_verify_rows_total counter
+rexl3_round_verify_rows_total{streams="1"} 11251
+rexl3_round_verify_rows_total{streams="2"} 2000
+rexl3_round_verify_rows_total{streams="3"} 948
+rexl3_round_verify_rows_total{streams="4"} 7211
+# HELP rexl3_round_draft_streams_total Streams that asked the drafter for drafts, summed over rounds, by streams in the round.
+# TYPE rexl3_round_draft_streams_total counter
+rexl3_round_draft_streams_total{streams="1"} 1714
+rexl3_round_draft_streams_total{streams="2"} 308
+rexl3_round_draft_streams_total{streams="3"} 195
+rexl3_round_draft_streams_total{streams="4"} 1542
+# HELP rexl3_round_phase_seconds_total Engine-thread wall seconds in each phase of a decode round (draft, verify, commit; plan: a tree round's search and row allocation), by streams in the round.
+# TYPE rexl3_round_phase_seconds_total counter
+rexl3_round_phase_seconds_total{phase="draft",streams="1"} 7.679921
+rexl3_round_phase_seconds_total{phase="draft",streams="2"} 1.111077
+rexl3_round_phase_seconds_total{phase="draft",streams="3"} 0.609015
+rexl3_round_phase_seconds_total{phase="draft",streams="4"} 3.811990
+rexl3_round_phase_seconds_total{phase="verify",streams="1"} 90.406788
+rexl3_round_phase_seconds_total{phase="verify",streams="2"} 9.367644
+rexl3_round_phase_seconds_total{phase="verify",streams="3"} 4.438412
+rexl3_round_phase_seconds_total{phase="verify",streams="4"} 29.019622
+rexl3_round_phase_seconds_total{phase="commit",streams="1"} 0.000228
+rexl3_round_phase_seconds_total{phase="commit",streams="2"} 0.000026
+rexl3_round_phase_seconds_total{phase="commit",streams="3"} 0.000027
+rexl3_round_phase_seconds_total{phase="commit",streams="4"} 0.000108
+# HELP rexl3_prefix_cache_enabled 1 when the engine runs a prefix cache.
+# TYPE rexl3_prefix_cache_enabled gauge
+rexl3_prefix_cache_enabled 1
+# HELP rexl3_prefix_cache_lookups_total Requests that looked the prefix cache up (above 128 prompt tokens, text, not opted out).
+# TYPE rexl3_prefix_cache_lookups_total counter
+rexl3_prefix_cache_lookups_total 26
+# HELP rexl3_prefix_cache_lookup_tokens_total Prompt tokens of the requests that looked the cache up.
+# TYPE rexl3_prefix_cache_lookup_tokens_total counter
+rexl3_prefix_cache_lookup_tokens_total 771332
+# HELP rexl3_prefix_cache_hits_total Lookups that found a stored prefix and resumed from it.
+# TYPE rexl3_prefix_cache_hits_total counter
+rexl3_prefix_cache_hits_total 14
+# HELP rexl3_prefix_cache_tokens_saved_total Prompt tokens a hit did not prefill.
+# TYPE rexl3_prefix_cache_tokens_saved_total counter
+rexl3_prefix_cache_tokens_saved_total 460140
+# HELP rexl3_prefix_cache_inserts_total Snapshots stored.
+# TYPE rexl3_prefix_cache_inserts_total counter
+rexl3_prefix_cache_inserts_total 10
+# HELP rexl3_prefix_cache_duplicates_total Snapshots dropped because the prefix was stored already.
+# TYPE rexl3_prefix_cache_duplicates_total counter
+rexl3_prefix_cache_duplicates_total 0
+# HELP rexl3_prefix_cache_no_room_total Snapshots dropped because they could not fit.
+# TYPE rexl3_prefix_cache_no_room_total counter
+rexl3_prefix_cache_no_room_total 0
+# HELP rexl3_prefix_cache_evictions_total Entries evicted (least recently used first, a prefix hit at least twice last).
+# TYPE rexl3_prefix_cache_evictions_total counter
+rexl3_prefix_cache_evictions_total 0
+# HELP rexl3_prefix_cache_evicted_for_pages_total Evictions made to fit a new entry's pages in the page budget.
+# TYPE rexl3_prefix_cache_evicted_for_pages_total counter
+rexl3_prefix_cache_evicted_for_pages_total 0
+# HELP rexl3_prefix_cache_evicted_for_slots_total Evictions made to free a snapshot slot for a capture.
+# TYPE rexl3_prefix_cache_evicted_for_slots_total counter
+rexl3_prefix_cache_evicted_for_slots_total 0
+# HELP rexl3_prefix_cache_restore_failures_total Restores that failed (the entry was dropped and the prompt prefilled cold).
+# TYPE rexl3_prefix_cache_restore_failures_total counter
+rexl3_prefix_cache_restore_failures_total 0
+# HELP rexl3_prefix_cache_captures_discarded_total Snapshots released unused because their sequence failed or was cancelled while prefilling.
+# TYPE rexl3_prefix_cache_captures_discarded_total counter
+rexl3_prefix_cache_captures_discarded_total 0
+# HELP rexl3_prefix_cache_entries Entries stored.
+# TYPE rexl3_prefix_cache_entries gauge
+rexl3_prefix_cache_entries 10
+# HELP rexl3_prefix_cache_pages Distinct KV pages the entries hold.
+# TYPE rexl3_prefix_cache_pages gauge
+rexl3_prefix_cache_pages 1213
+# HELP rexl3_prefix_cache_snapshot_slots Snapshot slots reserved for the cache.
+# TYPE rexl3_prefix_cache_snapshot_slots gauge
+rexl3_prefix_cache_snapshot_slots 16
+# HELP rexl3_prefix_cache_page_blocks KV pages reserved for the cache.
+# TYPE rexl3_prefix_cache_page_blocks gauge
+rexl3_prefix_cache_page_blocks 1536
+# HELP rexl3_prefix_cache_bytes Bytes the entries hold (snapshot slots plus distinct pages).
+# TYPE rexl3_prefix_cache_bytes gauge
+rexl3_prefix_cache_bytes 7980745728
+# HELP rexl3_prefix_cache_budget_bytes Bytes reserved for the cache at boot.
+# TYPE rexl3_prefix_cache_budget_bytes gauge
+rexl3_prefix_cache_budget_bytes 10844184576
+# HELP rexl3_prefix_cache_hit_ratio Hits per lookup since boot.
+# TYPE rexl3_prefix_cache_hit_ratio gauge
+rexl3_prefix_cache_hit_ratio 0.538462
+# HELP rexl3_graph_cache_replays_total Windows that replayed a captured CUDA graph (hits).
+# TYPE rexl3_graph_cache_replays_total counter
+rexl3_graph_cache_replays_total 3591
+# HELP rexl3_graph_cache_captures_total Windows captured into a CUDA graph (a miss on the second sighting).
+# TYPE rexl3_graph_cache_captures_total counter
+rexl3_graph_cache_captures_total 94
+# HELP rexl3_graph_cache_eager_windows_total Windows that ran eagerly (a first sighting, a shape marked eager, a failed capture).
+# TYPE rexl3_graph_cache_eager_windows_total counter
+rexl3_graph_cache_eager_windows_total 128
+# HELP rexl3_graph_cache_evictions_total Captured graphs destroyed to stay under the cache's limit (least recently used first).
+# TYPE rexl3_graph_cache_evictions_total counter
+rexl3_graph_cache_evictions_total 30
+# HELP rexl3_graph_cache_capture_failures_total Captures that failed; the shape then runs eagerly.
+# TYPE rexl3_graph_cache_capture_failures_total counter
+rexl3_graph_cache_capture_failures_total 0
+# HELP rexl3_graph_cache_capture_seconds_total Time spent capturing graphs.
+# TYPE rexl3_graph_cache_capture_seconds_total counter
+rexl3_graph_cache_capture_seconds_total 1.0154377380000004
+# HELP rexl3_draft_graph_cache_replays_total Draft-head calls that replayed a captured graph.
+# TYPE rexl3_draft_graph_cache_replays_total counter
+rexl3_draft_graph_cache_replays_total 0
+# HELP rexl3_draft_graph_cache_captures_total Draft-head calls captured into a graph.
+# TYPE rexl3_draft_graph_cache_captures_total counter
+rexl3_draft_graph_cache_captures_total 0
+# HELP rexl3_draft_graph_cache_eager_total Draft-head calls that ran eagerly.
+# TYPE rexl3_draft_graph_cache_eager_total counter
+rexl3_draft_graph_cache_eager_total 0
+# HELP rexl3_http_requests_total Requests entered HTTP middleware, including malformed bodies and unknown routes; not engine admissions.
+# TYPE rexl3_http_requests_total counter
+rexl3_http_requests_total 983
+# HELP rexl3_token_batches_total Nonempty engine token batches produced, including the first batch; not SSE events or client flushes.
+# TYPE rexl3_token_batches_total counter
+rexl3_token_batches_total 5455
+# HELP rexl3_requests_completed_total Admitted requests successfully completed by the engine; excludes failures and cancellations.
+# TYPE rexl3_requests_completed_total counter
+rexl3_requests_completed_total 95
+# HELP rexl3_http_responses_total HTTP response headers returned once by fixed status code, all routes; HTTP 200 is not stream success.
+# TYPE rexl3_http_responses_total counter
+rexl3_http_responses_total{code="200"} 980
+rexl3_http_responses_total{code="201"} 0
+rexl3_http_responses_total{code="204"} 0
+rexl3_http_responses_total{code="400"} 0
+rexl3_http_responses_total{code="401"} 0
+rexl3_http_responses_total{code="403"} 0
+rexl3_http_responses_total{code="404"} 0
+rexl3_http_responses_total{code="405"} 0
+rexl3_http_responses_total{code="413"} 0
+rexl3_http_responses_total{code="415"} 0
+rexl3_http_responses_total{code="429"} 0
+rexl3_http_responses_total{code="500"} 0
+rexl3_http_responses_total{code="503"} 2
+rexl3_http_responses_total{code="504"} 0
+rexl3_http_responses_total{code="other"} 0
+# HELP rexl3_http_route_responses_total Actual HTTP headers by bounded canonical route/status, includes refusals; not stream success.
+# TYPE rexl3_http_route_responses_total counter
+rexl3_http_route_responses_total{route="/health",code="200"} 1
+rexl3_http_route_responses_total{route="/health",code="201"} 0
+rexl3_http_route_responses_total{route="/health",code="204"} 0
+rexl3_http_route_responses_total{route="/health",code="400"} 0
+rexl3_http_route_responses_total{route="/health",code="401"} 0
+rexl3_http_route_responses_total{route="/health",code="403"} 0
+rexl3_http_route_responses_total{route="/health",code="404"} 0
+rexl3_http_route_responses_total{route="/health",code="405"} 0
+rexl3_http_route_responses_total{route="/health",code="413"} 0
+rexl3_http_route_responses_total{route="/health",code="415"} 0
+rexl3_http_route_responses_total{route="/health",code="429"} 0
+rexl3_http_route_responses_total{route="/health",code="500"} 0
+rexl3_http_route_responses_total{route="/health",code="503"} 2
+rexl3_http_route_responses_total{route="/health",code="504"} 0
+rexl3_http_route_responses_total{route="/health",code="other"} 0
+rexl3_http_route_responses_total{route="/health/live",code="200"} 0
+rexl3_http_route_responses_total{route="/health/live",code="201"} 0
+rexl3_http_route_responses_total{route="/health/live",code="204"} 0
+rexl3_http_route_responses_total{route="/health/live",code="400"} 0
+rexl3_http_route_responses_total{route="/health/live",code="401"} 0
+rexl3_http_route_responses_total{route="/health/live",code="403"} 0
+rexl3_http_route_responses_total{route="/health/live",code="404"} 0
+rexl3_http_route_responses_total{route="/health/live",code="405"} 0
+rexl3_http_route_responses_total{route="/health/live",code="413"} 0
+rexl3_http_route_responses_total{route="/health/live",code="415"} 0
+rexl3_http_route_responses_total{route="/health/live",code="429"} 0
+rexl3_http_route_responses_total{route="/health/live",code="500"} 0
+rexl3_http_route_responses_total{route="/health/live",code="503"} 0
+rexl3_http_route_responses_total{route="/health/live",code="504"} 0
+rexl3_http_route_responses_total{route="/health/live",code="other"} 0
+rexl3_http_route_responses_total{route="/health/ready",code="200"} 0
+rexl3_http_route_responses_total{route="/health/ready",code="201"} 0
+rexl3_http_route_responses_total{route="/health/ready",code="204"} 0
+rexl3_http_route_responses_total{route="/health/ready",code="400"} 0
+rexl3_http_route_responses_total{route="/health/ready",code="401"} 0
+rexl3_http_route_responses_total{route="/health/ready",code="403"} 0
+rexl3_http_route_responses_total{route="/health/ready",code="404"} 0
+rexl3_http_route_responses_total{route="/health/ready",code="405"} 0
+rexl3_http_route_responses_total{route="/health/ready",code="413"} 0
+rexl3_http_route_responses_total{route="/health/ready",code="415"} 0
+rexl3_http_route_responses_total{route="/health/ready",code="429"} 0
+rexl3_http_route_responses_total{route="/health/ready",code="500"} 0
+rexl3_http_route_responses_total{route="/health/ready",code="503"} 0
+rexl3_http_route_responses_total{route="/health/ready",code="504"} 0
+rexl3_http_route_responses_total{route="/health/ready",code="other"} 0
+rexl3_http_route_responses_total{route="/v1/health",code="200"} 0
+rexl3_http_route_responses_total{route="/v1/health",code="201"} 0
+rexl3_http_route_responses_total{route="/v1/health",code="204"} 0
+rexl3_http_route_responses_total{route="/v1/health",code="400"} 0
+rexl3_http_route_responses_total{route="/v1/health",code="401"} 0
+rexl3_http_route_responses_total{route="/v1/health",code="403"} 0
+rexl3_http_route_responses_total{route="/v1/health",code="404"} 0
+rexl3_http_route_responses_total{route="/v1/health",code="405"} 0
+rexl3_http_route_responses_total{route="/v1/health",code="413"} 0
+rexl3_http_route_responses_total{route="/v1/health",code="415"} 0
+rexl3_http_route_responses_total{route="/v1/health",code="429"} 0
+rexl3_http_route_responses_total{route="/v1/health",code="500"} 0
+rexl3_http_route_responses_total{route="/v1/health",code="503"} 0
+rexl3_http_route_responses_total{route="/v1/health",code="504"} 0
+rexl3_http_route_responses_total{route="/v1/health",code="other"} 0
+rexl3_http_route_responses_total{route="/metrics",code="200"} 786
+rexl3_http_route_responses_total{route="/metrics",code="201"} 0
+rexl3_http_route_responses_total{route="/metrics",code="204"} 0
+rexl3_http_route_responses_total{route="/metrics",code="400"} 0
+rexl3_http_route_responses_total{route="/metrics",code="401"} 0
+rexl3_http_route_responses_total{route="/metrics",code="403"} 0
+rexl3_http_route_responses_total{route="/metrics",code="404"} 0
+rexl3_http_route_responses_total{route="/metrics",code="405"} 0
+rexl3_http_route_responses_total{route="/metrics",code="413"} 0
+rexl3_http_route_responses_total{route="/metrics",code="415"} 0
+rexl3_http_route_responses_total{route="/metrics",code="429"} 0
+rexl3_http_route_responses_total{route="/metrics",code="500"} 0
+rexl3_http_route_responses_total{route="/metrics",code="503"} 0
+rexl3_http_route_responses_total{route="/metrics",code="504"} 0
+rexl3_http_route_responses_total{route="/metrics",code="other"} 0
+rexl3_http_route_responses_total{route="/v1/models",code="200"} 3
+rexl3_http_route_responses_total{route="/v1/models",code="201"} 0
+rexl3_http_route_responses_total{route="/v1/models",code="204"} 0
+rexl3_http_route_responses_total{route="/v1/models",code="400"} 0
+rexl3_http_route_responses_total{route="/v1/models",code="401"} 0
+rexl3_http_route_responses_total{route="/v1/models",code="403"} 0
+rexl3_http_route_responses_total{route="/v1/models",code="404"} 0
+rexl3_http_route_responses_total{route="/v1/models",code="405"} 0
+rexl3_http_route_responses_total{route="/v1/models",code="413"} 0
+rexl3_http_route_responses_total{route="/v1/models",code="415"} 0
+rexl3_http_route_responses_total{route="/v1/models",code="429"} 0
+rexl3_http_route_responses_total{route="/v1/models",code="500"} 0
+rexl3_http_route_responses_total{route="/v1/models",code="503"} 0
+rexl3_http_route_responses_total{route="/v1/models",code="504"} 0
+rexl3_http_route_responses_total{route="/v1/models",code="other"} 0
+rexl3_http_route_responses_total{route="/v1/completions",code="200"} 95
+rexl3_http_route_responses_total{route="/v1/completions",code="201"} 0
+rexl3_http_route_responses_total{route="/v1/completions",code="204"} 0
+rexl3_http_route_responses_total{route="/v1/completions",code="400"} 0
+rexl3_http_route_responses_total{route="/v1/completions",code="401"} 0
+rexl3_http_route_responses_total{route="/v1/completions",code="403"} 0
+rexl3_http_route_responses_total{route="/v1/completions",code="404"} 0
+rexl3_http_route_responses_total{route="/v1/completions",code="405"} 0
+rexl3_http_route_responses_total{route="/v1/completions",code="413"} 0
+rexl3_http_route_responses_total{route="/v1/completions",code="415"} 0
+rexl3_http_route_responses_total{route="/v1/completions",code="429"} 0
+rexl3_http_route_responses_total{route="/v1/completions",code="500"} 0
+rexl3_http_route_responses_total{route="/v1/completions",code="503"} 0
+rexl3_http_route_responses_total{route="/v1/completions",code="504"} 0
+rexl3_http_route_responses_total{route="/v1/completions",code="other"} 0
+rexl3_http_route_responses_total{route="/v1/chat/completions",code="200"} 0
+rexl3_http_route_responses_total{route="/v1/chat/completions",code="201"} 0
+rexl3_http_route_responses_total{route="/v1/chat/completions",code="204"} 0
+rexl3_http_route_responses_total{route="/v1/chat/completions",code="400"} 0
+rexl3_http_route_responses_total{route="/v1/chat/completions",code="401"} 0
+rexl3_http_route_responses_total{route="/v1/chat/completions",code="403"} 0
+rexl3_http_route_responses_total{route="/v1/chat/completions",code="404"} 0
+rexl3_http_route_responses_total{route="/v1/chat/completions",code="405"} 0
+rexl3_http_route_responses_total{route="/v1/chat/completions",code="413"} 0
+rexl3_http_route_responses_total{route="/v1/chat/completions",code="415"} 0
+rexl3_http_route_responses_total{route="/v1/chat/completions",code="429"} 0
+rexl3_http_route_responses_total{route="/v1/chat/completions",code="500"} 0
+rexl3_http_route_responses_total{route="/v1/chat/completions",code="503"} 0
+rexl3_http_route_responses_total{route="/v1/chat/completions",code="504"} 0
+rexl3_http_route_responses_total{route="/v1/chat/completions",code="other"} 0
+rexl3_http_route_responses_total{route="/v1/chat/completions/render",code="200"} 0
+rexl3_http_route_responses_total{route="/v1/chat/completions/render",code="201"} 0
+rexl3_http_route_responses_total{route="/v1/chat/completions/render",code="204"} 0
+rexl3_http_route_responses_total{route="/v1/chat/completions/render",code="400"} 0
+rexl3_http_route_responses_total{route="/v1/chat/completions/render",code="401"} 0
+rexl3_http_route_responses_total{route="/v1/chat/completions/render",code="403"} 0
+rexl3_http_route_responses_total{route="/v1/chat/completions/render",code="404"} 0
+rexl3_http_route_responses_total{route="/v1/chat/completions/render",code="405"} 0
+rexl3_http_route_responses_total{route="/v1/chat/completions/render",code="413"} 0
+rexl3_http_route_responses_total{route="/v1/chat/completions/render",code="415"} 0
+rexl3_http_route_responses_total{route="/v1/chat/completions/render",code="429"} 0
+rexl3_http_route_responses_total{route="/v1/chat/completions/render",code="500"} 0
+rexl3_http_route_responses_total{route="/v1/chat/completions/render",code="503"} 0
+rexl3_http_route_responses_total{route="/v1/chat/completions/render",code="504"} 0
+rexl3_http_route_responses_total{route="/v1/chat/completions/render",code="other"} 0
+rexl3_http_route_responses_total{route="/v1/decisions",code="200"} 0
+rexl3_http_route_responses_total{route="/v1/decisions",code="201"} 0
+rexl3_http_route_responses_total{route="/v1/decisions",code="204"} 0
+rexl3_http_route_responses_total{route="/v1/decisions",code="400"} 0
+rexl3_http_route_responses_total{route="/v1/decisions",code="401"} 0
+rexl3_http_route_responses_total{route="/v1/decisions",code="403"} 0
+rexl3_http_route_responses_total{route="/v1/decisions",code="404"} 0
+rexl3_http_route_responses_total{route="/v1/decisions",code="405"} 0
+rexl3_http_route_responses_total{route="/v1/decisions",code="413"} 0
+rexl3_http_route_responses_total{route="/v1/decisions",code="415"} 0
+rexl3_http_route_responses_total{route="/v1/decisions",code="429"} 0
+rexl3_http_route_responses_total{route="/v1/decisions",code="500"} 0
+rexl3_http_route_responses_total{route="/v1/decisions",code="503"} 0
+rexl3_http_route_responses_total{route="/v1/decisions",code="504"} 0
+rexl3_http_route_responses_total{route="/v1/decisions",code="other"} 0
+rexl3_http_route_responses_total{route="other",code="200"} 95
+rexl3_http_route_responses_total{route="other",code="201"} 0
+rexl3_http_route_responses_total{route="other",code="204"} 0
+rexl3_http_route_responses_total{route="other",code="400"} 0
+rexl3_http_route_responses_total{route="other",code="401"} 0
+rexl3_http_route_responses_total{route="other",code="403"} 0
+rexl3_http_route_responses_total{route="other",code="404"} 0
+rexl3_http_route_responses_total{route="other",code="405"} 0
+rexl3_http_route_responses_total{route="other",code="413"} 0
+rexl3_http_route_responses_total{route="other",code="415"} 0
+rexl3_http_route_responses_total{route="other",code="429"} 0
+rexl3_http_route_responses_total{route="other",code="500"} 0
+rexl3_http_route_responses_total{route="other",code="503"} 0
+rexl3_http_route_responses_total{route="other",code="504"} 0
+rexl3_http_route_responses_total{route="other",code="other"} 0
+# HELP rexl3_sse_terminal_total Stream outcomes observed when terminal event is polled by HTTP body, or body dropped before terminal; not TCP acknowledgement.
+# TYPE rexl3_sse_terminal_total counter
+rexl3_sse_terminal_total{outcome="success"} 0
+rexl3_sse_terminal_total{outcome="error"} 0
+rexl3_sse_terminal_total{outcome="cancelled"} 0
+# HELP rexl3_kv_pool_tokens_used Tokens reserved by admitted sequences; not allocator usage; refreshed after engine steps.
+# TYPE rexl3_kv_pool_tokens_used gauge
+rexl3_kv_pool_tokens_used 0
+# HELP rexl3_kv_pool_tokens Declared planned KV token capacity; not GPU free memory.
+# TYPE rexl3_kv_pool_tokens gauge
+rexl3_kv_pool_tokens 1048576
+# HELP rexl3_admission_bytes_used Admission bytes reserved including pinned cache; not allocator-measured GPU memory.
+# TYPE rexl3_admission_bytes_used gauge
+rexl3_admission_bytes_used 0
+# HELP rexl3_admission_bytes_capacity Engine admission byte capacity.
+# TYPE rexl3_admission_bytes_capacity gauge
+rexl3_admission_bytes_capacity 20209698816
+# HELP rexl3_slots_total Resolved configured concurrent sequence slots; slots used equals active plus prefilling.
+# TYPE rexl3_slots_total gauge
+rexl3_slots_total 4
+# HELP rexl3_engine_snapshot_age_seconds Age of last post-step engine snapshot; unchanged while idle or inside a long prefill slice.
+# TYPE rexl3_engine_snapshot_age_seconds gauge
+rexl3_engine_snapshot_age_seconds 4.001
+# HELP rexl3_prefill_tokens_processed_total Prompt tokens reported advanced by successful backend prefill slices, excludes cache restores; includes later failed or cancelled requests.
+# TYPE rexl3_prefill_tokens_processed_total counter
+rexl3_prefill_tokens_processed_total 950114
+# HELP rexl3_prefill_tokens_cached_total Prompt tokens restored from prefix cache, at restore time, not actual backend prefill.
+# TYPE rexl3_prefill_tokens_cached_total counter
+rexl3_prefill_tokens_cached_total 460140
+# HELP rexl3_request_ttft_seconds HTTP middleware entry to first engine token batch observed by decoder; includes body/preprocessing/inbox/queue/prefill, not SSE flush.
+# TYPE rexl3_request_ttft_seconds histogram
+rexl3_request_ttft_seconds_bucket{le="0.001"} 0
+rexl3_request_ttft_seconds_bucket{le="0.002"} 0
+rexl3_request_ttft_seconds_bucket{le="0.004"} 0
+rexl3_request_ttft_seconds_bucket{le="0.008"} 0
+rexl3_request_ttft_seconds_bucket{le="0.016"} 0
+rexl3_request_ttft_seconds_bucket{le="0.032"} 0
+rexl3_request_ttft_seconds_bucket{le="0.064"} 0
+rexl3_request_ttft_seconds_bucket{le="0.128"} 23
+rexl3_request_ttft_seconds_bucket{le="0.256"} 42
+rexl3_request_ttft_seconds_bucket{le="0.512"} 51
+rexl3_request_ttft_seconds_bucket{le="1.024"} 67
+rexl3_request_ttft_seconds_bucket{le="2.048"} 70
+rexl3_request_ttft_seconds_bucket{le="4.096"} 78
+rexl3_request_ttft_seconds_bucket{le="8.192"} 79
+rexl3_request_ttft_seconds_bucket{le="16.384"} 82
+rexl3_request_ttft_seconds_bucket{le="32.768"} 84
+rexl3_request_ttft_seconds_bucket{le="65.536"} 95
+rexl3_request_ttft_seconds_bucket{le="131.072"} 95
+rexl3_request_ttft_seconds_bucket{le="262.144"} 95
+rexl3_request_ttft_seconds_bucket{le="524.288"} 95
+rexl3_request_ttft_seconds_bucket{le="1048.576"} 95
+rexl3_request_ttft_seconds_bucket{le="2097.152"} 95
+rexl3_request_ttft_seconds_bucket{le="4194.304"} 95
+rexl3_request_ttft_seconds_bucket{le="8388.608"} 95
+rexl3_request_ttft_seconds_bucket{le="+Inf"} 95
+rexl3_request_ttft_seconds_sum 522.910890904
+rexl3_request_ttft_seconds_count 95
+# HELP rexl3_engine_submit_ttft_seconds Immediately before engine submit to first engine token batch observed by decoder; includes inbox/queue/prefill, not SSE flush.
+# TYPE rexl3_engine_submit_ttft_seconds histogram
+rexl3_engine_submit_ttft_seconds_bucket{le="0.001"} 0
+rexl3_engine_submit_ttft_seconds_bucket{le="0.002"} 0
+rexl3_engine_submit_ttft_seconds_bucket{le="0.004"} 0
+rexl3_engine_submit_ttft_seconds_bucket{le="0.008"} 0
+rexl3_engine_submit_ttft_seconds_bucket{le="0.016"} 0
+rexl3_engine_submit_ttft_seconds_bucket{le="0.032"} 0
+rexl3_engine_submit_ttft_seconds_bucket{le="0.064"} 0
+rexl3_engine_submit_ttft_seconds_bucket{le="0.128"} 27
+rexl3_engine_submit_ttft_seconds_bucket{le="0.256"} 42
+rexl3_engine_submit_ttft_seconds_bucket{le="0.512"} 51
+rexl3_engine_submit_ttft_seconds_bucket{le="1.024"} 67
+rexl3_engine_submit_ttft_seconds_bucket{le="2.048"} 70
+rexl3_engine_submit_ttft_seconds_bucket{le="4.096"} 78
+rexl3_engine_submit_ttft_seconds_bucket{le="8.192"} 79
+rexl3_engine_submit_ttft_seconds_bucket{le="16.384"} 82
+rexl3_engine_submit_ttft_seconds_bucket{le="32.768"} 84
+rexl3_engine_submit_ttft_seconds_bucket{le="65.536"} 95
+rexl3_engine_submit_ttft_seconds_bucket{le="131.072"} 95
+rexl3_engine_submit_ttft_seconds_bucket{le="262.144"} 95
+rexl3_engine_submit_ttft_seconds_bucket{le="524.288"} 95
+rexl3_engine_submit_ttft_seconds_bucket{le="1048.576"} 95
+rexl3_engine_submit_ttft_seconds_bucket{le="2097.152"} 95
+rexl3_engine_submit_ttft_seconds_bucket{le="4194.304"} 95
+rexl3_engine_submit_ttft_seconds_bucket{le="8388.608"} 95
+rexl3_engine_submit_ttft_seconds_bucket{le="+Inf"} 95
+rexl3_engine_submit_ttft_seconds_sum 520.958673711
+rexl3_engine_submit_ttft_seconds_count 95
+# HELP rexl3_token_batch_itl_seconds Gaps between consecutive engine token batches observed by decoder; batches not tokens and not SSE chunks.
+# TYPE rexl3_token_batch_itl_seconds histogram
+rexl3_token_batch_itl_seconds_bucket{le="0.001"} 0
+rexl3_token_batch_itl_seconds_bucket{le="0.002"} 0
+rexl3_token_batch_itl_seconds_bucket{le="0.004"} 0
+rexl3_token_batch_itl_seconds_bucket{le="0.008"} 0
+rexl3_token_batch_itl_seconds_bucket{le="0.016"} 0
+rexl3_token_batch_itl_seconds_bucket{le="0.032"} 1441
+rexl3_token_batch_itl_seconds_bucket{le="0.064"} 3477
+rexl3_token_batch_itl_seconds_bucket{le="0.128"} 5315
+rexl3_token_batch_itl_seconds_bucket{le="0.256"} 5345
+rexl3_token_batch_itl_seconds_bucket{le="0.512"} 5352
+rexl3_token_batch_itl_seconds_bucket{le="1.024"} 5354
+rexl3_token_batch_itl_seconds_bucket{le="2.048"} 5360
+rexl3_token_batch_itl_seconds_bucket{le="4.096"} 5360
+rexl3_token_batch_itl_seconds_bucket{le="8.192"} 5360
+rexl3_token_batch_itl_seconds_bucket{le="16.384"} 5360
+rexl3_token_batch_itl_seconds_bucket{le="32.768"} 5360
+rexl3_token_batch_itl_seconds_bucket{le="65.536"} 5360
+rexl3_token_batch_itl_seconds_bucket{le="131.072"} 5360
+rexl3_token_batch_itl_seconds_bucket{le="262.144"} 5360
+rexl3_token_batch_itl_seconds_bucket{le="524.288"} 5360
+rexl3_token_batch_itl_seconds_bucket{le="1048.576"} 5360
+rexl3_token_batch_itl_seconds_bucket{le="2097.152"} 5360
+rexl3_token_batch_itl_seconds_bucket{le="4194.304"} 5360
+rexl3_token_batch_itl_seconds_bucket{le="8388.608"} 5360
+rexl3_token_batch_itl_seconds_bucket{le="+Inf"} 5360
+rexl3_token_batch_itl_seconds_sum 282.658525894
+rexl3_token_batch_itl_seconds_count 5360
+# HELP rexl3_request_e2e_seconds HTTP middleware entry to generation task terminal result, success or error; excludes client cancellation; not network flush.
+# TYPE rexl3_request_e2e_seconds histogram
+rexl3_request_e2e_seconds_bucket{le="0.001"} 0
+rexl3_request_e2e_seconds_bucket{le="0.002"} 0
+rexl3_request_e2e_seconds_bucket{le="0.004"} 0
+rexl3_request_e2e_seconds_bucket{le="0.008"} 0
+rexl3_request_e2e_seconds_bucket{le="0.016"} 0
+rexl3_request_e2e_seconds_bucket{le="0.032"} 0
+rexl3_request_e2e_seconds_bucket{le="0.064"} 0
+rexl3_request_e2e_seconds_bucket{le="0.128"} 2
+rexl3_request_e2e_seconds_bucket{le="0.256"} 8
+rexl3_request_e2e_seconds_bucket{le="0.512"} 8
+rexl3_request_e2e_seconds_bucket{le="1.024"} 20
+rexl3_request_e2e_seconds_bucket{le="2.048"} 39
+rexl3_request_e2e_seconds_bucket{le="4.096"} 54
+rexl3_request_e2e_seconds_bucket{le="8.192"} 70
+rexl3_request_e2e_seconds_bucket{le="16.384"} 77
+rexl3_request_e2e_seconds_bucket{le="32.768"} 84
+rexl3_request_e2e_seconds_bucket{le="65.536"} 95
+rexl3_request_e2e_seconds_bucket{le="131.072"} 95
+rexl3_request_e2e_seconds_bucket{le="262.144"} 95
+rexl3_request_e2e_seconds_bucket{le="524.288"} 95
+rexl3_request_e2e_seconds_bucket{le="1048.576"} 95
+rexl3_request_e2e_seconds_bucket{le="2097.152"} 95
+rexl3_request_e2e_seconds_bucket{le="4194.304"} 95
+rexl3_request_e2e_seconds_bucket{le="8388.608"} 95
+rexl3_request_e2e_seconds_bucket{le="+Inf"} 95
+rexl3_request_e2e_seconds_sum 805.572195150
+rexl3_request_e2e_seconds_count 95
+# HELP rexl3_request_preprocessing_seconds HTTP entry through body parse, template, tokenization and image preparation to engine submit, for submitted requests.
+# TYPE rexl3_request_preprocessing_seconds histogram
+rexl3_request_preprocessing_seconds_bucket{le="0.001"} 39
+rexl3_request_preprocessing_seconds_bucket{le="0.002"} 46
+rexl3_request_preprocessing_seconds_bucket{le="0.004"} 48
+rexl3_request_preprocessing_seconds_bucket{le="0.008"} 48
+rexl3_request_preprocessing_seconds_bucket{le="0.016"} 65
+rexl3_request_preprocessing_seconds_bucket{le="0.032"} 75
+rexl3_request_preprocessing_seconds_bucket{le="0.064"} 78
+rexl3_request_preprocessing_seconds_bucket{le="0.128"} 95
+rexl3_request_preprocessing_seconds_bucket{le="0.256"} 95
+rexl3_request_preprocessing_seconds_bucket{le="0.512"} 95
+rexl3_request_preprocessing_seconds_bucket{le="1.024"} 95
+rexl3_request_preprocessing_seconds_bucket{le="2.048"} 95
+rexl3_request_preprocessing_seconds_bucket{le="4.096"} 95
+rexl3_request_preprocessing_seconds_bucket{le="8.192"} 95
+rexl3_request_preprocessing_seconds_bucket{le="16.384"} 95
+rexl3_request_preprocessing_seconds_bucket{le="32.768"} 95
+rexl3_request_preprocessing_seconds_bucket{le="65.536"} 95
+rexl3_request_preprocessing_seconds_bucket{le="131.072"} 95
+rexl3_request_preprocessing_seconds_bucket{le="262.144"} 95
+rexl3_request_preprocessing_seconds_bucket{le="524.288"} 95
+rexl3_request_preprocessing_seconds_bucket{le="1048.576"} 95
+rexl3_request_preprocessing_seconds_bucket{le="2097.152"} 95
+rexl3_request_preprocessing_seconds_bucket{le="4194.304"} 95
+rexl3_request_preprocessing_seconds_bucket{le="8388.608"} 95
+rexl3_request_preprocessing_seconds_bucket{le="+Inf"} 95
+rexl3_request_preprocessing_seconds_sum 1.952217193
+rexl3_request_preprocessing_seconds_count 95
+# HELP rexl3_request_queue_seconds Engine FIFO enqueue to successful slot admission; excludes inbox/preprocessing and rejected queue timeouts.
+# TYPE rexl3_request_queue_seconds histogram
+rexl3_request_queue_seconds_bucket{le="0.001"} 91
+rexl3_request_queue_seconds_bucket{le="0.002"} 91
+rexl3_request_queue_seconds_bucket{le="0.004"} 91
+rexl3_request_queue_seconds_bucket{le="0.008"} 91
+rexl3_request_queue_seconds_bucket{le="0.016"} 91
+rexl3_request_queue_seconds_bucket{le="0.032"} 91
+rexl3_request_queue_seconds_bucket{le="0.064"} 91
+rexl3_request_queue_seconds_bucket{le="0.128"} 91
+rexl3_request_queue_seconds_bucket{le="0.256"} 91
+rexl3_request_queue_seconds_bucket{le="0.512"} 91
+rexl3_request_queue_seconds_bucket{le="1.024"} 91
+rexl3_request_queue_seconds_bucket{le="2.048"} 91
+rexl3_request_queue_seconds_bucket{le="4.096"} 91
+rexl3_request_queue_seconds_bucket{le="8.192"} 92
+rexl3_request_queue_seconds_bucket{le="16.384"} 93
+rexl3_request_queue_seconds_bucket{le="32.768"} 95
+rexl3_request_queue_seconds_bucket{le="65.536"} 95
+rexl3_request_queue_seconds_bucket{le="131.072"} 95
+rexl3_request_queue_seconds_bucket{le="262.144"} 95
+rexl3_request_queue_seconds_bucket{le="524.288"} 95
+rexl3_request_queue_seconds_bucket{le="1048.576"} 95
+rexl3_request_queue_seconds_bucket{le="2097.152"} 95
+rexl3_request_queue_seconds_bucket{le="4194.304"} 95
+rexl3_request_queue_seconds_bucket{le="8388.608"} 95
+rexl3_request_queue_seconds_bucket{le="+Inf"} 95
+rexl3_request_queue_seconds_sum 61.762854213
+rexl3_request_queue_seconds_count 95
+# HELP rexl3_engine_prefill_slice_seconds Wall time of engine steps begun with prefilling sequences; can include concurrent decode work, not whole request prefill.
+# TYPE rexl3_engine_prefill_slice_seconds histogram
+rexl3_engine_prefill_slice_seconds_bucket{le="0.001"} 0
+rexl3_engine_prefill_slice_seconds_bucket{le="0.002"} 0
+rexl3_engine_prefill_slice_seconds_bucket{le="0.004"} 0
+rexl3_engine_prefill_slice_seconds_bucket{le="0.008"} 0
+rexl3_engine_prefill_slice_seconds_bucket{le="0.016"} 0
+rexl3_engine_prefill_slice_seconds_bucket{le="0.032"} 0
+rexl3_engine_prefill_slice_seconds_bucket{le="0.064"} 0
+rexl3_engine_prefill_slice_seconds_bucket{le="0.128"} 34
+rexl3_engine_prefill_slice_seconds_bucket{le="0.256"} 69
+rexl3_engine_prefill_slice_seconds_bucket{le="0.512"} 80
+rexl3_engine_prefill_slice_seconds_bucket{le="1.024"} 93
+rexl3_engine_prefill_slice_seconds_bucket{le="2.048"} 244
+rexl3_engine_prefill_slice_seconds_bucket{le="4.096"} 317
+rexl3_engine_prefill_slice_seconds_bucket{le="8.192"} 317
+rexl3_engine_prefill_slice_seconds_bucket{le="16.384"} 317
+rexl3_engine_prefill_slice_seconds_bucket{le="32.768"} 317
+rexl3_engine_prefill_slice_seconds_bucket{le="65.536"} 317
+rexl3_engine_prefill_slice_seconds_bucket{le="131.072"} 317
+rexl3_engine_prefill_slice_seconds_bucket{le="262.144"} 317
+rexl3_engine_prefill_slice_seconds_bucket{le="524.288"} 317
+rexl3_engine_prefill_slice_seconds_bucket{le="1048.576"} 317
+rexl3_engine_prefill_slice_seconds_bucket{le="2097.152"} 317
+rexl3_engine_prefill_slice_seconds_bucket{le="4194.304"} 317
+rexl3_engine_prefill_slice_seconds_bucket{le="8388.608"} 317
+rexl3_engine_prefill_slice_seconds_bucket{le="+Inf"} 317
+rexl3_engine_prefill_slice_seconds_sum 453.241222513
+rexl3_engine_prefill_slice_seconds_count 317
+# HELP rexl3_http_headers_seconds HTTP entry to response header creation, all routes; for streaming excludes terminal body duration.
+# TYPE rexl3_http_headers_seconds histogram
+rexl3_http_headers_seconds_bucket{le="0.001"} 829
+rexl3_http_headers_seconds_bucket{le="0.002"} 840
+rexl3_http_headers_seconds_bucket{le="0.004"} 843
+rexl3_http_headers_seconds_bucket{le="0.008"} 843
+rexl3_http_headers_seconds_bucket{le="0.016"} 849
+rexl3_http_headers_seconds_bucket{le="0.032"} 877
+rexl3_http_headers_seconds_bucket{le="0.064"} 883
+rexl3_http_headers_seconds_bucket{le="0.128"} 889
+rexl3_http_headers_seconds_bucket{le="0.256"} 895
+rexl3_http_headers_seconds_bucket{le="0.512"} 895
+rexl3_http_headers_seconds_bucket{le="1.024"} 907
+rexl3_http_headers_seconds_bucket{le="2.048"} 926
+rexl3_http_headers_seconds_bucket{le="4.096"} 941
+rexl3_http_headers_seconds_bucket{le="8.192"} 957
+rexl3_http_headers_seconds_bucket{le="16.384"} 964
+rexl3_http_headers_seconds_bucket{le="32.768"} 971
+rexl3_http_headers_seconds_bucket{le="65.536"} 982
+rexl3_http_headers_seconds_bucket{le="131.072"} 982
+rexl3_http_headers_seconds_bucket{le="262.144"} 982
+rexl3_http_headers_seconds_bucket{le="524.288"} 982
+rexl3_http_headers_seconds_bucket{le="1048.576"} 982
+rexl3_http_headers_seconds_bucket{le="2097.152"} 982
+rexl3_http_headers_seconds_bucket{le="4194.304"} 982
+rexl3_http_headers_seconds_bucket{le="8388.608"} 982
+rexl3_http_headers_seconds_bucket{le="+Inf"} 982
+rexl3_http_headers_seconds_sum 807.265060871
+rexl3_http_headers_seconds_count 982

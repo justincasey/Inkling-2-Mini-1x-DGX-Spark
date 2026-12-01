@@ -201,15 +201,10 @@ done
 use_draft() { [[ $SPEC == dflash2 ]] || { [[ $SPEC == auto ]] && [[ $DRAFT_PICK != off ]]; }; }
 use_draft || { [[ $DRAFT_QUANT == bf16 ]] || _bad "DRAFT_QUANT=$DRAFT_QUANT is the trained draft's: SPEC is $SPEC (the pack's own drafter is 4-bit EXL3 and takes no quantisation flag)"; }
 ! use_draft || [[ $DRAFT_DIR =~ ^/[A-Za-z0-9._/-]+$ ]] || _bad "DRAFT_DIR must be an absolute path of letters, digits and ._/- with SPEC=dflash2 or auto (got '$DRAFT_DIR')"
-# The DFlash2 draft's context rings are not in a prefix-cache snapshot yet: a restore would draft on a ring the sequence no longer has,
-# so the pair is refused here (print-serve prints nothing and exits non-zero) rather than served with a silently stale context.
 [[ $PREFIX_CACHE =~ ^(on|off|auto|[0-9]+)$ ]] || _bad "PREFIX_CACHE is on, off, auto or a whole number of MiB (got '$PREFIX_CACHE')"
 [[ $VISION =~ ^(on|off)$ ]] || _bad "VISION is on or off (got '$VISION')"
 # `cache_runs`: whether the configured server runs a prefix cache (the cache gate needs one). The cache serves text and images alike.
 cache_runs() { [[ $PREFIX_CACHE != off && $PREFIX_CACHE != 0 ]]; }
-# The DFlash2 draft's context rings are not in a prefix-cache snapshot yet: a restore would draft on a ring the sequence no longer has, so
-# the pair is refused (print-serve prints nothing and exits non-zero) rather than served with a silently stale context.
-! use_draft || ! cache_runs || _bad "SPEC=$SPEC with the trained draft needs PREFIX_CACHE=off: its context rings are not carried in a snapshot yet (a restored slot would draft on a stale ring); set PREFIX_CACHE=off"
 if [[ -n $MEMORY_FLOOR_GIB ]] && ! { [[ $MEMORY_FLOOR_GIB =~ ^[0-9]+(\.[0-9]+)?$ ]] && awk -v v="$MEMORY_FLOOR_GIB" 'BEGIN {exit !(v >= 0.25)}'; }; then
   _bad "MEMORY_FLOOR_GIB is empty (engine default 8) or a number of GiB >= 0.25 (got '$MEMORY_FLOOR_GIB')"
 fi

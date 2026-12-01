@@ -1,0 +1,120 @@
+{
+ "name": "dflash2-cache",
+ "date": "2026-11-30",
+ "recipe": {
+  "commit": "28205c45570d400071102220df4488acffd8c707",
+  "dirty_files": [
+   "inkling2mini.sh"
+  ]
+ },
+ "pack": {
+  "repo": "vcruz305/Inkling-2-Mini-SAGE-REXL3-4.23bpw",
+  "revision": "44c78c9d229b43dd45e41506071b9f5f939bed44",
+  "dir": "/home/spark/models/Inkling-2-Mini-SAGE-REXL3-4.23bpw"
+ },
+ "engine": {
+  "commit": "5cf49a847070938d0a6d1f46921ab8cb4c5d42b5",
+  "sha256": "384cee452ccc3c030d8ec8c2587105b31e90fac9265f3614809f311b8157ee98",
+  "pinned_commit": "59d08a9c5e9f9d3ce96ed9d2353c68b70169cc1a",
+  "lab_build": true,
+  "upstream_base": "02ef8cba920e1a86b911c6e20c248c43724ddd66",
+  "version": {
+   "version": "0.1.3",
+   "commit": "5cf49a847070938d0a6d1f46921ab8cb4c5d42b5",
+   "system_fingerprint": "fp_5cf49a847070_690cfea7_cb1311",
+   "nvcc": "13.0.88",
+   "cuda_arch": "sm_121",
+   "kernel_hash": "690cfea7da71a097",
+   "cudart": "13.0",
+   "cuda_driver": "13.0",
+   "cublas": "13.1.1"
+  }
+ },
+ "gpu_clock_sm_max": "2190 MHz, 3003 MHz",
+ "config": {
+  "PROFILE": "bootstrap",
+  "PROFILE_MEASURED": "1",
+  "SERVED_NAME": "inkling-2-mini-1x-dgx-spark",
+  "PORT": "8000",
+  "MAX_MODEL_LEN": "262144",
+  "SLOTS": "4",
+  "KV_TOKENS": "1048576",
+  "PREFILL_CHUNK": "4096",
+  "SPEC": "auto",
+  "DRAFT_QUANT": "8",
+  "DRAFT_DIR": "/home/spark/models/Inkling-2-Mini-DFlash2",
+  "DRAFT_PICK": "auto",
+  "PREFIX_CACHE": "on",
+  "VISION": "on",
+  "MEMORY_FLOOR_GIB": "",
+  "EXTRA_FLAGS": "",
+  "EXTRA_ENV": "",
+  "GPU_CLOCKS": "2200",
+  "GUARD_START_MIB": "2048",
+  "GUARD_MIB": "1024",
+  "GUARD_SWAP_MAX_MIB": "64",
+  "GUARD_SWAP_AVAIL_MIB": "8192",
+  "DROP_CACHES_EVERY_S": "0"
+ },
+ "serve": {
+  "ssh_user": "spark",
+  "command": "exec env -i HOME=/home/spark USER=spark LOGNAME=spark PATH=/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin RUST_BACKTRACE=1 REXL3_INKLING2_LOOP_DRAFT_QUANT=8 REXL3_INKLING2_LOOP_SPEC_PICK=auto /home/spark/inkling-2-mini-1x-dgx-spark/bin/rexl3-serve --model /home/spark/models/Inkling-2-Mini-SAGE-REXL3-4.23bpw --max-model-len 262144 --slots 4 --kv-tokens 1048576 --prefill-chunk 4096 --kv-dtype int8 --spec auto --draft /home/spark/models/Inkling-2-Mini-DFlash2 --prefix-cache on --allow-unvalidated-pack --served-model-name inkling-2-mini-1x-dgx-spark --host 0.0.0.0 --port 8000"
+ },
+ "results": [
+  {
+   "gate": "cache",
+   "result": "pass",
+   "record": "raw/cache-gate.json",
+   "detail": "cached == uncached at long 2043 / xlong 8347 / 70k 73167 tokens and on shared 2081 / 73246 prefixes; warm hits 1979 / 8283 / 73103"
+  },
+  {
+   "gate": "spec",
+   "result": "pass",
+   "record": "raw/spec-gate-cache-on.json",
+   "detail": "9 replies (5 solo + 4 concurrent), drafted == serial"
+  },
+  {
+   "gate": "spec-cache-off",
+   "result": "pass",
+   "record": "raw/spec-gate-cache-off.json",
+   "detail": "the same 9 replies, drafted == serial"
+  },
+  {
+   "gate": "identity",
+   "result": "identical",
+   "record": "raw/spec-gate-cache-on.json, raw/spec-gate-cache-off.json, raw/probe20-cache-on.json, raw/probe20-cache-off.json",
+   "detail": "the 73-prompt external harness is not on this machine (prompt set external-harness-v1 sha 07dc37be...); fallback: the spec gate's 9 replies and a 20-prompt sample (prose/code/structured/multilingual/4 long docs) are id-for-id identical cache-on vs cache-off"
+  },
+  {
+   "gate": "warm-acceptance",
+   "result": "equal",
+   "record": "raw/cache-gate.json",
+   "detail": "cold vs warm spec counters equal on xlong and 70k; long 146/85/3.0476 cold vs 144/85/3.0476 warm"
+  },
+  {
+   "gate": "decode",
+   "result": "unchanged",
+   "record": "raw/decode-cache-on.json, raw/decode-cache-off.json",
+   "detail": "c1 95.387 vs 94.653 tok/s; prose 64.779 vs 64.258; c4 124.511 vs 122.504"
+  },
+  {
+   "gate": "cache-ttft",
+   "result": "pass",
+   "record": "raw/cache-ttft.json",
+   "detail": "2.4K cold 0.9627 s warm 0.1335 s; 73K cold 35.123 s warm 0.2229 s"
+  },
+  {
+   "gate": "soundness",
+   "result": "pass",
+   "detail": "a_dflash2_snapshot_restores_the_context_window on the real pack+draft: wrapped window restored bit for bit; proposals equal and non-empty; snapshot bytes 212,779,008 = priced"
+  }
+ ],
+ "footprint": {
+  "snapshot_bytes_no_draft": 170835968,
+  "snapshot_bytes_both_drafters": 221237760,
+  "dflash_window_bytes": 41943040,
+  "dspark_state_bytes": 8458752,
+  "delta_per_snapshot": 50401792,
+  "plan_entries": 16
+ }
+}

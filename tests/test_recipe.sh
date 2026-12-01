@@ -231,11 +231,10 @@ for kv in "${badvals[@]}"; do
   if (( rc != 0 )) && [[ -z $out && -s $work/err ]]; then refused=$((refused + 1)); else bad "$kv: rc=$rc, stdout '${out:0:60}', stderr '$(head -c 80 "$work/err")'"; fi
 done
 (( refused == ${#badvals[@]} )) && ok "$refused bad values refused with empty stdout, a message and a non-zero exit"
-# the draft's surface: DRAFT_QUANT is the dflash2 draft's alone, its values are three, and the draft's rings are not in a snapshot yet so
-# the cache is refused with it (print-serve prints nothing and exits non-zero)
-draftbad=("SPEC=dflash2" "SPEC=dflash2 PREFIX_CACHE=on" "SPEC=dflash2 PREFIX_CACHE=2048" "SPEC=dflash2 PREFIX_CACHE=off DRAFT_QUANT=16"
+# the draft's surface: DRAFT_QUANT is the dflash2 draft's alone, its values are three; the draft rides the prefix cache since the window
+# snapshot landed, so the cache is no longer refused with it (checked below)
+draftbad=("SPEC=dflash2 PREFIX_CACHE=off DRAFT_QUANT=16"
   "SPEC=dflash2 PREFIX_CACHE=off DRAFT_QUANT=6" "SPEC=dspark DRAFT_QUANT=8" "SPEC=none DRAFT_QUANT=4" "SPEC=copy DRAFT_QUANT=8"
-  "SPEC=auto DRAFT_PICK=auto PREFIX_CACHE=on"
   "DRAFT_PICK=auto" "SPEC=dspark DRAFT_PICK=auto" "SPEC=auto DRAFT_PICK=both"
   "SPEC=dflash2 PREFIX_CACHE=off DRAFT_DIR=relative/dir")
 refused=0
@@ -246,6 +245,13 @@ for kv in "${draftbad[@]}"; do
 done
 (( refused == ${#draftbad[@]} )) && ok "$refused draft-surface combinations refused with empty stdout, a message and a non-zero exit" \
   || bad "draft surface: $refused of ${#draftbad[@]} refused"
+# the trained draft with the cache is a served combination now (its window rides the snapshot): print-serve prints both flags
+for kv in "SPEC=dflash2 PREFIX_CACHE=on" "SPEC=auto DRAFT_PICK=auto PREFIX_CACHE=on"; do
+  read -r -a w <<<"$kv"
+  out=$(ctl "${w[@]}" -- print-serve 2>&1); rc=$?
+  (( rc == 0 )) && [[ $out == *"--draft "* && $out == *"--prefix-cache on"* ]] && ok "the draft with the cache prints: $kv" \
+    || bad "the draft with the cache did not print: $kv: rc=$rc"
+done
 out=$(ctl SPEC=dflash2 PREFIX_CACHE=off DRAFT_DIR=/dflash2 -- print-serve 2>&1); [[ $out == *"--draft /dflash2"* ]] \
   && ok "DRAFT_DIR is the --draft the server runs" || bad "DRAFT_DIR did not reach --draft: $out"
 out=$(ctl NODES="a b" -- print-serve 2>&1); [[ $out == *"one address"* ]] && ok "two nodes are refused (TP1)" || bad "NODES with two entries: $out"

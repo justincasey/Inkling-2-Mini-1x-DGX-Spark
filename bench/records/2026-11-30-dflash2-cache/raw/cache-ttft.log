@@ -1,0 +1,17 @@
+n=  2400 rep 0: cold 0.964s  first(cache on) 1.057s  shared 0.118s (cached 2336)  warm 0.132s (cached 2336)
+n=  2400 rep 1: cold 0.962s  first(cache on) 1.053s  shared 0.120s (cached 2336)  warm 0.135s (cached 2336)
+n= 73000 rep 0: cold 35.120s  first(cache on) 35.201s  shared 0.209s (cached 72936)  warm 0.218s (cached 72936)
+n= 73000 rep 1: cold 35.125s  first(cache on) 35.357s  shared 0.237s (cached 72936)  warm 0.227s (cached 72936)
+METRIC cache_ttft_cold_2400_s=0.9627
+METRIC cache_ttft_first_2400_s=1.0549
+METRIC cache_ttft_shared_2400_s=0.1192
+METRIC cache_ttft_warm_2400_s=0.1335
+METRIC cache_ttft_speedup_shared_2400=8.08
+METRIC cache_ttft_first_over_cold_2400=1.096
+METRIC cache_ttft_cold_73000_s=35.123
+METRIC cache_ttft_first_73000_s=35.2789
+METRIC cache_ttft_shared_73000_s=0.2226
+METRIC cache_ttft_warm_73000_s=0.2229
+METRIC cache_ttft_speedup_shared_73000=157.79
+METRIC cache_ttft_first_over_cold_73000=1.004
+cache_ttft: pass -> bench/runs/20261201T025433Z-cache-ttft/cache-ttft.json; counters {'lookups_total': 14.0, 'hits_total': 6.0, 'tokens_saved_total': 159052.0, 'inserts_total': 6.0, 'evictions_total': 0.0, 'entries': 6.0, 'pages': 623.0, 'snapshot_slots': 16.0, 'page_blocks': 1536.0} -> {'lookups_total': 26.0, 'hits_total': 14.0, 'tokens_saved_total': 460140.0, 'inserts_total': 10.0, 'evictions_total': 0.0, 'entries': 10.0, 'pages': 1213.0, 'snapshot_slots': 16.0, 'page_blocks': 1536.0}

@@ -1,0 +1,61 @@
+{
+ "name": "deploy-dflash2-cache",
+ "date": "2026-11-30",
+ "what": "the trained DFlash2 draft and the prefix cache in one production boot on node-1: engine 5cf49a84 (the window-snapshot change), installed and started by the launcher (2,200 MHz cap, memory guard)",
+ "engine": {
+  "commit": "5cf49a847070938d0a6d1f46921ab8cb4c5d42b5",
+  "binary_sha256": "384cee452ccc3c030d8ec8c2587105b31e90fac9265f3614809f311b8157ee98",
+  "note": "the same binary sha the node-2 build produced for the same commit"
+ },
+ "config": {
+  "SPEC": "auto",
+  "DRAFT_PICK": "auto",
+  "DRAFT_QUANT": "8",
+  "PREFIX_CACHE": "on (16 entries, 10.10 GiB, reach 393,216 tokens)",
+  "EXTRA_ENV": "REXL3_INKLING2_LOOP_SPEC_COPY=off"
+ },
+ "gates": {
+  "cache": "pass \u2014 cached replies byte-identical to uncached at 532 / 2,041 / 8,345 / 73,165 tokens and shared prefixes (2,079 and 73,244 shared); warm hits 468 / 1,977 / 8,281 / 73,101",
+  "spec": "pass \u2014 9 requests, drafted == serial (acceptance 0.5247, 2.96 tokens a round)"
+ },
+ "measurements": {
+  "prompt_2_391": {
+   "cold_s": 2.3,
+   "warm_s": 1.38,
+   "cached_tokens": 2327,
+   "note": "the warm request drafted and accepted exactly what the cold one did (drafted 13, accepted 4, rounds 59): the restored window drives the same proposals"
+  },
+  "chat_244": {
+   "tok_s": [
+    66.8,
+    65.7
+   ],
+   "note": "DFlash2's rate restored; the cache-on DSpark boot read 60.8/57.6 on the same probe"
+  },
+  "footprint": {
+   "prefix_gib_before": 9.47,
+   "prefix_gib_after": 10.1,
+   "snapshot_bytes_before": 170835968,
+   "snapshot_bytes_after": 221237760
+  },
+  "harness_73": {
+   "ALL": 75.4,
+   "median_tok_s": 73.33,
+   "step_ms": 35.45,
+   "tokens_per_step": 2.602,
+   "by_category": {
+    "prose": 70.22,
+    "code": 81.3,
+    "structured": 79.25,
+    "longctx": 78.28,
+    "multilingual": 58.61,
+    "agentic": 84.08
+   },
+   "valid": 73,
+   "failed": 0,
+   "identity": "73/73 replies identical to the cache-off claim on the same node (per-prompt sha256)"
+  }
+ },
+ "state": "serving on node-1 (http://node-1:8000), detached; stop with `NODES=node-1 ./inkling2mini.sh stop`; rollback `./inkling2mini.sh build 967926d\u2026`",
+ "note": "deployment record, not a gate record: it carries the two gates of the deployed pairing, the cold/warm and decode probes, and the footprint"
+}

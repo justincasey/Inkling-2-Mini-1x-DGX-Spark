@@ -88,8 +88,13 @@ One bullet per decision: what, why, evidence, risk. "User" marks a decision the 
   5,958 us and verify windows of 18.4 / 22.3 / 25.2 / 28.9 / 31.6 / 34.1 / 38.5 ms for 1 to 8 rows, one stream), and the optimum there is
   depth 3 (79.7 tok/s against the running drafter's 68.2 at its 31.96 ms/2.18-token step). A fixed depth is a lab control
   (`REXL3_INKLING2_LOOP_SPEC_POLICY=fixed REXL3_INKLING2_LOOP_SPEC_TOKENS=3`), not a shipping setting.
-- **It runs without the prefix cache, by name**: its context rings are not in a snapshot yet, so a restore would draft on a ring the
-  sequence no longer has. `SPEC=dflash2` with any cache is refused at boot and in print-serve (nothing printed, exit non-zero) instead of
-  served with a silently stale context; putting the rings in the snapshot is the follow-up.
+- **It runs with the prefix cache** (`bench/records/2026-11-30-dflash2-cache`, engine `5cf49a84`): a snapshot carries its context
+  window (the 2,048 positions before the cut, K and V of its five layers, `Draft::save_window`) beside the target's rings and conv
+  state, and a restore puts the window back and sets the slot's draft context to the snapshot's length. The window costs 41,943,040 B a
+  snapshot (48.07 MiB with the pack drafter's state as well) and is priced in `memory::snapshot_bytes`; no snapshot is taken while an
+  attached drafter's context is not at the snapshot's length (a refused slot), so a stale ring is never restored. Gates: cache pass
+  (cached == uncached at 2K/8K/73K and on shared prefixes), spec pass, warm acceptance equal to cold on the long prompts, decode rate
+  unchanged (prose 64.78 vs 64.26 tok/s cache on/off), warm TTFT 0.133 s at 2.4K and 0.223 s at 73K. The boot/print-serve refusal is
+  gone.
 - **The pack's own drafter is untouched**: `SPEC=dspark`'s path, its memory pricing and its cost table are unchanged, and the two drafters
   share one tap buffer and one commit/absorb path (`feed_drafter`), so a drafted round still changes no byte of a reply.

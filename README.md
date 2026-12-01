@@ -109,9 +109,11 @@ curl -s http://<node>:8000/v1/chat/completions -H 'Content-Type: application/jso
 - **The trained DFlash2 draft:** `SPEC=dflash2` drafts with `incoai/Inkling-2-Mini-DFlash2` (a 990 MB bf16 sidecar at `DRAFT_DIR`, default
   `/home/spark/models/Inkling-2-Mini-DFlash2`) instead of the pack's own block drafter: the same four taps of the forward, its own rings and
   selector, the target's own embedding normalisation for the block's noise rows. `DRAFT_QUANT=bf16|8|4` picks its form on the device
-  (`8` E4M3, `4` E2M1, quantised at load) and is refused by name with any other `SPEC`. It needs `PREFIX_CACHE=off` until its context rings ride
-  in a snapshot (the pair is refused, not run wrong): `.env.example` documents both keys, and the record
-  `bench/records/2026-11-29-dflash2-serve/` holds what it measured. The default stays `SPEC=dspark`.
+  (`8` E4M3, `4` E2M1, quantised at load) and is refused by name with any other `SPEC`. It runs **with** the prefix cache: a snapshot
+  carries its 2,048-position context window (41,943,040 B, priced in the plan) and a restore brings it back, with the target's state, so
+  a cached prompt drafts on the same ring it had cold (`bench/records/2026-11-30-dflash2-cache`: cached == uncached at 2K/8K/73K, warm
+  acceptance equal to cold, warm TTFT 0.13 s at 2.4K / 0.22 s at 73K, decode rate unchanged). `.env.example` documents both keys, and
+  the record `bench/records/2026-11-29-dflash2-serve/` holds what it measured. The default stays `SPEC=dspark`.
 - **Logs and measurements:** `./inkling2mini.sh logs`, `./inkling2mini.sh help` (it lists the `bench` phases and what each measures; `bench all` is the gate set; each prints `PASS id` or `FAIL id`).
 - **The other stack on this hardware:** `./inkling2mini.sh restore-other` stops this server, locks the Small's four ranks at the GPU cap with the Small's own controller and starts the Inkling-2-Small TP4 group
   (it needs all four Sparks idle with MemAvailable of 100 GiB or more each, so it cannot run while this server holds a node).
