@@ -1,0 +1,50 @@
+{
+ "name": "deploy-cache",
+ "date": "2026-11-30",
+ "what": "the A-lane deployment moved to the prefix cache: the shipped drafter (SPEC=dspark) with PREFIX_CACHE=on, engine 967926d, installed and started by the recipe's launcher (2,200 MHz cap, memory guard)",
+ "engine": {
+  "commit": "967926dd50e13fb7880c02d325794cfc26dc1f9c"
+ },
+ "config": {
+  "SPEC": "dspark",
+  "PREFIX_CACHE": "on (16 entries, 9.47 GiB, reach 393,216 tokens)",
+  "VISION": "on",
+  "profile": "bootstrap"
+ },
+ "gates": {
+  "cache": "pass \u2014 cached replies byte-identical to uncached, cold and warm, 2042/8346/73166-token prompts and shared-prefix pairs; warm cached tokens 1,978 / 8,282 / 73,102",
+  "spec": "pass \u2014 9 requests, drafted == serial (acceptance 0.5046, 2.67 tokens a round)"
+ },
+ "measurements": {
+  "probe_244_tokens": {
+   "dspark_cache_on_s": [
+    4.01,
+    4.24
+   ],
+   "dflash2_cache_off_s": [
+    3.71,
+    3.72
+   ],
+   "note": "same prompt and effort (low), max_tokens 512, non-streaming; the cache costs ~9 % of decode on a short prompt"
+  },
+  "cached_prompt_2_402_tokens": {
+   "total_s": 1.38,
+   "cached_tokens": 2338,
+   "note": "64-token reply, effort low; the uncached equivalent pays the 2.4K prefill"
+  },
+  "cache_counters": {
+   "lookups": 18,
+   "hits": 9,
+   "hit_ratio": 0.5
+  }
+ },
+ "trade_off": "cache on requires the pack's drafter (the trained DFlash2 is refused with any cache until its rings ride a snapshot): on short chat prompts the cache saves little prefill and the drafter costs ~9 % decode; on repeated or long prompts (2.4K: ~1 s of prefill, 73K: ~28 s) the cache dominates",
+ "production_notes": [
+  "no API key: the server trusts the network (tailnet) \u2014 the pack's design, unchanged by this deployment",
+  "no process supervisor: the controller starts the server detached with a pid file; a restart needs `start` (a systemd unit is the next step)",
+  "the cache is text-only in the gate but works with vision on (the earlier cache-images record); 9.47 GiB of the node's memory is reserved for it",
+  "the DFlash2 draft with a cache needs its context rings in a snapshot (engine work), then the fast drafter and the cache can coexist"
+ ],
+ "state": "serving on node-1 (http://node-1:8000), detached; stop with `NODES=node-1 ./inkling2mini.sh stop`",
+ "note": "deployment record, not a gate record: it holds the cache and spec gates of the deployed configuration and the latency trade-off"
+}
